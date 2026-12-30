@@ -291,6 +291,9 @@
         "title": "Some of this is an illusion",
         "text": "On one card of their dashboard, 129 of the 137 hits are a single set of decoys."
       }
+    ],
+    "refusals": [
+      4
     ]
   }
 }

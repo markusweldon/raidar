@@ -74,7 +74,8 @@ export function relive(r, campaign, all) {
       line = next; step = now.step;
       say(line);
       if (live) line.kind ? noise.fell() : noise.step();
-      hold = live && line.kind ? 4 : 0; // stop the clock so it sinks in
+      hold = live ? line.hold ?? (line.kind ? 4 : 0) : 0; // stop the clock so it sinks in
+      scene?.refuse(!!v.refusals?.includes(step) && line === lines.find((l) => l.step === step));
       aim(line.look);
     }
     // While the clock runs through a long stretch, pull back to see all of it.
@@ -110,7 +111,7 @@ export function relive(r, campaign, all) {
 
   function verdict() {
     if (!caught) return ['You let it run to the end.', v.mine ? `Yours fell at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.'];
-    if (caught < first) return ['You caught it before the first machine was touched.', 'Most of the people in this story didn’t get the chance.'];
+    if (caught < first) return ['You caught it before it had begun.', 'Most of the people in this story didn’t get the chance.'];
     const n = lost(list, caught), what = v.lost && n ? ` By then, ${v.lost.replace('{n}', num(n))}.` : '';
     const own = fell ? (caught >= fell && caught - fell < 6e4 ? ' Yours had just fallen.' : caught >= fell ? ` Yours had been open for ${span(caught - fell)}.` : ' Yours was still standing.') : '';
     return [`You caught it ${caught - first < 6e4 ? 'as it began' : `${span(caught - first)} in`}.`, `That was ${moment(caught)}.${what}${own}`];
@@ -120,7 +121,7 @@ export function relive(r, campaign, all) {
     over = true; play(false);
     s = total; paint(false); aim('all');
     const [title, text] = verdict(), url = location.origin + reliveUrl(r);
-    const others = all.filter((x) => x !== r).slice(0, 4), moves = [...new Map(r.steps.map((x) => [x.move.title, x.move])).values()].slice(0, 4);
+    const others = all.filter((x) => x !== r).slice(0, 5), moves = [...new Map(r.steps.map((x) => [x.move.title, x.move])).values()].slice(0, 4);
     $('hud').hidden = true;
     $('end').innerHTML = `<h2 tabindex="-1">${title}</h2><p class="you">${text}</p><div class="cta"><button class="btn primary" id="again">Relive it again</button><button class="btn" id="share">Share your result</button><a class="btn" href="/#affected">Check your own software</a></div>
 <section><h3>Claimed vs proven</h3>${claims(campaign)}</section>
@@ -165,9 +166,10 @@ export function relive(r, campaign, all) {
       scene.frame(dt);
       const tall = innerWidth <= 860;
       marks.forEach((m, i) => {
+        const secret = v.groups[i]?.hidden && !list.some((e) => e.group === i && e.n);
         const own = mine && i === marks.length - 1, p = scene.screen(own ? [mine.x, mine.h * 1.7, mine.z] : scene.label(i));
         const files = !tall && p && p[0] > innerWidth * 0.66 && p[1] < innerHeight * 0.4;
-        const show = (own || !files) && started && !over && p && p[0] > (tall ? 95 : innerWidth * 0.36) && p[0] < innerWidth - (tall ? 60 : 20) && p[1] > 70 && p[1] < innerHeight * (tall ? 0.52 : 0.8) && (own || look !== 'mine') && (own || look !== 'eye');
+        const show = !secret && (own || !files) && started && !over && p && p[0] > (tall ? 95 : innerWidth * 0.36) && p[0] < innerWidth - (tall ? 60 : 20) && p[1] > 70 && p[1] < innerHeight * (tall ? 0.52 : 0.8) && (own || look !== 'mine') && (own || look !== 'eye');
         m.classList.toggle('show', !!show);
         if (p) m.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;
       });

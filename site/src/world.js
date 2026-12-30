@@ -45,16 +45,16 @@ void main(){float r=length(G),s=sweep(G); float ring=line(r/(reach*.25),.004)*st
  o=vec4(mix(BG,c,fog(vec3(G.x,0,G.y))),1);}`;
 /* soft lights: glows on lit blocks, and the eye itself */
 const GLOW_V = `${COMMON}
-layout(location=2) in vec4 at; layout(location=3) in vec2 state; uniform float eye; out vec2 Q; flat out vec4 C; flat out float E;
+layout(location=2) in vec4 at; layout(location=3) in vec2 state; uniform float eye,mood; out vec2 Q; flat out vec4 C; flat out float E;
 void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; float age=max(now-state.y,0.); vec3 p; float size;
- if(eye>.5){p=vec3(0,reach*.42+3.,0);size=reach*.2+1.6;C=vec4(RED,1);}
+ if(eye>.5){p=vec3(0,reach*.42+3.,0);size=reach*.2+1.6;C=vec4(mix(RED,LIME,mood),1);}
  else{p=vec3(at.x,at.w*1.1,at.y);float f=exp(-age*2.2);size=at.z*(2.+2.2*f);C=vec4(state.x>3.5?RED:AMBER,state.x>2.5?.16+.5*f:0.);if(state.x>1.5&&state.x<2.5){C=vec4(AMBER,.4*exp(-age*3.2));size=at.z*2.6;};if(C.a<.01||now<state.y)size=0.;C.a*=fog(p);}
  vec4 v=view*vec4(p,1);v.xy+=q*size;Q=q;E=eye;gl_Position=proj*v;}`;
 const GLOW_F = `${COMMON}
 in vec2 Q; flat in vec4 C; flat in float E; out vec4 o;
 void main(){float r=length(Q); if(r>1.)discard; if(E<.5){o=vec4(C.rgb*C.a*pow(1.-r,2.4),0);return;}
  float core=smoothstep(.17,.13,r), ring=smoothstep(.03,.0,abs(r-.42)), iris=smoothstep(.42,.4,r), a=mod(beam+atan(Q.y,Q.x),6.28318);
- vec3 c=RED*(core*1.4+.55*pow(1.-r,3.)+.25*exp(-r*7.))+LIME*(ring+iris*exp(-a*1.7)*.55*(1.-core)); c+=vec3(1.,.8,.75)*smoothstep(.09,.0,r); o=vec4(c*(.94+.06*sin(now*2.)),0);}`;
+ vec3 c=C.rgb*(core*1.4+.55*pow(1.-r,3.)+.25*exp(-r*7.))+LIME*(ring+iris*exp(-a*1.7)*.55*(1.-core)); c+=vec3(1.,.8,.75)*smoothstep(.09,.0,r); o=vec4(c*(.94+.06*sin(now*2.)),0);}`;
 /* the agents: streaks that arc from the eye to a machine */
 const STREAK_V = `${COMMON}
 layout(location=2) in vec4 to; layout(location=3) in vec2 info; out float U; flat out float K;
@@ -72,7 +72,7 @@ const CUBE = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0]].flatMap((
 
 /** Where every machine stands: small groups in blocks near the middle, big ones in a wide field round them. */
 function place(groups) {
-  const small = groups.map((g, i) => [g, i]).filter(([g]) => g.count <= 400), size = (g) => (groups.length > 4 ? 2.6 : g.count <= 12 ? 1.5 : 0.95);
+  const small = groups.map((g, i) => [g, i]).filter(([g]) => g.count <= 400), size = (g) => (groups.every((x) => x.count === 1) ? 2.6 : g.count <= 12 ? 1.5 : 0.95);
   const side = (g) => Math.ceil(Math.sqrt(g.count)) * size(g) * 1.75, all = small.reduce((n, [g]) => n + side(g) + 3, 0);
   const ring = small.length > 1 ? Math.max(all / (Math.PI * 2), Math.max(...small.map(([g]) => side(g))) * 0.62 + 1.5) : 0;
   const spots = [], centers = [];
@@ -115,7 +115,7 @@ export function world(canvas, groups, calm, mark) {
     }
     gl.linkProgram(p);
     const names = {};
-    for (const n of ['view', 'proj', 'cam', 'now', 'beam', 'reach', 'screen', 'eye', 'own']) names[n] = gl.getUniformLocation(p, n);
+    for (const n of ['view', 'proj', 'cam', 'now', 'beam', 'reach', 'screen', 'eye', 'own', 'mood']) names[n] = gl.getUniformLocation(p, n);
     return { p, names };
   };
   const blocks = program(BLOCK_V, BLOCK_F), floor = program(FLOOR_V, FLOOR_F), glow = program(GLOW_V, GLOW_F), streak = program(STREAK_V, STREAK_F);
@@ -131,7 +131,7 @@ export function world(canvas, groups, calm, mark) {
   const index = groups.map(() => []);
   spots.forEach((s, i) => index[s.group].push(i));
   const own = mark ? index[mark[0]][mark[1]] : -1;
-  let now = 0, dirty = false, slot = 0, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
+  let now = 0, mood = 0, refusing = false, dirty = false, slot = 0, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
   const mouse = [0, 0];
   const shot = { target: [0, 0, 0], dist: reach * 2, pitch: 0.5, yaw: 0.4 }, goal = structuredClone(shot);
 
@@ -175,6 +175,7 @@ export function world(canvas, groups, calm, mark) {
     view = new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, cam), -dot(y, cam), -dot(z, cam), 1]);
     // Shift the picture so the text never covers its subject: right on wide screens, up on phones.
     proj = new Float32Array([f / (W / H), 0, 0, 0, 0, f, 0, 0, wide ? -0.3 : 0, wide ? 0 : -0.2, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]);
+    mood += ((refusing ? 1 : 0) - mood) * (calm ? 1 : 1 - Math.exp(-dt * 5));
     const beam = calm ? 0.8 : now * 0.75;
     if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, stateB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, state); dirty = false; }
     const use = ({ p, names }) => {
@@ -189,7 +190,7 @@ export function world(canvas, groups, calm, mark) {
     gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
     const n = use(glow); gl.uniform1f(n.eye, 0); gl.bindVertexArray(glowV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, spots.length);
     use(streak); gl.bindVertexArray(runV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 42, MAX_STREAKS);
-    use(glow); gl.uniform1f(n.eye, 1); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    use(glow); gl.uniform1f(n.eye, 1); gl.uniform1f(n.mood, mood); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindVertexArray(null);
   }
 
@@ -202,6 +203,8 @@ export function world(canvas, groups, calm, mark) {
   }
   return {
     set, look, frame, screen, mouse,
+    /** the eye turns green while an agent is refusing */
+    refuse(on) { refusing = on; },
     clear() { state.fill(0); runs.fill(-99); dirty = true; gl.bindBuffer(gl.ARRAY_BUFFER, runB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, runs); },
     spot: (group, k) => spots[index[group][k]],
     label: (group) => { const [x, z, r] = centers[group]; return groups[group].count > 400 ? [reach * 0.8, 1.5, reach * 0.55] : [x, groups[group].count === 1 ? 5.4 : 3 + r * 0.42, z]; },
