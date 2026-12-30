@@ -10,7 +10,7 @@ Real attacks run by AI agents, rebuilt minute by minute from what investigators 
 [![refresh-data](https://github.com/markusweldon/raidar/actions/workflows/refresh.yml/badge.svg)](https://github.com/markusweldon/raidar/actions/workflows/refresh.yml)
 [![code: MIT](https://img.shields.io/badge/code-MIT-c6f432?labelColor=111317)](LICENSE)
 
-[**Open the live site**](https://raidar-seven.vercel.app)
+[**Open the live site**](https://raidar.dev)
 
 </div>
 
