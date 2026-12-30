@@ -377,5 +377,110 @@
         "text": "Stops what is left"
       }
     ]
+  },
+  "relive": {
+    "you": "This is your organisation: one web server, and everything behind it. The fix for that server is two days old.",
+    "lost": "they had reached {n} of the 6 systems shown here",
+    "groups": [
+      {
+        "name": "Web server",
+        "count": 1,
+        "events": [
+          {
+            "state": "open",
+            "count": 1,
+            "from": "2026-12-10T16:04:46Z"
+          }
+        ],
+        "verb": "Broken into"
+      },
+      {
+        "name": "Passwords",
+        "count": 1,
+        "events": [
+          {
+            "state": "open",
+            "count": 1,
+            "from": "2026-12-10T16:06:15Z"
+          }
+        ],
+        "verb": "Stolen"
+      },
+      {
+        "name": "File storage",
+        "count": 1,
+        "events": [
+          {
+            "state": "open",
+            "count": 1,
+            "from": "2026-12-10T17:02:58Z"
+          }
+        ],
+        "verb": "Searched"
+      },
+      {
+        "name": "Backups",
+        "count": 1,
+        "events": [
+          {
+            "state": "open",
+            "count": 1,
+            "from": "2026-12-10T17:03:36Z"
+          }
+        ],
+        "verb": "Opened"
+      },
+      {
+        "name": "Outside",
+        "count": 1,
+        "events": [
+          {
+            "state": "open",
+            "count": 1,
+            "from": "2026-12-10T17:32:30Z"
+          }
+        ],
+        "verb": "Data copied out"
+      },
+      {
+        "name": "Live databases",
+        "count": 1,
+        "events": [
+          {
+            "state": "tried",
+            "count": 1,
+            "from": "2026-12-10T18:22:58Z"
+          }
+        ],
+        "verb": "Login attempts"
+      }
+    ],
+    "runs": [
+      1.4,
+      2,
+      1.4,
+      1.4,
+      2.4,
+      1.4,
+      2,
+      2.4,
+      2.6,
+      1.4,
+      0
+    ],
+    "looks": [
+      "eye",
+      "all",
+      0,
+      1,
+      1,
+      2,
+      3,
+      4,
+      5,
+      "all",
+      "all"
+    ],
+    "note": "Each block is a part of the network, not one machine. The times come from files on the attacker’s server."
   }
 }

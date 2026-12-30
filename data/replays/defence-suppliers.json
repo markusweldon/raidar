@@ -209,5 +209,88 @@
         "text": "Ranks the next targets"
       }
     ]
+  },
+  "relive": {
+    "you": "You keep your company’s software on an Artifactory server. Anyone on the internet can reach it.",
+    "fell": "That one was yours. The attacker’s sweep now counts admin access to all the software you store there.",
+    "lost": "{n} software stores were open",
+    "mine": {
+      "group": 0,
+      "rank": 70
+    },
+    "groups": [
+      {
+        "name": "Artifactory servers tested",
+        "count": 320,
+        "events": [
+          {
+            "state": "seen",
+            "count": 320,
+            "from": "2026-07-30T00:00:00Z",
+            "to": "2026-07-31T00:00:00Z"
+          },
+          {
+            "state": "open",
+            "count": 138,
+            "from": "2026-07-30T00:00:00Z",
+            "to": "2026-07-31T00:00:00Z"
+          }
+        ],
+        "verb": "open"
+      },
+      {
+        "name": "Defence suppliers targeted",
+        "count": 130,
+        "events": [
+          {
+            "state": "finding",
+            "count": 26,
+            "from": "2026-11-19T00:00:00Z"
+          }
+        ],
+        "verb": "with findings"
+      },
+      {
+        "name": "Hosts in the attack log",
+        "count": 6225,
+        "events": [
+          {
+            "state": "tried",
+            "count": 6225,
+            "from": "2026-10-19T00:00:00Z",
+            "to": "2026-11-20T00:00:00Z"
+          }
+        ],
+        "verb": "attacked"
+      }
+    ],
+    "runs": [
+      7,
+      1.4,
+      3,
+      3,
+      7,
+      2,
+      2,
+      0
+    ],
+    "looks": [
+      "mine",
+      0,
+      0,
+      "all",
+      "all",
+      1,
+      "eye",
+      "all"
+    ],
+    "note": "Every block is one the attacker’s files count. Yellow means a finding, not a break-in. The files give totals, so the order here is ours.",
+    "beats": [
+      {
+        "at": "2026-10-22T12:00:00Z",
+        "title": "Some of this is an illusion",
+        "text": "On one card of their dashboard, 129 of the 137 hits are a single set of decoys."
+      }
+    ]
   }
 }

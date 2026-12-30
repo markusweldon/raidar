@@ -18,6 +18,8 @@ Real attacks run by AI agents, rebuilt minute by minute from what investigators 
 
 ## What it does
 
+- **Puts you inside an attack.** [Relive](https://raidar.dev/relive/us-government-servers) plays a real break-in at full screen, in 3D. Every block is a machine counted in the report, and one may be yours. Press the button when you think you'd have noticed.
+- **Separates claims from proof.** Each attack shows what was claimed and what the evidence supports.
 - **Replays an attack.** Play, pause or step through a real break-in, next to the files and log entries it left behind. Every step says what would have stopped it.
 - **Answers "am I affected?"** Pick the software you use to see which campaigns involve it and what to do first.
 - **Lists the campaigns.** Each one links to the original report and says what is still unknown.

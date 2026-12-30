@@ -212,5 +212,71 @@
         "text": "Ends"
       }
     ]
+  },
+  "relive": {
+    "you": "You run a mail server in Uzbekistan. Microsoft fixed its flaw in 2021. You never installed the update.",
+    "fell": "That one was yours. The flaw they used was five years old.",
+    "lost": "the agents had logged access to about {n} systems",
+    "mine": {
+      "group": 0,
+      "rank": 33
+    },
+    "groups": [
+      {
+        "name": "Machines the agents recorded",
+        "count": 9378,
+        "events": [
+          {
+            "state": "seen",
+            "count": 9378,
+            "from": "2026-10-12T14:07:00Z",
+            "to": "2026-10-13T05:14:00Z"
+          },
+          {
+            "state": "open",
+            "count": 36,
+            "from": "2026-10-12T14:07:00Z",
+            "to": "2026-10-13T05:14:00Z"
+          },
+          {
+            "state": "decoy",
+            "count": 1,
+            "skip": 36,
+            "from": "2026-10-13T00:00:00Z"
+          }
+        ],
+        "verb": "reached"
+      }
+    ],
+    "runs": [
+      1.4,
+      1.4,
+      2,
+      10,
+      1.4,
+      1.4,
+      4,
+      6,
+      0
+    ],
+    "looks": [
+      "mine",
+      "all",
+      "eye",
+      "all",
+      "eye",
+      "eye",
+      "all",
+      "all",
+      "all"
+    ],
+    "note": "Every block is a machine in the agents’ own records. They don’t say when each was reached, so the order and pace are ours. Yellow is the decoy.",
+    "beats": [
+      {
+        "at": "2026-10-12T17:00:00Z",
+        "title": "One agent checks the others",
+        "text": "A critic reviews what the rest report. Over the whole run, they catch seven of their own wrong findings."
+      }
+    ]
   }
 }

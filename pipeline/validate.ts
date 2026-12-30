@@ -28,6 +28,11 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     ids.add(c.id);
     text(c, ['figure', 'figureLabel', 'title', 'summary', 'when', 'aiTool', 'evidence', 'unknown'], at);
     source(c, at);
+    need(c.claims?.length >= 2, `${at}: needs at least two claims`);
+    for (const x of c.claims ?? []) {
+      text(x, ['claim', 'found'], `${at}, claims`);
+      need(['Confirmed', 'Likely', 'Partly', 'Inflated', 'Not proven', 'Not public yet', 'Failed'].includes(x.verdict), `${at}: unknown verdict "${x.verdict}"`);
+    }
     noMarkup(c, at);
   }
   for (const p of products) {
@@ -48,6 +53,12 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     need([r.servers, r.nodes, r.waves].filter(Boolean).length === 1, `${at}: needs one of servers, nodes or waves`);
     need(r.servers || (r.counter?.label && Date.parse(r.counter?.from) >= Date.parse(r.from)), `${at}: needs a counter`);
     for (const w of r.waves ?? []) need(Date.parse(w.from) < Date.parse(w.to) && Date.parse(w.to) <= Date.parse(r.to), `${at}: wave "${w.name}" has bad times`);
+    const v = r.relive;
+    text(v ?? {}, ['you', 'note'], `${at}, relive`);
+    need(v?.runs?.length === r.steps?.length && v?.looks?.length === r.steps?.length, `${at}: relive needs one run and one look for each step`);
+    for (const g of v?.groups ?? []) for (const e of g.events) need(e.count + (e.skip ?? 0) <= g.count && Date.parse(e.from) >= Date.parse(r.from) && Date.parse(e.to ?? e.from) <= Date.parse(r.to), `${at}: relive group "${g.name}" has a bad event`);
+    for (const b of v?.beats ?? []) { text(b, ['title', 'text'], `${at}, beat`); need(Date.parse(b.at) > Date.parse(r.from) && Date.parse(b.at) < Date.parse(r.to), `${at}: beat out of range`); }
+    need(!v?.mine || v.fell && v.mine.rank < (v.groups[v.mine.group]?.events.find((e: Json) => e.state === 'open')?.count ?? 0), `${at}: "mine" must be a machine that falls`);
     const from = Date.parse(r.from), to = Date.parse(r.to);
     need(from < to, `${at}: ends before it starts`);
     for (const [name, list] of Object.entries({ steps: r.steps ?? [], evidence: r.evidence?.items ?? [], nodes: r.nodes ?? [] }) as [string, Json[]][]) {

@@ -169,5 +169,124 @@
         "text": "Copied by Infrawatch"
       }
     ]
+  },
+  "relive": {
+    "you": "One of these servers is yours. It runs a city’s website. Microsoft released the fix yesterday, and you haven’t installed it yet.",
+    "fell": "That one was yours. They now have a hidden page in your web folder that runs their commands.",
+    "lost": "about {n} of the 81 government servers were open",
+    "mine": {
+      "group": 2,
+      "rank": 33
+    },
+    "groups": [
+      {
+        "name": "Federal agencies and courts",
+        "count": 11,
+        "events": [
+          {
+            "state": "open",
+            "count": 11,
+            "from": "2026-12-09T14:20:00Z",
+            "to": "2026-12-10T02:09:00Z"
+          },
+          {
+            "state": "full",
+            "count": 7,
+            "from": "2026-12-09T15:30:00Z",
+            "to": "2026-12-10T02:09:00Z"
+          }
+        ],
+        "verb": "open"
+      },
+      {
+        "name": "State agencies",
+        "count": 16,
+        "events": [
+          {
+            "state": "open",
+            "count": 16,
+            "from": "2026-12-09T13:52:00Z",
+            "to": "2026-12-10T02:09:00Z"
+          },
+          {
+            "state": "full",
+            "count": 5,
+            "from": "2026-12-09T15:10:00Z",
+            "to": "2026-12-10T02:09:00Z"
+          }
+        ],
+        "verb": "open"
+      },
+      {
+        "name": "Cities, counties and towns",
+        "count": 54,
+        "events": [
+          {
+            "state": "open",
+            "count": 54,
+            "from": "2026-12-09T13:24:00Z",
+            "to": "2026-12-10T02:09:00Z"
+          },
+          {
+            "state": "full",
+            "count": 19,
+            "from": "2026-12-09T14:40:00Z",
+            "to": "2026-12-10T02:09:00Z"
+          }
+        ],
+        "verb": "open"
+      },
+      {
+        "name": "US military",
+        "count": 1386,
+        "events": [
+          {
+            "state": "tried",
+            "count": 1386,
+            "from": "2026-12-09T13:24:00Z",
+            "to": "2026-12-10T02:09:00Z"
+          }
+        ],
+        "verb": "attacked, none open"
+      }
+    ],
+    "runs": [
+      1.6,
+      1.8,
+      1.6,
+      26,
+      2,
+      2,
+      2,
+      0
+    ],
+    "looks": [
+      "mine",
+      "all",
+      "eye",
+      "all",
+      "all",
+      2,
+      "eye",
+      "all"
+    ],
+    "note": "Every block is a server counted in the report. It doesn’t say which one fell when, or time the military attempts, so the order and pace here are ours.",
+    "beats": [
+      {
+        "at": "2026-12-09T15:20:00Z",
+        "title": "More than one task a minute",
+        "text": "The agents work through at least 928 tasks in under 13 hours. When one server blocks them, they switch to another address."
+      },
+      {
+        "at": "2026-12-09T18:20:00Z",
+        "title": "The military servers hold",
+        "text": "They try at least 1,386 of them. Every attempt fails."
+      },
+      {
+        "at": "2026-12-09T23:10:00Z",
+        "title": "What these servers run",
+        "text": "Land records, document archives, staff portals and maps. The things residents use."
+      }
+    ]
   }
 }

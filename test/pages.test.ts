@@ -10,13 +10,13 @@ const template = readFileSync(new URL('../site/index.html', import.meta.url), 'u
 const list = pages(data, template), html = new Map(list.map((p) => [p.path, render(template, p, site)]));
 
 test('every attack, replay and product has one page', () => {
-  assert.equal(list.length, data[0].length + data[1].length + data[2].length);
+  assert.equal(list.length, data[0].length + data[1].length + data[2].length * 2);
   assert.equal(html.size, list.length);
 });
 
 test('links between pages all lead somewhere', () => {
   for (const [path, page] of html) {
-    for (const [, to] of page.matchAll(/href="(\/(?:attacks|replays|software)\/[^"]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);
+    for (const [, to] of page.matchAll(/href="(\/(?:attacks|replays|relive|software)\/[^"]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);
   }
 });
 

@@ -14,7 +14,24 @@
     "source": {
       "name": "Infrawatch",
       "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
-    }
+    },
+    "claims": [
+      {
+        "claim": "The attacker’s register lists 144 backdoors on 92 servers.",
+        "found": "When tested, 123 of them answered, on 81 US government servers. Infrawatch counts only those.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "The agents went after at least 1,386 US military servers.",
+        "found": "Every attempt failed.",
+        "verdict": "Failed"
+      },
+      {
+        "claim": "ARTEX ran the attack.",
+        "found": "“Almost certain”, says Infrawatch: the task records, folders and script names match. It could be a copy.",
+        "verdict": "Likely"
+      }
+    ]
   },
   {
     "id": "pc",
@@ -31,7 +48,19 @@
     "source": {
       "name": "PaperCut",
       "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
-    }
+    },
+    "claims": [
+      {
+        "claim": "PaperCut servers are being broken into.",
+        "found": "PaperCut says it knows of targeted break-ins on servers that can be reached from the internet.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "AI built the attacks.",
+        "found": "PaperCut says so, from private briefings that include Anthropic’s security lab. This notice shows no technical proof.",
+        "verdict": "Not public yet"
+      }
+    ]
   },
   {
     "id": "jp",
@@ -48,7 +77,19 @@
     "source": {
       "name": "JPCERT/CC",
       "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html"
-    }
+    },
+    "claims": [
+      {
+        "claim": "One AI agent was given a list of 10,000 servers.",
+        "found": "There is evidence that three were broken into.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "One organisation was robbed in under five hours.",
+        "found": "The timeline comes from file times on the attacker’s server. JPCERT/CC can’t say every file was used.",
+        "verdict": "Likely"
+      }
+    ]
   },
   {
     "id": "cw",
@@ -65,7 +106,24 @@
     "source": {
       "name": "Symantec",
       "url": "https://www.security.com/threat-intelligence/cloverworm-crypto-north-korea-ai"
-    }
+    },
+    "claims": [
+      {
+        "claim": "More than 1,900 people were compromised.",
+        "found": "Symantec recovered the evidence and worked with CISA to warn dozens of victims.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "AI did the hacking.",
+        "found": "People ran it. AI helped them research, write code and sort through victims, as about 140 recovered chat titles show.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "The faces on the fake calls were made by AI.",
+        "found": "They seem to have looked into it, then used real webcam recordings.",
+        "verdict": "Not proven"
+      }
+    ]
   },
   {
     "id": "hu",
@@ -82,7 +140,24 @@
     "source": {
       "name": "Hunt.io",
       "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers"
-    }
+    },
+    "claims": [
+      {
+        "claim": "The attacker’s dashboard shows 137 hits for one flaw.",
+        "found": "129 of them were a single set of decoys.",
+        "verdict": "Inflated"
+      },
+      {
+        "claim": "Two defence firms were broken into.",
+        "found": "No saved request or reply backs up either one.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "The sweep got admin access to 138 Artifactory servers.",
+        "found": "Hunt.io counts these as confirmed break-ins.",
+        "verdict": "Confirmed"
+      }
+    ]
   },
   {
     "id": "cc",
@@ -99,7 +174,24 @@
     "source": {
       "name": "Group-IB",
       "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"
-    }
+    },
+    "claims": [
+      {
+        "claim": "The agents broke into 37 systems.",
+        "found": "The count is the agents’ own. One was a decoy, which they spotted and took back.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "The AI’s refusal stopped the attack.",
+        "found": "It held for the stolen passwords. Five minutes later the agents were sent after mail servers instead, and agreed.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "The attacker went on to hack currency exchange sites.",
+        "found": "The history shows the commands but not the results. Nobody knows if they worked.",
+        "verdict": "Not proven"
+      }
+    ]
   },
   {
     "id": "et",
@@ -116,6 +208,23 @@
     "source": {
       "name": "Etugen",
       "url": "https://etugen.io/blog/artex-autonomous-swarm-financial-igaming/"
-    }
+    },
+    "claims": [
+      {
+        "claim": "The agents forged payouts from payment firms.",
+        "found": "The saved replies show the payment systems turning them down.",
+        "verdict": "Failed"
+      },
+      {
+        "claim": "Customer records were exposed.",
+        "found": "The attacker’s own checking agent confirmed it. The targets aren’t named, so nobody else can check.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "The agents worked alone.",
+        "found": "A person gave them more targets, and had to paste in an emailed login code.",
+        "verdict": "Not proven"
+      }
+    ]
   }
 ]

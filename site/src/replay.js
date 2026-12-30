@@ -1,4 +1,4 @@
-import { replayUrl } from './cards.ts';
+import { reliveUrl, replayUrl } from './cards.ts';
 import { $, calm, clock, day, fit, ms } from './dom.js';
 
 /**
@@ -109,7 +109,7 @@ export function replays(all) {
     $('tabs').innerHTML = all.map((x, i) => `<button data-replay="${i}" aria-pressed="${x.id === r.id}">${x.tab}</button>`).join('');
     $('ticks').innerHTML = r.steps.map((s) => `<i class="tick" style="left:${((ms(s.at) - r.a) / (r.b - r.a)) * 100}%"></i>`).join('');
     $('steps').innerHTML = r.steps.map((s, i) => `<li><button data-step="${i}"><b>${s.label ?? (r.precision === 'day' ? day(ms(s.at)) : `${day(ms(s.at), 'short')}, ${clock(ms(s.at))}`)}</b><span>${s.title}</span></button></li>`).join('');
-    $('note').innerHTML = `${r.note} Source: <a href="${r.source.url}">${r.source.name}</a>. All times are UTC.${all.length > 1 ? ` <a href="${replayUrl(r)}">Link to this replay</a>` : ''}`;
+    $('note').innerHTML = `${r.note} Source: <a href="${r.source.url}">${r.source.name}</a>. All times are UTC.${all.length > 1 ? ` <a href="${replayUrl(r)}">Link to this replay</a>` : ''} <a href="${reliveUrl(r)}">Relive it full screen</a>`;
     const dated = r.evidence.items[0].label.includes(' ');
     $('evidence').innerHTML = `<header>${r.evidence.title}<span></span></header><ol class="${dated ? 'r0' : ''}" tabindex="0" aria-label="${r.evidence.title}">${r.evidence.items.map((e) => `<li hidden><time datetime="${e.at}">${e.label}</time><code>${e.what}</code><span>${e.text}</span></li>`).join('')}<li class="none">Nothing yet.</li></ol>`;
     drawPicture = r.servers ? serversView(r.servers) : r.waves ? wavesView(r) : networkView(r);
