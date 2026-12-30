@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics';
 import alert from '../../data/alert.json';
 import campaigns from '../../data/campaigns.json';
 import products from '../../data/products.json';
@@ -13,6 +14,8 @@ import { picker } from './picker.js';
 import { radar } from './radar.js';
 import { replays } from './replay.js';
 
+// Vercel Web Analytics: page views without cookies, served from this site's own address.
+if (import.meta.env.PROD) inject({ framework: 'vite' });
 $('logo').innerHTML = logo.replace('<svg ', '<svg aria-hidden="true" ');
 // An alert has an end date, so an old one can never keep saying NOW.
 if (Date.now() < Date.parse(alert.until)) {
