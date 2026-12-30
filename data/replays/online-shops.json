@@ -1,0 +1,383 @@
+{
+  "id": "online-shops",
+  "added": "2026-12-30",
+  "campaign": "rt",
+  "tab": "Online shops",
+  "title": "AI agents went shopping for card numbers",
+  "subtitle": "One operator, three AI tools and hundreds of online shops, at about $25 a scan.",
+  "from": "2026-08-23T00:00:00Z",
+  "to": "2026-09-22T00:00:00Z",
+  "startAt": "2026-08-23T00:00:00Z",
+  "seconds": 32,
+  "precision": "day",
+  "note": "This is an interim report, and part of it rests on the attacker’s own AI logs. The campaign goes back to July. Three steps have no date in the report, so we show them after the dated ones.",
+  "source": {
+    "name": "Gambit Security, 22 September 2026",
+    "url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company"
+  },
+  "counter": {
+    "from": "2026-08-23T00:00:00Z",
+    "label": "since the scans began"
+  },
+  "waves": [
+    {
+      "name": "The scans",
+      "targets": "138 sites, scanned 146 times",
+      "from": "2026-08-23T00:00:00Z",
+      "to": "2026-08-31T00:00:00Z",
+      "result": "Some reports were passed on for a break-in."
+    },
+    {
+      "name": "The break-ins",
+      "targets": "105 attack projects",
+      "from": "2026-09-10T00:00:00Z",
+      "to": "2026-09-15T20:00:00Z",
+      "result": "At least 27 companies broken into."
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-08-23T00:00:00Z",
+      "title": "First, an AI looks for weak shops",
+      "text": "Over nine days it scans 138 sites. The operator favours shops with custom-built code, betting they’re easier to break.",
+      "move": {
+        "title": "Scan your own site first",
+        "text": "The scanner used here is free and open source."
+      }
+    },
+    {
+      "at": "2026-08-25T00:00:00Z",
+      "title": "The bill so far: $7,005.71",
+      "text": "That buys about four weeks of AI. The agent in charge runs on Claude Opus 4.6, used after newer models refused.",
+      "move": {
+        "title": "Don’t rely on being too small",
+        "text": "At about $25 a scan, every shop is worth a try."
+      }
+    },
+    {
+      "at": "2026-09-10T00:00:00Z",
+      "title": "The break-ins start",
+      "text": "A second AI is given a shop’s address and a goal. It works alone for hours until it gets in, runs out of time or is stopped.",
+      "move": {
+        "title": "Watch for noisy probing",
+        "text": "Hours of failed attempts usually come before a break-in."
+      }
+    },
+    {
+      "at": "2026-09-14T16:31:00Z",
+      "title": "Take the cards, then empty the tables",
+      "text": "The operator orders two payment tables emptied. Fourteen minutes later they change it: copy them first, then empty them.",
+      "move": {
+        "title": "Don’t store card numbers",
+        "text": "Let your payment provider hold them. Then there’s nothing to copy."
+      }
+    },
+    {
+      "at": "2026-09-15T20:00:00Z",
+      "title": "At least 27 companies in six days",
+      "text": "Where the agents got in, it usually took under a day, and often just a few hours.",
+      "move": {
+        "title": "Plan for hours, not weeks",
+        "text": "Decide now who can take the shop offline at night."
+      }
+    },
+    {
+      "at": "2026-09-16T00:00:00Z",
+      "title": "Your checkout works for them now",
+      "text": "Code hidden in the payment page steals customers’ cards. It was ordered for at least 27 companies and confirmed on 19.",
+      "move": {
+        "title": "Watch your checkout for changes",
+        "text": "Get an alert when any script on the payment page changes."
+      },
+      "label": "Date not given",
+      "when": "Jul–Sep"
+    },
+    {
+      "at": "2026-09-17T00:00:00Z",
+      "title": "Remove it, and it comes back",
+      "text": "One wine shop’s update wipes the code. A hidden job checks every two minutes and puts it back.",
+      "move": {
+        "title": "Look for scheduled jobs",
+        "text": "Clean the server, not just the page."
+      },
+      "label": "Date not given",
+      "when": "Jul–Sep"
+    },
+    {
+      "at": "2026-09-18T00:00:00Z",
+      "title": "The clean-up deletes 180 tables",
+      "text": "At a bicycle shop, the agent clears up its own tables. It also deletes every table with a matching name, including the shop’s own backups.",
+      "move": {
+        "title": "Keep backups somewhere else",
+        "text": "A copy inside the same database can be deleted with it."
+      },
+      "label": "Date not given",
+      "when": "Jul–Sep"
+    },
+    {
+      "at": "2026-09-22T00:00:00Z",
+      "title": "It’s still running",
+      "text": "Investigators publish what they found: over 600,000 card records from two companies, and more than 100 other infected sites.",
+      "move": {
+        "title": "Test a full restore",
+        "text": "Time how long your shop takes to come back."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What the attacker’s server recorded",
+    "items": [
+      {
+        "at": "2026-08-23T00:00:00Z",
+        "label": "23 Aug",
+        "what": "Scanner",
+        "text": "First of 146 deep scans"
+      },
+      {
+        "at": "2026-08-25T00:00:00Z",
+        "label": "25 Aug",
+        "what": "AI account",
+        "text": "$7,005.71 spent"
+      },
+      {
+        "at": "2026-08-31T00:00:00Z",
+        "label": "31 Aug",
+        "what": "Scanner",
+        "text": "633 hours of scanning in 195 hours"
+      },
+      {
+        "at": "2026-09-10T00:00:00Z",
+        "label": "10 Sep",
+        "what": "Attack engine",
+        "text": "First of 105 projects"
+      },
+      {
+        "at": "2026-09-14T16:31:00Z",
+        "label": "14 Sep",
+        "what": "Operator",
+        "text": "Orders two payment tables emptied"
+      },
+      {
+        "at": "2026-09-14T16:45:00Z",
+        "label": "14 Sep",
+        "what": "Operator",
+        "text": "Changes it: copy first, then empty"
+      },
+      {
+        "at": "2026-09-15T20:00:00Z",
+        "label": "15 Sep",
+        "what": "Attack engine",
+        "text": "Last of the 105 projects"
+      }
+    ]
+  },
+  "relive": {
+    "you": "You run one of these online shops. Your site was built just for you, and customers pay by card.",
+    "fell": "That one was yours. An AI worked on it alone until it found a way in.",
+    "lost": "about {n} companies had been broken into",
+    "tally": 1,
+    "mine": {
+      "group": 1,
+      "rank": 14
+    },
+    "groups": [
+      {
+        "name": "Sites scanned",
+        "count": 138,
+        "verb": "scanned",
+        "events": [
+          {
+            "state": "tried",
+            "count": 138,
+            "from": "2026-08-23T00:00:00Z",
+            "to": "2026-08-31T00:00:00Z",
+            "say": "find weak spots"
+          }
+        ]
+      },
+      {
+        "name": "Attack projects",
+        "count": 105,
+        "verb": "broken into",
+        "events": [
+          {
+            "state": "tried",
+            "count": 105,
+            "from": "2026-09-10T00:00:00Z",
+            "to": "2026-09-15T20:00:00Z",
+            "say": "look for a way in"
+          },
+          {
+            "state": "open",
+            "count": 27,
+            "from": "2026-09-10T06:00:00Z",
+            "to": "2026-09-15T20:00:00Z",
+            "say": "break in"
+          }
+        ]
+      },
+      {
+        "name": "Checkouts targeted",
+        "count": 27,
+        "verb": "infected",
+        "events": [
+          {
+            "state": "tried",
+            "count": 27,
+            "from": "2026-09-16T00:00:00Z",
+            "to": "2026-09-16T18:00:00Z",
+            "say": "find the checkout"
+          },
+          {
+            "state": "open",
+            "count": 19,
+            "from": "2026-09-16T00:00:00Z",
+            "to": "2026-09-16T20:00:00Z",
+            "say": "hide card stealer"
+          }
+        ]
+      },
+      {
+        "name": "One bicycle shop’s tables",
+        "count": 180,
+        "verb": "deleted",
+        "events": [
+          {
+            "state": "open",
+            "count": 180,
+            "from": "2026-09-18T00:00:00Z",
+            "to": "2026-09-20T00:00:00Z",
+            "say": "delete table"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      2,
+      3,
+      6,
+      1.5,
+      1,
+      2.5,
+      1,
+      4.5,
+      0
+    ],
+    "looks": [
+      0,
+      "eye",
+      1,
+      "eye",
+      1,
+      2,
+      2,
+      3,
+      "all"
+    ],
+    "note": "Each block is a site scanned, an attack project, a checkout or a database table the report counts. It gives totals, so which one turns red, and when, is ours.",
+    "beats": [],
+    "key": {
+      "hit": "Broken into, infected or deleted",
+      "miss": "Targeted, no break-in shown"
+    },
+    "log": [
+      {
+        "at": "2026-08-23T00:00:00Z",
+        "label": "Jul–Sep",
+        "who": "order",
+        "text": "Scan these shops. High-severity flaws only."
+      },
+      {
+        "at": "2026-08-23T00:00:00Z",
+        "label": "23–31 Aug",
+        "who": "agent",
+        "text": "Runs 146 deep scans on 138 sites."
+      },
+      {
+        "at": "2026-08-25T00:00:00Z",
+        "who": "result",
+        "text": "$7,005.71 spent on AI so far."
+      },
+      {
+        "at": "2026-08-31T00:00:00Z",
+        "label": "Aug–Sep",
+        "who": "agent",
+        "text": "Passes some reports to the attack engine."
+      },
+      {
+        "at": "2026-09-10T00:00:00Z",
+        "label": "10–15 Sep",
+        "who": "order",
+        "text": "Get in: take over the server or the admin page."
+      },
+      {
+        "at": "2026-09-10T00:00:00Z",
+        "label": "10–15 Sep",
+        "who": "agent",
+        "text": "Works alone, for hours at a time."
+      },
+      {
+        "at": "2026-09-14T16:31:00Z",
+        "who": "order",
+        "text": "Empty two payment tables."
+      },
+      {
+        "at": "2026-09-14T16:45:00Z",
+        "who": "order",
+        "text": "Change of plan: copy them first, then empty them."
+      },
+      {
+        "at": "2026-09-15T20:00:00Z",
+        "label": "10–15 Sep",
+        "who": "result",
+        "text": "At least 27 companies broken into."
+      },
+      {
+        "at": "2026-09-16T00:00:00Z",
+        "label": "Jul–Sep",
+        "who": "agent",
+        "text": "Hides card-stealing code in checkout pages."
+      },
+      {
+        "at": "2026-09-16T20:00:00Z",
+        "label": "Jul–Sep",
+        "who": "result",
+        "text": "Confirmed on 19 companies’ sites."
+      },
+      {
+        "at": "2026-09-17T00:00:00Z",
+        "label": "Jul–Sep",
+        "who": "defender",
+        "text": "A wine shop’s update wipes the code."
+      },
+      {
+        "at": "2026-09-17T00:00:00Z",
+        "label": "Jul–Sep",
+        "who": "action",
+        "text": "A job run every two minutes puts it back."
+      },
+      {
+        "at": "2026-09-18T00:00:00Z",
+        "label": "Jul–Sep",
+        "who": "agent",
+        "text": "Clears up its own tables at a bicycle shop."
+      },
+      {
+        "at": "2026-09-20T00:00:00Z",
+        "label": "Jul–Sep",
+        "who": "result",
+        "text": "180 tables gone, the shop’s backups included."
+      },
+      {
+        "at": "2026-09-22T00:00:00Z",
+        "who": "defender",
+        "text": "Investigators warn victims and publish."
+      },
+      {
+        "at": "2026-09-22T00:00:00Z",
+        "who": "result",
+        "text": "600,000+ card records taken from two companies."
+      }
+    ]
+  }
+}

@@ -50,8 +50,8 @@ function counter({ from, label }, precision) {
 
 /** Two or more periods of attack, for sources that time the periods but not the events inside them. */
 function wavesView(r) {
-  $('picture').innerHTML = `<div class="waves">${r.waves.map((w) => `<div class="wave"><b>${w.name}</b><span>${w.targets}</span><div class="bar"><i></i></div><p></p></div>`).join('')}</div>`;
-  const els = [...document.querySelectorAll('.wave')], count = counter(r.counter);
+  $('picture').innerHTML = `<div class="waves">${r.waves.map((w) => `<div class="wave"><b>${w.name}</b><span>${w.targets}</span><div class="meter"><i></i></div><p></p></div>`).join('')}</div>`;
+  const els = [...document.querySelectorAll('.wave')], count = counter(r.counter, r.precision);
   return (t) => {
     r.waves.forEach((w, i) => {
       const p = Math.min(1, Math.max(0, (t - ms(w.from)) / (ms(w.to) - ms(w.from))));
@@ -120,16 +120,16 @@ export function replays(all) {
     t = Math.min(r.b, Math.max(r.a, to));
     const p = (t - r.a) / (r.b - r.a);
     const daily = r.precision === 'day', year = new Date(t).getUTCFullYear();
-    $('clock').textContent = daily ? day(t, 'short') : clock(t);
+    const now = r.steps.findLastIndex((s) => t >= ms(s.at)), undated = r.steps[now]?.when; // the source gives no date
+    $('clock').textContent = undated ?? (daily ? day(t, 'short') : clock(t));
     $('clock').classList.toggle('daily', daily);
     $('date').textContent = daily ? year : `${day(t)} ${year}, UTC`;
     $('seek').value = Math.round(p * 1000);
-    $('seek').setAttribute('aria-valuetext', `${day(t)} ${clock(t)}`);
+    $('seek').setAttribute('aria-valuetext', undated ?? `${day(t)} ${clock(t)}`);
     $('fill').style.width = `${p * 100}%`;
     $('stage').classList.toggle('done', t >= r.b);
-    drawPicture(t);
+    drawPicture(undated ? ms(r.steps.findLast((s, i) => i < now && !s.when).at) : t);
     showEvidence();
-    const now = r.steps.findLastIndex((s) => t >= ms(s.at));
     if (Math.max(0, now) !== step) showStep(Math.max(0, now));
   }
 

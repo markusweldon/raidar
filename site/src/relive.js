@@ -20,7 +20,7 @@ export function relive(r, campaign, all) {
   const root = $('relive'), v = r.relive, { parts, total } = schedule(r), list = events(r).map((e) => ({ ...e, n: 0 })), daily = r.precision === 'day';
   const order = v.groups.map((g) => shuffle(g.count));
   const fell = v.mine && turns(list.find((e) => e.group === v.mine.group && e.lost), v.mine.rank);
-  const first = Math.min(...list.map((e) => e.from)), moment = (t) => (daily ? day(t) : `${clock(t)} UTC`);
+  const first = Math.min(...list.map((e) => e.from)), undated = (t) => r.steps.findLast((x) => ms(x.at) <= t)?.when, moment = (t) => undated(t) ?? (daily ? day(t) : `${clock(t)} UTC`);
   const oneDay = day(ms(r.from)) === day(ms(r.to)), stamp = (l) => l.label ?? (daily ? day(ms(l.at), 'short') : oneDay ? clock(ms(l.at)) : `${day(ms(l.at), 'short')} ${clock(ms(l.at))}`);
   let scene = null;
   try { scene = world($('world'), v.groups, calm, v.mine && [v.mine.group, order[v.mine.group][v.mine.rank]]); } catch (e) { console.warn('Relive: no 3D here.', e); }
@@ -60,7 +60,7 @@ export function relive(r, campaign, all) {
       for (let k = e.n; k < n; k++) scene?.set(e.group, e.state === 'seen' ? k : order[e.group][e.skip + k], e.state, live, e.say);
       e.n = n;
     }
-    $('r-clock').textContent = daily ? day(time, 'short') : clock(time);
+    $('r-clock').textContent = r.steps[now.step].when ?? (daily ? day(time, 'short') : clock(time));
     const here = new Date(time);
     $('r-date').textContent = daily ? here.getUTCFullYear() : `${day(time, 'short')} ${here.getUTCFullYear()}, UTC. ${here.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} where you are.`;
     v.groups.forEach((g, i) => {
@@ -121,9 +121,9 @@ export function relive(r, campaign, all) {
   function verdict() {
     if (!caught) return ['You let it run to the end.', v.mine ? `Yours fell at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.'];
     if (caught < first) return ['You caught it before it had begun.', 'Most of the people in this story didn’t get the chance.'];
-    const n = lost(list, caught), what = v.lost && n ? ` By then, ${v.lost.replace('{n}', num(n))}.` : '';
-    const own = fell ? (caught >= fell && caught - fell < 6e4 ? ' Yours had just fallen.' : caught >= fell ? ` Yours had been open for ${span(caught - fell)}.` : ' Yours was still standing.') : '';
-    return [`You caught it ${caught - first < 6e4 ? 'as it began' : `${span(caught - first)} in`}.`, `That was ${moment(caught)}.${what}${own}`];
+    const n = lost(v.tally === undefined ? list : list.filter((e) => e.group === v.tally), caught), what = v.lost && n ? ` By then, ${v.lost.replace('{n}', num(n))}.` : '';
+    const own = fell && !undated(caught) ? (caught >= fell && caught - fell < 6e4 ? ' Yours had just fallen.' : caught >= fell ? ` Yours had been open for ${span(caught - fell)}.` : ' Yours was still standing.') : '';
+    return [`You caught it ${undated(caught) ? 'after the break-ins' : caught - first < 6e4 ? 'as it began' : `${span(caught - first)} in`}.`, `${undated(caught) ? 'The report gives no date for that part' : `That was ${moment(caught)}`}.${what}${own}`];
   }
   function finish() {
     if (over) return;
@@ -154,7 +154,7 @@ export function relive(r, campaign, all) {
   $('r-back').onclick = () => go(s - parts[step].start > 2.5 && !calm ? step : step - 1);
   $('r-next').onclick = () => go(step + 1);
   $('r-ticks').onclick = (e) => { const i = ticks.indexOf(e.target.closest('button')); if (i >= 0) go(i); };
-  $('r-catch').onclick = () => { caught = time; $('r-catch').disabled = true; $('r-catch').textContent = `You’d have caught it: ${moment(time)}`; };
+  $('r-catch').onclick = () => { caught = time; $('r-catch').disabled = true; $('r-catch').textContent = undated(time) ? 'You’d have caught it here' : `You’d have caught it: ${moment(time)}`; };
   addEventListener('keydown', (e) => {
     if (!started || over || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); play(!playing); }
