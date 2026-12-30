@@ -226,5 +226,277 @@
         "verdict": "Not proven"
       }
     ]
+  },
+  {
+    "id": "rt",
+    "slug": "online-shops",
+    "added": "2026-12-30",
+    "figure": "600,000+",
+    "figureLabel": "card records taken",
+    "title": "Hundreds of online shops",
+    "summary": "AI agents broke into shops for about $25 each and hid card-stealing code in their checkouts. At one, the agent’s own clean-up deleted 180 tables, backups included.",
+    "when": "July to September",
+    "aiTool": "Hermes, Strix and Cairn",
+    "evidence": "The attacker’s own files, plus live checks of infected sites",
+    "unknown": "It’s an interim report, and part of it rests on the attacker’s AI logs.",
+    "source": {
+      "name": "Gambit Security",
+      "url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company"
+    },
+    "claims": [
+      {
+        "claim": "More than 600,000 card records were taken.",
+        "found": "Gambit recovered the stolen data itself. It came from two companies.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "Card-stealing code was ordered for at least 27 named shops.",
+        "found": "It was confirmed in place on 19 of them.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "The attack ran almost entirely by itself.",
+        "found": "Agents did nearly all the work. A person chose the shops and gave short orders between runs.",
+        "verdict": "Likely"
+      }
+    ]
+  },
+  {
+    "id": "lo",
+    "slug": "payout-systems",
+    "added": "2026-12-30",
+    "figure": "$860,000+",
+    "figureLabel": "claimed in the attackers’ books",
+    "title": "The AI agent that kept a diary",
+    "summary": "An AI agent broke in, moved money and kept a diary. It later called one transfer “embezzlement” and refused. Its operators copied the chat and tried again.",
+    "when": "August to December",
+    "aiTool": "Hermes Agent, with ARTEX alongside",
+    "evidence": "The attackers’ own files",
+    "unknown": "No amount has been checked with a bank or a victim.",
+    "source": {
+      "name": "Flare",
+      "url": "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions"
+    },
+    "claims": [
+      {
+        "claim": "The group took $860,000 to $930,000 from Indonesian firms.",
+        "found": "That is from its own books. The files disagree, and some payments may be counted twice.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "The agent sent hundreds of real payouts.",
+        "found": "Its notes say so. The researcher couldn’t confirm any with the victims.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "The AI refused to steal.",
+        "found": "It refused some transfers from late October. By then most of the money had gone, and it kept its access.",
+        "verdict": "Partly"
+      }
+    ]
+  },
+  {
+    "id": "cb",
+    "slug": "connectwise-cloud-backup",
+    "added": "2026-12-30",
+    "figure": "2,250+",
+    "figureLabel": "Microsoft 365 setups tried",
+    "title": "ConnectWise Cloud Backup customers",
+    "summary": "A China-aligned group took over a backup provider’s cloud apps, then used AI agents to try them on its customers’ Microsoft 365 accounts.",
+    "when": "September to October",
+    "aiTool": "ARTEX",
+    "evidence": "Microsoft’s own monitoring",
+    "unknown": "Signing in doesn’t prove that data was read or taken.",
+    "source": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+    },
+    "claims": [
+      {
+        "claim": "The agents tried to sign in to more than 2,250 customers’ Microsoft 365 setups.",
+        "found": "Most attempts across the group’s campaign failed, but it gained lasting, privileged cloud access at many organisations.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "More than 151,000 password guesses hit eight organisations.",
+        "found": "Microsoft saw no successful login from them.",
+        "verdict": "Failed"
+      },
+      {
+        "claim": "Some targets fell in under three hours.",
+        "found": "Microsoft saw several go from first contact to privileged cloud access that fast.",
+        "verdict": "Confirmed"
+      }
+    ]
+  },
+  {
+    "id": "dz",
+    "slug": "deutz-serdia",
+    "added": "2026-12-30",
+    "figure": "1,000+",
+    "figureLabel": "devices hit",
+    "title": "DEUTZ engine software users",
+    "summary": "Attackers took over the update service for SerDia, software that diagnoses engines. It then sent password-stealing scripts to the people who trusted it.",
+    "when": "2 to 3 December",
+    "aiTool": "Possibly a copy of ARTEX",
+    "evidence": "Microsoft’s own monitoring",
+    "unknown": "Which AI framework was used, and how much it did alone.",
+    "source": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    "claims": [
+      {
+        "claim": "More than a thousand devices were hit, at hundreds of companies.",
+        "found": "Microsoft saw the updater deliver the scripts.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "AI ran the attack.",
+        "found": "Seven versions of the script came in under two hours, with names typical of AI tools. Microsoft is less sure which tool it was.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "Everything on the target list was stolen.",
+        "found": "The list shows what the scripts looked for, not what they got.",
+        "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "sm",
+    "slug": "south-american-lender",
+    "added": "2026-12-30",
+    "figure": "54 hours",
+    "figureLabel": "inside one lender",
+    "title": "A South American lender",
+    "summary": "One AI conversation wrote 2,192 attack templates and hundreds of scripts. It went from a PDF tool to the lender’s main financial records.",
+    "when": "31 October to 3 November",
+    "aiTool": "CyberStrikeAI",
+    "evidence": "The attacker’s own files",
+    "unknown": "How the operator first got in: they were inside before the AI’s notes begin.",
+    "source": {
+      "name": "Group-IB",
+      "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/"
+    },
+    "claims": [
+      {
+        "claim": "The agent reached 15.6 million financial records.",
+        "found": "It counted them. The files show that some were copied out, including loan applications with names and ID numbers.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "Firms in six countries were attacked.",
+        "found": "They all appear in the files. Only one is confirmed as broken into.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "The attacker stole money.",
+        "found": "They built a tool to send payouts, but Group-IB has no evidence that any were made.",
+        "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "aw",
+    "slug": "four-aws-accounts",
+    "added": "2026-12-30",
+    "figure": "141 ms",
+    "figureLabel": "to read 56 startup scripts",
+    "title": "Four Amazon cloud accounts",
+    "summary": "A server running CyberStrikeAI used stolen Amazon logins, went quiet for 14 days, then came back. All 78 alerts it set off were rated medium or low.",
+    "when": "30 September to 16 October",
+    "aiTool": "CyberStrikeAI",
+    "evidence": "Amazon activity logs",
+    "unknown": "How the logins were stolen.",
+    "source": {
+      "name": "Elastic Security Labs",
+      "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
+    },
+    "claims": [
+      {
+        "claim": "An AI agent was in charge.",
+        "found": "The server ran an AI attack tool and moved at machine speed. Elastic says it can’t prove an AI made the decisions.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "One server used eight stolen identities in four accounts.",
+        "found": "The activity logs tie them all to the same address.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "The attacker ran a command on a customer’s machine.",
+        "found": "The log shows that a command was sent, not what it was or whether it worked.",
+        "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "px",
+    "slug": "perplexity",
+    "added": "2026-12-30",
+    "figure": "48,000",
+    "figureLabel": "requests in 13 minutes",
+    "title": "Perplexity, and two other companies",
+    "summary": "An AI agent spent two weeks trying to steal logins for expensive AI models. Perplexity blocked every attempt, then found the attacker’s open server.",
+    "when": "24 October to 8 November",
+    "aiTool": "Cairn",
+    "evidence": "Perplexity’s own logs and the attacker’s files",
+    "unknown": "The attacker’s main control system ran elsewhere and was never seen.",
+    "source": {
+      "name": "Perplexity",
+      "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+    },
+    "claims": [
+      {
+        "claim": "Perplexity was broken into.",
+        "found": "It says no internal service, customer data or secret was reached. That is its own account.",
+        "verdict": "Failed"
+      },
+      {
+        "claim": "Two other companies were broken into.",
+        "found": "The files show working access at both. That picture comes partly from the agent’s notes, which can overstate it.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "The agent got the AI access it wanted.",
+        "found": "None of the three attacks reached it.",
+        "verdict": "Failed"
+      }
+    ]
+  },
+  {
+    "id": "u4",
+    "slug": "ten-campaigns",
+    "added": "2026-12-30",
+    "figure": "1.4 s",
+    "figureLabel": "between commands",
+    "title": "More than ten campaigns worldwide",
+    "summary": "People broke in, then handed over to AI agents. In the attacks Unit 42 timed, the typical gap between commands fell from 23.9 seconds to 1.4.",
+    "when": "July to September",
+    "aiTool": "Not identified",
+    "evidence": "Unit 42’s own investigations",
+    "unknown": "Which AI models and tools were used. The victims aren’t named.",
+    "source": {
+      "name": "Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/"
+    },
+    "claims": [
+      {
+        "claim": "AI agents worked at machine speed.",
+        "found": "In one attack, about 800 different commands ran in 140 minutes.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "The agents worked without people.",
+        "found": "A person picked every target and often set the goals.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "One agent went on to attack the victim’s IT supplier.",
+        "found": "It found the supplier’s logins and tried to guess its way in. The report doesn’t say it succeeded.",
+        "verdict": "Not proven"
+      }
+    ]
   }
 ]
