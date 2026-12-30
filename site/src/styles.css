@@ -232,7 +232,7 @@ body::before{opacity:.45}
 .wave.on{border-color:var(--red)}
 .wave b{display:block;font:700 17px/1.2 var(--disp);margin-bottom:4px}
 .wave span,.wave p{font-size:13px;color:var(--muted)}
-.wave .bar{height:6px;border-radius:3px;background:var(--border);margin:14px 0 9px;overflow:hidden}
+.wave .meter{height:6px;border-radius:3px;background:var(--border);margin:14px 0 9px;overflow:hidden}
 .wave i{display:block;height:100%;width:0;background:var(--red)}
 .watch{display:inline-block;margin-top:14px;padding:4px 0;font-weight:600;color:var(--lime)}
 /* pages for one attack, replay or piece of software */

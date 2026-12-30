@@ -2,7 +2,7 @@ export const $ = (id) => document.getElementById(id);
 export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const ms = (iso) => Date.parse(iso);
 export const clock = (t) => new Date(t).toISOString().slice(11, 16);
-export const day = (t, month = 'long') => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month, timeZone: 'UTC' });
+export const day = (t, month = 'long') => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month, timeZone: 'UTC' }).replace(/Sept$/, 'Sep');
 
 /** Runs `frame` while `el` is on screen and the tab is visible; draws once if motion is off. */
 export function animate(el, frame) {

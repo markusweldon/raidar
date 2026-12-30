@@ -234,7 +234,7 @@
     "figure": "600,000+",
     "figureLabel": "card records taken",
     "title": "Hundreds of online shops",
-    "summary": "AI agents broke into shops for about $25 each and hid card-stealing code in their checkouts. At one, the agent’s own clean-up deleted 180 tables, backups included.",
+    "summary": "AI agents attacked shops for about $25 each and hid card-stealing code in their checkouts. At one, the agent’s own clean-up deleted 180 tables, backups included.",
     "when": "July to September",
     "aiTool": "Hermes, Strix and Cairn",
     "evidence": "The attacker’s own files, plus live checks of infected sites",

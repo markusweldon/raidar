@@ -7,6 +7,7 @@ import refused from '../../data/replays/ai-said-no.json';
 import suppliers from '../../data/replays/defence-suppliers.json';
 import japan from '../../data/replays/five-hours-japan.json';
 import lenders from '../../data/replays/six-days-lenders.json';
+import shops from '../../data/replays/online-shops.json';
 import government from '../../data/replays/us-government-servers.json';
 import { $ } from './dom.js';
 import { feed } from './feed.js';
@@ -22,7 +23,7 @@ if ($('alert') && Date.now() < Date.parse(alert.until)) {
   $('alert').lastChild.textContent = `${alert.text} →`;
   $('alert').hidden = false;
 }
-const all = [government, diary, refused, japan, suppliers, lenders];
+const all = [government, diary, shops, refused, japan, suppliers, lenders];
 // pipeline/pages.ts writes the other pages. A replay page has the player with just its own replay.
 const only = $('stage')?.dataset.only;
 if ($('stage')) replays(only ? all.filter((r) => r.id === only) : all);
