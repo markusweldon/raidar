@@ -1,0 +1,21 @@
+# Contributing
+
+## What counts as evidence
+
+- Link the original report, from whoever did the investigation or runs the affected product. News coverage is not enough.
+- Every number, time and file name must be in that report.
+- Write it in your own words. Don't paste text from the report.
+- If the source says "likely" or "almost certainly", keep that. Use the `unknown` field for what nobody knows yet.
+- Don't name victims the source didn't name, and don't link to stolen data or working attack code.
+
+## Adding a campaign
+
+1. Add it to [`data/campaigns.json`](data/campaigns.json).
+2. If it involves software people can check for, add that to [`data/products.json`](data/products.json) with the first thing to do.
+3. Run `npm run validate` and `npm test`.
+
+A replay needs a report with real timestamps. If the report leaves gaps, the replay's `note` has to say what was filled in and how.
+
+## Adding a publisher
+
+Add its feed to [`data/sources.json`](data/sources.json). `hosts` lists the only sites its links may point to. Then run `npm run collect` and read what it picks up.

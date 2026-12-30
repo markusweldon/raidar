@@ -1,0 +1,28 @@
+{
+  "name": "raidar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Documented AI-driven cyber attacks, replayed minute by minute with the evidence.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --config site/vite.config.js",
+    "build": "vite build --config site/vite.config.js",
+    "preview": "vite preview --config site/vite.config.js",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "validate": "node pipeline/validate.ts",
+    "collect": "node pipeline/collect.ts"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
+    "@fontsource-variable/space-grotesk": "^6.0.2",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

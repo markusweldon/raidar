@@ -1,0 +1,25 @@
+import alert from '../../data/alert.json';
+import campaigns from '../../data/campaigns.json';
+import products from '../../data/products.json';
+import japan from '../../data/replays/five-hours-japan.json';
+import government from '../../data/replays/us-government-servers.json';
+import { $ } from './dom.js';
+import { feed } from './feed.js';
+import logo from './logo.svg?raw';
+import { picker } from './picker.js';
+import { radar } from './radar.js';
+import { replays } from './replay.js';
+
+$('logo').innerHTML = logo.replace('<svg ', '<svg aria-hidden="true" ');
+// An alert has an end date, so an old one can never keep saying NOW.
+if (Date.now() < Date.parse(alert.until)) {
+  $('alert').href = alert.url;
+  $('alert').lastChild.textContent = `${alert.text} →`;
+  $('alert').hidden = false;
+}
+picker(products, campaigns);
+replays([government, japan]);
+// Everything the beam reveals is a real time and file name from JPCERT/CC's evidence list.
+radar(campaigns, japan.evidence.items.map((e) => `${e.label} ${e.what.split(',')[0]}`));
+feed();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

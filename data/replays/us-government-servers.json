@@ -1,0 +1,172 @@
+{
+  "id": "us-government-servers",
+  "campaign": "us",
+  "tab": "81 government servers",
+  "title": "AI agents broke into 81 US government servers in under 13 hours",
+  "subtitle": "Microsoft had released the fix one day earlier. Press play to see how it unfolded.",
+  "from": "2026-12-09T07:00:00Z",
+  "to": "2026-12-10T14:00:00Z",
+  "startAt": "2026-12-09T13:00:00Z",
+  "seconds": 26,
+  "note": "Group totals and listed times are from the report. It gives the first and last break-in, not each one, so the squares and task count advance at an even pace.",
+  "source": {
+    "name": "Infrawatch, 11 December 2026",
+    "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+  },
+  "servers": {
+    "firstAt": "2026-12-09T13:24:00Z",
+    "lastAt": "2026-12-10T02:09:00Z",
+    "tasks": 928,
+    "groups": [
+      {
+        "name": "Federal agencies and courts",
+        "total": 11,
+        "fullControl": 7
+      },
+      {
+        "name": "State agencies",
+        "total": 16,
+        "fullControl": 5
+      },
+      {
+        "name": "Cities, counties and towns",
+        "total": 54,
+        "fullControl": 19
+      }
+    ]
+  },
+  "steps": [
+    {
+      "at": "2026-12-09T07:00:00Z",
+      "label": "8 Dec",
+      "title": "Microsoft releases the fix",
+      "text": "The flaw, nicknamed NemesIIS, lets anyone run code on some Microsoft web servers without logging in.",
+      "move": {
+        "title": "Install the 8 December update",
+        "text": "It covers IIS servers running .NET Framework 3.5 or 4.6.2 to 4.8.1."
+      }
+    },
+    {
+      "at": "2026-12-09T07:28:00Z",
+      "title": "The first attack is seen",
+      "text": "Infrawatch sensors record someone trying the flaw. It came from a different source than this attacker.",
+      "move": {
+        "title": "Limit who can reach the server",
+        "text": "If you use a web firewall, let public traffic in only through it."
+      }
+    },
+    {
+      "at": "2026-12-09T13:16:00Z",
+      "title": "The attacker’s server appears",
+      "text": "Infrawatch first sees the machine used to stage the attacks.",
+      "move": {
+        "title": "Watch the web server process",
+        "text": "Look for w3wp.exe writing odd files, starting programs or calling out."
+      }
+    },
+    {
+      "at": "2026-12-09T13:24:00Z",
+      "title": "A city server is already open",
+      "text": "The attacker’s first record shows a working backdoor. It also logs attempts on six federal servers.",
+      "move": {
+        "title": "Look for pages you didn’t make",
+        "text": "Search web folders, hidden files included, for .aspx files that aren’t part of your app."
+      }
+    },
+    {
+      "at": "2026-12-10T02:09:00Z",
+      "title": "81 servers have working backdoors",
+      "text": "They belong to 65 federal, state and local bodies. On 31, the attacker logged full control of the machine.",
+      "move": {
+        "title": "Rotate ASP.NET machine keys",
+        "text": "Do it even if you find no backdoor. Stolen keys keep working after a clean-up."
+      }
+    },
+    {
+      "at": "2026-12-10T04:34:00Z",
+      "title": "Inside a county’s land records",
+      "text": "The attacker runs code on the server and reads its configuration file.",
+      "move": {
+        "title": "Change any passwords stored there",
+        "text": "Treat every secret in a configuration file on that server as stolen."
+      }
+    },
+    {
+      "at": "2026-12-10T09:46:00Z",
+      "title": "The attacker leaves their own door open",
+      "text": "Their working folder becomes readable by anyone on the internet.",
+      "move": {
+        "title": "Check the published indicators",
+        "text": "The report lists file names, hashes and browser strings to search for."
+      }
+    },
+    {
+      "at": "2026-12-10T13:18:00Z",
+      "title": "Researchers copy the evidence",
+      "text": "Infrawatch collects the list of hacked servers. It told CISA before publishing.",
+      "move": {
+        "title": "Check the error logs too",
+        "text": "Requests that patched servers reject appear in the HTTP.sys error log, not the site log."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What the investigators logged",
+    "items": [
+      {
+        "at": "2026-12-09T07:28:00Z",
+        "label": "9 Dec 07:28",
+        "what": "Sensor",
+        "text": "First attempt their sensors saw, from someone else"
+      },
+      {
+        "at": "2026-12-09T13:16:00Z",
+        "label": "9 Dec 13:16",
+        "what": "Staging server",
+        "text": "Seen online for the first time"
+      },
+      {
+        "at": "2026-12-09T13:24:00Z",
+        "label": "9 Dec 13:24",
+        "what": "Attacker’s register",
+        "text": "First entry: a working backdoor on a city server"
+      },
+      {
+        "at": "2026-12-09T13:24:00Z",
+        "label": "9 Dec 13:24",
+        "what": "Attacker’s register",
+        "text": "Attempts on six federal servers"
+      },
+      {
+        "at": "2026-12-10T02:09:00Z",
+        "label": "10 Dec 02:09",
+        "what": "Attacker’s register",
+        "text": "Last entry: 123 working backdoors on 81 US government servers"
+      },
+      {
+        "at": "2026-12-10T02:09:00Z",
+        "label": "10 Dec 02:09",
+        "what": "Task counter",
+        "text": "Has gone from 3726 to 4654"
+      },
+      {
+        "at": "2026-12-10T04:34:00Z",
+        "label": "10 Dec 04:34",
+        "what": "County server",
+        "text": "Configuration file read"
+      },
+      {
+        "at": "2026-12-10T09:46:00Z",
+        "label": "10 Dec 09:46",
+        "what": "Working folder",
+        "text": "Left open to the internet"
+      },
+      {
+        "at": "2026-12-10T13:18:00Z",
+        "label": "10 Dec 13:18",
+        "what": "Working folder",
+        "text": "Copied by Infrawatch"
+      }
+    ]
+  }
+}

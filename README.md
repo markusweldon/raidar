@@ -1,0 +1,74 @@
+<div align="center">
+
+<img alt="Raidar" src="docs/brand/logo-dark.svg#gh-dark-mode-only" width="360"><img alt="Raidar" src="docs/brand/logo-light.svg#gh-light-mode-only" width="360">
+
+**AI is breaking in. Here is the evidence.**
+
+Real attacks run by AI agents, rebuilt minute by minute from what investigators found.
+
+[![ci](https://github.com/markusweldon/raidar/actions/workflows/ci.yml/badge.svg)](https://github.com/markusweldon/raidar/actions/workflows/ci.yml)
+[![refresh-data](https://github.com/markusweldon/raidar/actions/workflows/refresh.yml/badge.svg)](https://github.com/markusweldon/raidar/actions/workflows/refresh.yml)
+[![code: MIT](https://img.shields.io/badge/code-MIT-c6f432?labelColor=111317)](LICENSE)
+
+</div>
+
+![The Raidar home page, with a radar of documented campaigns](docs/screenshot.png)
+
+> **Early days.** The site isn't live yet. You can run it on your own machine with the steps below.
+
+## What it does
+
+- **Replays an attack.** Play, pause or step through a real break-in, next to the files and log entries it left behind. Every step says what would have stopped it.
+- **Answers "am I affected?"** Pick the software you use to see which campaigns involve it and what to do first.
+- **Lists the campaigns.** Each one links to the original report and says what is still unknown.
+- **Watches for new reports.** Every hour it checks the feeds of security publishers for reports about AI-run attacks.
+
+## Reviewed and not reviewed
+
+| | Where it lives | Who decides |
+| --- | --- | --- |
+| Campaigns, products, replays | [`data/`](data) on `main` | A person, after reading the source |
+| Just reported | `feed.json` on the `data` branch | A keyword match, and it is labelled that way |
+
+Nothing moves from the second row to the first by itself. If a report is unsure about something, Raidar says so too.
+
+## Open data
+
+The list of new reports is plain JSON, updated hourly, with no key needed:
+
+```
+https://raw.githubusercontent.com/markusweldon/raidar/data/feed.json
+```
+
+Titles in it belong to their publishers. Treat them as untrusted text.
+
+## Run it
+
+You need Node 22.18 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the tests |
+| `npm run validate` | Checks that every campaign has a source and every replay is in order |
+| `npm run collect` | Checks the feeds and writes `out/feed.json` |
+| `npm run build` | Builds the site into `site/dist` |
+
+## Add a campaign or fix a mistake
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Related projects
+
+- [CVErdict](https://cverdict.dev): which vulnerabilities matter today, and why
+- [OpenFix](https://openfix.dev)
+- [PQCShift](https://pqcshift.dev)
+- [Agentinel](https://markusweldon.github.io/agentinel/)
+
+## License
+
+The code is [MIT](LICENSE). The linked reports belong to their publishers.

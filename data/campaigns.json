@@ -1,0 +1,107 @@
+[
+  {
+    "id": "us",
+    "figure": "81",
+    "figureLabel": "servers broken into",
+    "title": "US government web servers",
+    "summary": "One Chinese-speaking operator used ARTEX, or a copy of it, on servers missing a day-old fix. It also tried at least 1,386 US military servers. Every one of those attempts failed.",
+    "when": "9 to 10 December",
+    "aiTool": "ARTEX",
+    "evidence": "The attacker’s own files",
+    "unknown": "ARTEX is “almost certain”, not proven.",
+    "source": {
+      "name": "Infrawatch",
+      "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+    }
+  },
+  {
+    "id": "pc",
+    "figure": "Now",
+    "figureLabel": "being exploited",
+    "title": "PaperCut print servers",
+    "summary": "Multi-step attacks built with AI are hitting print servers that can be reached from the internet.",
+    "when": "December",
+    "aiTool": "Not named",
+    "evidence": "Confirmed by the maker",
+    "unknown": "The advance notice gives no victim count.",
+    "source": {
+      "name": "PaperCut",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    }
+  },
+  {
+    "id": "jp",
+    "figure": "10,000",
+    "figureLabel": "servers on one target list",
+    "title": "Japanese organisations",
+    "summary": "AI agents were told to find IIS servers in Japan and plant backdoors. Evidence shows three on this list were hit, plus two on a second list.",
+    "when": "December",
+    "aiTool": "Strix, in one case",
+    "evidence": "National response team",
+    "unknown": "The second list may be incomplete.",
+    "source": {
+      "name": "JPCERT/CC",
+      "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html"
+    }
+  },
+  {
+    "id": "cw",
+    "figure": "1,900+",
+    "figureLabel": "victims",
+    "title": "Crypto and finance workers",
+    "summary": "North Korea-linked hackers sent fake Teams and Zoom invites, and used everyday AI tools to write code and profile victims.",
+    "when": "Since November 2025",
+    "aiTool": "Grok, Claude, ChatGPT, Gemini and others",
+    "evidence": "Security company investigation",
+    "unknown": "Activity is “likely” continuing.",
+    "source": {
+      "name": "Symantec",
+      "url": "https://www.security.com/threat-intelligence/cloverworm-crypto-north-korea-ai"
+    }
+  },
+  {
+    "id": "hu",
+    "figure": "130",
+    "figureLabel": "suppliers targeted",
+    "title": "US and European defence suppliers",
+    "summary": "AI agents ranked targets, launched attacks and queued the next ones. A separate sweep got admin access to 138 Artifactory servers.",
+    "when": "July to November",
+    "aiTool": "Hermes and ARTEX",
+    "evidence": "The attacker’s own files",
+    "unknown": "Being targeted isn’t being breached: 26 of the 130 had findings.",
+    "source": {
+      "name": "Hunt.io",
+      "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers"
+    }
+  },
+  {
+    "id": "cc",
+    "figure": "37",
+    "figureLabel": "systems accessed",
+    "title": "A whole country’s internet",
+    "summary": "Agents scanned every network block announced for Uzbekistan in about 16 hours, using flaws that were already public.",
+    "when": "12 to 13 October",
+    "aiTool": "PentestCode",
+    "evidence": "The attacker’s own files",
+    "unknown": "One of the 37 was a decoy set up to catch attackers.",
+    "source": {
+      "name": "Group-IB",
+      "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"
+    }
+  },
+  {
+    "id": "et",
+    "figure": "6 days",
+    "figureLabel": "of nonstop attacks",
+    "title": "Lenders, payment firms and betting sites",
+    "summary": "A Russian-speaking operator ran 41 tasks through ARTEX, stepping in when a login code was needed.",
+    "when": "9 to 15 December",
+    "aiTool": "ARTEX",
+    "evidence": "The attacker’s own files",
+    "unknown": "Targets are anonymised, so they can’t be checked.",
+    "source": {
+      "name": "Etugen",
+      "url": "https://etugen.io/blog/artex-autonomous-swarm-financial-igaming/"
+    }
+  }
+]

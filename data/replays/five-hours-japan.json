@@ -1,0 +1,377 @@
+{
+  "id": "five-hours-japan",
+  "campaign": "jp",
+  "tab": "Five hours in one network",
+  "title": "One web server at 16:04. Data pouring out by 17:32.",
+  "subtitle": "An attacker running an AI hacking tool copied data from one organisation’s databases in less than five hours.",
+  "from": "2026-12-10T14:50:00Z",
+  "to": "2026-12-10T20:00:00Z",
+  "startAt": "2026-12-10T14:50:00Z",
+  "seconds": 30,
+  "note": "Rebuilt by JPCERT/CC from file times on the attacker’s server. It can’t confirm that every file was used in the attack.",
+  "source": {
+    "name": "JPCERT/CC, 22 December 2026",
+    "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html"
+  },
+  "breakIn": "2026-12-10T16:04:46Z",
+  "nodes": [
+    {
+      "name": "Web server",
+      "reached": "Broken into",
+      "at": "2026-12-10T16:04:46Z"
+    },
+    {
+      "name": "Passwords",
+      "reached": "Stolen",
+      "at": "2026-12-10T16:06:15Z"
+    },
+    {
+      "name": "File storage",
+      "reached": "Searched",
+      "at": "2026-12-10T17:02:58Z"
+    },
+    {
+      "name": "Backups",
+      "reached": "Opened",
+      "at": "2026-12-10T17:03:36Z"
+    },
+    {
+      "name": "Outside",
+      "reached": "Data copied out",
+      "at": "2026-12-10T17:32:30Z"
+    },
+    {
+      "name": "Live databases",
+      "reached": "Login attempts",
+      "at": "2026-12-10T18:22:58Z"
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-10T14:53:17Z",
+      "title": "The attacker downloads the exploit",
+      "text": "It targets NemesIIS, the same flaw used against US government servers.",
+      "move": {
+        "title": "Install the 8 December update",
+        "text": "This attack came two days after the fix was released."
+      }
+    },
+    {
+      "at": "2026-12-10T15:14:13Z",
+      "title": "Scouting begins",
+      "text": "Files with scan results on the organisation start to appear.",
+      "move": {
+        "title": "Know what you expose",
+        "text": "List every web server that can be reached from the internet."
+      }
+    },
+    {
+      "at": "2026-12-10T16:04:46Z",
+      "title": "They’re in",
+      "text": "A log shows the web server has been taken over. A backdoor page is ready a minute later.",
+      "move": {
+        "title": "Look for new .aspx files",
+        "text": "In the Japanese cases, a page named with random numbers was left behind."
+      }
+    },
+    {
+      "at": "2026-12-10T16:06:15Z",
+      "title": "Passwords are pulled from memory",
+      "text": "Scripts run Mimikatz, a well-known password-stealing tool.",
+      "move": {
+        "title": "Run endpoint detection on servers",
+        "text": "JPCERT/CC says it might have caught these well-known tools early."
+      }
+    },
+    {
+      "at": "2026-12-10T16:07:26Z",
+      "title": "Password cracking starts",
+      "text": "The stolen password hashes are run against a word list.",
+      "move": {
+        "title": "Use long, unique passwords",
+        "text": "Short or reused ones fall first."
+      }
+    },
+    {
+      "at": "2026-12-10T17:02:58Z",
+      "title": "File storage is found",
+      "text": "Scripts search the storage servers for passwords and backups.",
+      "move": {
+        "title": "Separate storage from web servers",
+        "text": "A public web server shouldn’t be able to browse your backups."
+      }
+    },
+    {
+      "at": "2026-12-10T17:03:36Z",
+      "title": "Database backups are opened",
+      "text": "PostgreSQL backup files turn up on the storage server.",
+      "move": {
+        "title": "Encrypt your backups",
+        "text": "Keep the key somewhere else."
+      }
+    },
+    {
+      "at": "2026-12-10T17:32:30Z",
+      "title": "Large-scale copying begins",
+      "text": "The data leaves in slices. This is less than 90 minutes after the break-in.",
+      "move": {
+        "title": "Alert on unusual outbound traffic",
+        "text": "A web server sending out large files is worth waking someone up for."
+      }
+    },
+    {
+      "at": "2026-12-10T18:22:58Z",
+      "title": "Live databases are next",
+      "text": "Scripts try to log in to PostgreSQL servers, then guess passwords.",
+      "move": {
+        "title": "Alert on repeated failed logins",
+        "text": "Especially when they come from a server that never logs in."
+      }
+    },
+    {
+      "at": "2026-12-10T19:47:04Z",
+      "title": "More tables are taken",
+      "text": "A second batch of database tables is copied out.",
+      "move": {
+        "title": "Have a way to cut the connection",
+        "text": "Decide in advance who can take a server offline."
+      }
+    },
+    {
+      "at": "2026-12-10T19:52:38Z",
+      "title": "They clean up",
+      "text": "Scripts delete traces, and the last one runs at 19:56.",
+      "move": {
+        "title": "Send logs somewhere else",
+        "text": "Copies stored off the server survive a clean-up."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "Files on the attacker’s server",
+    "items": [
+      {
+        "at": "2026-12-10T14:53:17Z",
+        "label": "14:53:17",
+        "what": "poc-nemesiis",
+        "text": "Exploit code downloaded"
+      },
+      {
+        "at": "2026-12-10T15:14:13Z",
+        "label": "15:14:13",
+        "what": "eb.tmp, eh.tmp",
+        "text": "Scan results on the target"
+      },
+      {
+        "at": "2026-12-10T15:27:08Z",
+        "label": "15:27:08",
+        "what": "PrintSpoofer64.exe",
+        "text": "Tool for gaining full control, cut into pieces"
+      },
+      {
+        "at": "2026-12-10T15:29:56Z",
+        "label": "15:29:56",
+        "what": "ps.exe.gz",
+        "text": "PsExec, compressed for transfer"
+      },
+      {
+        "at": "2026-12-10T16:04:46Z",
+        "label": "16:04:46",
+        "what": "probe.txt",
+        "text": "Log showing the break-in worked"
+      },
+      {
+        "at": "2026-12-10T16:05:40Z",
+        "label": "16:05:40",
+        "what": "up.aspx",
+        "text": "Backdoor page"
+      },
+      {
+        "at": "2026-12-10T16:05:55Z",
+        "label": "16:05:55",
+        "what": "m.exe, mk.zip",
+        "text": "Mimikatz, a password-stealing tool"
+      },
+      {
+        "at": "2026-12-10T16:06:15Z",
+        "label": "16:06:15",
+        "what": "r.bat",
+        "text": "Reads logged-in users’ passwords"
+      },
+      {
+        "at": "2026-12-10T16:06:23Z",
+        "label": "16:06:23",
+        "what": "r2.bat",
+        "text": "Reads stored account secrets"
+      },
+      {
+        "at": "2026-12-10T16:06:34Z",
+        "label": "16:06:34",
+        "what": "adm.hash, mscache.hash",
+        "text": "Password hashes taken"
+      },
+      {
+        "at": "2026-12-10T16:06:43Z",
+        "label": "16:06:43",
+        "what": "10k.txt",
+        "text": "Word list for cracking them"
+      },
+      {
+        "at": "2026-12-10T16:07:19Z",
+        "label": "16:07:19",
+        "what": "smb.bat",
+        "text": "Looks for file servers"
+      },
+      {
+        "at": "2026-12-10T16:10:39Z",
+        "label": "16:10:39",
+        "what": "sysvol.bat",
+        "text": "Searches shared folders on the domain"
+      },
+      {
+        "at": "2026-12-10T16:11:45Z",
+        "label": "16:11:45",
+        "what": "Rubeus.exe",
+        "text": "Tool for abusing Windows logins"
+      },
+      {
+        "at": "2026-12-10T16:49:32Z",
+        "label": "16:49:32",
+        "what": "dbcrack/ntlm.txt",
+        "text": "More hashes to crack"
+      },
+      {
+        "at": "2026-12-10T16:57:09Z",
+        "label": "16:57:09",
+        "what": "plink.exe",
+        "text": "Remote connection tool"
+      },
+      {
+        "at": "2026-12-10T17:02:58Z",
+        "label": "17:02:58",
+        "what": "lsshare.bat, ls2.bat",
+        "text": "Lists the storage servers"
+      },
+      {
+        "at": "2026-12-10T17:03:27Z",
+        "label": "17:03:27",
+        "what": "sz.bat",
+        "text": "Hunts for passwords and backups"
+      },
+      {
+        "at": "2026-12-10T17:03:36Z",
+        "label": "17:03:36",
+        "what": "pgc.bat, pgl.bat",
+        "text": "Opens database backups"
+      },
+      {
+        "at": "2026-12-10T17:04:07Z",
+        "label": "17:04:07",
+        "what": "hunt.bat",
+        "text": "Searches all of the storage"
+      },
+      {
+        "at": "2026-12-10T17:06:16Z",
+        "label": "17:06:16",
+        "what": "chunk.ps1",
+        "text": "Downloads files from storage"
+      },
+      {
+        "at": "2026-12-10T17:12:06Z",
+        "label": "17:12:06",
+        "what": "cpw.bat, cpbig.ps1",
+        "text": "Stages backups for theft"
+      },
+      {
+        "at": "2026-12-10T17:19:06Z",
+        "label": "17:19:06",
+        "what": "restore.sh, q.sql",
+        "text": "Backups opened on the attacker’s side"
+      },
+      {
+        "at": "2026-12-10T17:32:30Z",
+        "label": "17:32:30",
+        "what": "slice.ps1, slices.sh",
+        "text": "Large-scale copying"
+      },
+      {
+        "at": "2026-12-10T18:03:01Z",
+        "label": "18:03:01",
+        "what": "pgscan.ps1",
+        "text": "Looks for database servers"
+      },
+      {
+        "at": "2026-12-10T18:08:40Z",
+        "label": "18:08:40",
+        "what": "blog.bat, adlog.bat",
+        "text": "Searches logs for logins"
+      },
+      {
+        "at": "2026-12-10T18:09:49Z",
+        "label": "18:09:49",
+        "what": "aduser.ps1",
+        "text": "Lists every user on the domain"
+      },
+      {
+        "at": "2026-12-10T18:11:14Z",
+        "label": "18:11:14",
+        "what": "dbloc.ps1, pgauth.ps1",
+        "text": "Searches for more databases"
+      },
+      {
+        "at": "2026-12-10T18:22:58Z",
+        "label": "18:22:58",
+        "what": "pgsql.ps1",
+        "text": "Tries to log in to databases"
+      },
+      {
+        "at": "2026-12-10T18:25:35Z",
+        "label": "18:25:35",
+        "what": "scram.ps1",
+        "text": "Guesses database passwords"
+      },
+      {
+        "at": "2026-12-10T18:33:50Z",
+        "label": "18:33:50",
+        "what": "pgenum.ps1",
+        "text": "Guesses database account names"
+      },
+      {
+        "at": "2026-12-10T18:40:20Z",
+        "label": "18:40:20",
+        "what": "tarsize.ps1",
+        "text": "Checks the stolen data"
+      },
+      {
+        "at": "2026-12-10T18:45:55Z",
+        "label": "18:45:55",
+        "what": "killall.bat",
+        "text": "Stops its own programs"
+      },
+      {
+        "at": "2026-12-10T19:01:35Z",
+        "label": "19:01:35",
+        "what": "ext1.bat, ext2.bat",
+        "text": "Pulls out chosen tables"
+      },
+      {
+        "at": "2026-12-10T19:47:04Z",
+        "label": "19:47:04",
+        "what": "cp_rm.bat",
+        "text": "Copies those tables out"
+      },
+      {
+        "at": "2026-12-10T19:52:38Z",
+        "label": "19:52:38",
+        "what": "cleanup.bat, clean2.bat",
+        "text": "Deletes traces"
+      },
+      {
+        "at": "2026-12-10T19:56:58Z",
+        "label": "19:56:58",
+        "what": "kill3.bat",
+        "text": "Stops what is left"
+      }
+    ]
+  }
+}

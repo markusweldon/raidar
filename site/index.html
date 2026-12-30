@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raidar: AI-driven cyber attacks, with the evidence</title>
+<meta name="description" content="Real attacks run by AI agents, rebuilt minute by minute from what investigators found. See which ones involve the software you use.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0e16">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/styles.css">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" id="logo" href="#top" aria-label="Raidar home"></a>
+  <nav aria-label="Sections"><a href="#affected">Am I affected?</a><a href="#campaigns">Campaigns</a><a href="#latest">Latest</a><a href="#how">How it works</a></nav>
+</div></header>
+
+<main class="in" id="top">
+  <div class="scan">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <a class="alert" id="alert" hidden><b>NOW</b><span></span></a>
+    <h1>AI is breaking in.<span>Here is the evidence.</span></h1>
+    <p class="sub">Real attacks run by AI agents, rebuilt minute by minute from what investigators found.</p>
+    <div class="cta"><a class="btn primary" href="#stage">Watch a break-in</a><a class="btn" href="#affected">Am I affected?</a></div>
+  </div>
+
+  <div class="card" id="stage">
+    <canvas id="lines" aria-hidden="true"></canvas>
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a replay"></div>
+    <div class="pad">
+      <h2 id="title"></h2><p class="s" id="subtitle"></p>
+      <div class="view"><div><div id="date"></div><div id="clock"></div><div class="nums" id="nums"></div></div><div id="picture"></div></div>
+      <div class="play">
+        <button id="toggle">Play</button><button id="back">Back</button><button id="next">Next</button>
+        <div class="track"><div class="rail"></div><div class="fill" id="fill"></div><div id="ticks"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the replay"></div>
+        <button id="speed" aria-label="Playback speed">1x</button>
+      </div>
+      <div class="now"><div class="tell"><div id="what"></div><div id="move"></div></div><div id="evidence"></div></div>
+      <p class="s note" id="note"></p>
+      <details><summary>Every step in this replay</summary><ol id="steps"></ol></details>
+    </div>
+  </div>
+
+  <section id="affected"><h2>Do they attack what you use?</h2><p class="lead">Pick your software. You'll see which attacks involve it and what to do first.</p>
+    <div class="pick"><div class="card pad"><label for="q">Your software</label><input id="q" type="search" placeholder="Try Jenkins or Exchange" autocomplete="off"><div id="chips"></div></div><div id="hits" aria-live="polite"></div></div>
+  </section>
+
+  <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps"></div></section>
+
+  <section id="latest"><h2>Just reported</h2><p class="lead">Not reviewed yet. These are links picked up from security publishers by keyword, not findings of ours.</p><ul class="feed card" id="feed"></ul><p class="s note" id="checked" role="status">Loading the latest reports…</p></section>
+
+  <section id="how"><h2>How a report becomes a replay</h2><div class="how">
+    <div class="card"><h3>Look for new reports hourly</h3><p class="s">Matching reports from security publishers go in the list above, marked as not reviewed.</p></div>
+    <div class="card"><h3>Trace every fact</h3><p class="s">Times, numbers and file names must come from the linked report. If the source is unsure, the replay says so.</p></div>
+    <div class="card"><h3>A person approves it</h3><p class="s">Nothing becomes a campaign or a replay until someone has read the source.</p></div>
+  </div></section>
+</main>
+
+<footer><div class="in s">
+  <p>Campaigns and replays are written by hand from the linked public reports. Spotted a mistake? <a href="https://github.com/markusweldon/raidar/issues">Tell me</a>.</p>
+  <p>By Markus Weldon. See also <a href="https://cverdict.dev">CVErdict</a>, <a href="https://openfix.dev">OpenFix</a>, <a href="https://pqcshift.dev">PQCShift</a> and <a href="https://markusweldon.github.io/agentinel/">Agentinel</a>.</p>
+</div></footer>
+</body>
+</html>

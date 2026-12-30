@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Microsoft IIS",
+    "campaigns": [
+      "us",
+      "jp"
+    ],
+    "status": "Exploited",
+    "action": "Install the 8 December .NET Framework update. Then look for .aspx files you didn’t make and rotate your ASP.NET machine keys.",
+    "cve": "CVE-2026-142748",
+    "searchTerms": [
+      "iis",
+      "asp.net",
+      ".net",
+      "windows",
+      "server"
+    ]
+  },
+  {
+    "name": "PaperCut",
+    "campaigns": [
+      "pc"
+    ],
+    "status": "Exploited",
+    "action": "Update to 26.0.8 or 25.0.15. Until then, block access from the internet.",
+    "searchTerms": [
+      "print"
+    ]
+  },
+  {
+    "name": "Microsoft Exchange",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited",
+    "action": "Install the updates. The agents got in through a flaw fixed in 2021.",
+    "cve": "CVE-2021-34473",
+    "searchTerms": [
+      "email",
+      "mail",
+      "proxyshell"
+    ]
+  },
+  {
+    "name": "Teams or Zoom",
+    "campaigns": [
+      "cw"
+    ],
+    "status": "Impersonated",
+    "action": "Never paste in a command that a meeting page tells you to run. The invites are fake; the apps aren’t broken.",
+    "searchTerms": [
+      "meeting",
+      "mac",
+      "windows"
+    ]
+  },
+  {
+    "name": "Jenkins",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited",
+    "action": "Update it and put it behind a VPN. The agents used it to read private files.",
+    "cve": "CVE-2024-23897",
+    "searchTerms": [
+      "ci"
+    ]
+  },
+  {
+    "name": "GitLab",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited",
+    "action": "Update self-hosted servers, and remove passwords and keys from public projects.",
+    "cve": "CVE-2026-19478",
+    "searchTerms": [
+      "git"
+    ]
+  },
+  {
+    "name": "Check Point gateways",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited",
+    "action": "Install the fix and change local passwords. The agents read password hashes.",
+    "cve": "CVE-2024-24919",
+    "searchTerms": [
+      "vpn",
+      "firewall"
+    ]
+  },
+  {
+    "name": "Zimbra",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited",
+    "action": "Update it. The agents used this flaw on four mail servers.",
+    "cve": "CVE-2025-68645",
+    "searchTerms": [
+      "email",
+      "mail"
+    ]
+  },
+  {
+    "name": "Artifactory",
+    "campaigns": [
+      "hu"
+    ],
+    "status": "Admin access gained",
+    "action": "Check who has admin access and take the server off the open internet.",
+    "searchTerms": [
+      "jfrog"
+    ]
+  },
+  {
+    "name": "PHP",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Tried",
+    "action": "Update PHP. The same operator tried this flaw afterwards; nobody knows if it worked.",
+    "cve": "CVE-2026-109618",
+    "searchTerms": [
+      "wordpress",
+      "web"
+    ]
+  },
+  {
+    "name": "F5 BIG-IP",
+    "campaigns": [
+      "hu"
+    ],
+    "status": "Tried",
+    "action": "Check that you have the 2022 fix. An attack script was found, but no sign that it worked.",
+    "cve": "CVE-2022-1388",
+    "searchTerms": [
+      "load",
+      "balancer"
+    ]
+  },
+  {
+    "name": "LiteLLM",
+    "campaigns": [
+      "hu"
+    ],
+    "status": "Tried",
+    "action": "Update it and turn off the SSO debug pages. A probe script was found, with no result saved.",
+    "cve": "CVE-2026-12795",
+    "searchTerms": [
+      "ai",
+      "proxy",
+      "llm"
+    ]
+  }
+]

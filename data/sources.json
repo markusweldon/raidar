@@ -1,0 +1,195 @@
+[
+  {
+    "name": "JPCERT/CC",
+    "url": "https://blogs.jpcert.or.jp/en/atom.xml",
+    "hosts": [
+      "blogs.jpcert.or.jp"
+    ]
+  },
+  {
+    "name": "CISA",
+    "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+    "hosts": [
+      "www.cisa.gov"
+    ]
+  },
+  {
+    "name": "NCSC (UK)",
+    "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+    "hosts": [
+      "www.ncsc.gov.uk"
+    ]
+  },
+  {
+    "name": "Infrawatch",
+    "url": "https://infrawatch.com/rss",
+    "hosts": [
+      "infrawatch.com"
+    ]
+  },
+  {
+    "name": "Group-IB",
+    "url": "https://www.group-ib.com/feed/blogfeed/",
+    "hosts": [
+      "www.group-ib.com"
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+    "hosts": [
+      "www.microsoft.com"
+    ]
+  },
+  {
+    "name": "Unit 42",
+    "url": "https://unit42.paloaltonetworks.com/feed/",
+    "hosts": [
+      "unit42.paloaltonetworks.com"
+    ]
+  },
+  {
+    "name": "Google Threat Intelligence",
+    "url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
+    "hosts": [
+      "cloudblog.withgoogle.com",
+      "cloud.google.com"
+    ]
+  },
+  {
+    "name": "Cisco Talos",
+    "url": "https://blog.talosintelligence.com/rss/",
+    "hosts": [
+      "blog.talosintelligence.com"
+    ]
+  },
+  {
+    "name": "Check Point Research",
+    "url": "https://research.checkpoint.com/feed/",
+    "hosts": [
+      "research.checkpoint.com"
+    ]
+  },
+  {
+    "name": "SentinelLABS",
+    "url": "https://www.sentinelone.com/labs/feed/",
+    "hosts": [
+      "www.sentinelone.com"
+    ]
+  },
+  {
+    "name": "Securelist",
+    "url": "https://securelist.com/feed/",
+    "hosts": [
+      "securelist.com"
+    ]
+  },
+  {
+    "name": "ESET",
+    "url": "https://www.eset.com/blog/en/rss/feed/",
+    "hosts": [
+      "www.eset.com",
+      "www.welivesecurity.com"
+    ]
+  },
+  {
+    "name": "AhnLab",
+    "url": "https://asec.ahnlab.com/en/feed/",
+    "hosts": [
+      "asec.ahnlab.com"
+    ]
+  },
+  {
+    "name": "Sekoia",
+    "url": "https://www.sekoia.com/blog/rss.xml",
+    "hosts": [
+      "www.sekoia.com",
+      "blog.sekoia.io"
+    ]
+  },
+  {
+    "name": "Sysdig",
+    "url": "https://www.sysdig.com/rss-rewrite/rss.xml",
+    "hosts": [
+      "www.sysdig.com",
+      "sysdig.com"
+    ]
+  },
+  {
+    "name": "Wiz",
+    "url": "https://www.wiz.io/feed/rss.xml",
+    "hosts": [
+      "www.wiz.io"
+    ]
+  },
+  {
+    "name": "Elastic Security Labs",
+    "url": "https://www.elastic.co/security-labs/rss/feed.xml",
+    "hosts": [
+      "www.elastic.co"
+    ]
+  },
+  {
+    "name": "GreyNoise",
+    "url": "https://www.greynoise.io/blog/rss.xml",
+    "hosts": [
+      "www.greynoise.io"
+    ]
+  },
+  {
+    "name": "Recorded Future",
+    "url": "https://www.recordedfuture.com/feed",
+    "hosts": [
+      "www.recordedfuture.com"
+    ]
+  },
+  {
+    "name": "Rapid7",
+    "url": "https://www.rapid7.com/rss.xml",
+    "hosts": [
+      "www.rapid7.com"
+    ]
+  },
+  {
+    "name": "Proofpoint",
+    "url": "https://www.proofpoint.com/us/rss.xml",
+    "hosts": [
+      "www.proofpoint.com"
+    ]
+  },
+  {
+    "name": "Cloudflare",
+    "url": "https://blog.cloudflare.com/tag/security/rss/",
+    "hosts": [
+      "blog.cloudflare.com"
+    ]
+  },
+  {
+    "name": "Silent Push",
+    "url": "https://www.silentpush.com/feed/",
+    "hosts": [
+      "www.silentpush.com"
+    ]
+  },
+  {
+    "name": "Flare",
+    "url": "https://flare.io/feed",
+    "hosts": [
+      "flare.io"
+    ]
+  },
+  {
+    "name": "Hudson Rock",
+    "url": "https://www.infostealers.com/feed/",
+    "hosts": [
+      "www.infostealers.com"
+    ]
+  },
+  {
+    "name": "SOCRadar",
+    "url": "https://socradar.io/feed/",
+    "hosts": [
+      "socradar.io"
+    ]
+  }
+]

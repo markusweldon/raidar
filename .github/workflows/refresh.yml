@@ -1,0 +1,61 @@
+# Looks for new reports every hour and publishes the list to the `data` branch as feed.json.
+# It never touches the reviewed campaigns and replays in data/ on main.
+name: refresh-data
+
+on:
+  schedule:
+    # Minute 43 avoids the rush at the top of the hour.
+    - cron: '43 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  # Reads other sites' feeds, so it gets no write access. It installs nothing: the collector
+  # only uses Node itself.
+  collect:
+    if: github.event_name != 'schedule' || github.repository == 'markusweldon/raidar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Get the last published feed
+        run: |
+          mkdir -p published
+          if git fetch --no-tags --depth=1 origin refs/heads/data; then
+            git show FETCH_HEAD:feed.json > published/feed.json
+          else
+            echo "No data branch yet."
+          fi
+      - run: node pipeline/collect.ts --out out --previous published/feed.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: feed
+          path: out/feed.json
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: feed
+          path: out
+      - run: bash scripts/publish-feed.sh out/feed.json

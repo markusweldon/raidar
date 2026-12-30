@@ -1,0 +1,80 @@
+/** Checks the reviewed data: every claim has a source, every reference resolves, every time is in order. */
+import { readdirSync, readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+type Json = Record<string, any>;
+const root = new URL('../data/', import.meta.url);
+const read = (f: string) => JSON.parse(readFileSync(new URL(f, root), 'utf8'));
+
+export function check(campaigns: Json[], products: Json[], replays: Json[]): string[] {
+  const errors: string[] = [];
+  const need = (ok: unknown, msg: string) => { if (!ok) errors.push(msg); };
+  const text = (o: Json, keys: string[], at: string) => { for (const k of keys) need(typeof o[k] === 'string' && o[k].trim(), `${at}: "${k}" is missing`); };
+  const source = (o: Json, at: string) => need(o.source?.name && /^https:\/\//.test(o.source?.url ?? ''), `${at}: needs a source with an https link`);
+  // The site inserts this text as HTML, so markup is never allowed in it.
+  const noMarkup = (o: unknown, at: string): void => {
+    if (typeof o === 'string') need(!/[<>]/.test(o), `${at}: contains < or >`);
+    else if (o && typeof o === 'object') for (const v of Object.values(o)) noMarkup(v, at);
+  };
+
+  const ids = new Set<string>();
+  for (const c of campaigns) {
+    const at = `campaign ${c.id}`;
+    need(/^[a-z0-9-]+$/.test(c.id ?? ''), `${at}: bad id`);
+    need(!ids.has(c.id), `${at}: used twice`);
+    ids.add(c.id);
+    text(c, ['figure', 'figureLabel', 'title', 'summary', 'when', 'aiTool', 'evidence', 'unknown'], at);
+    source(c, at);
+    noMarkup(c, at);
+  }
+  for (const p of products) {
+    const at = `product ${p.name}`;
+    text(p, ['name', 'action'], at);
+    need(['Exploited', 'Impersonated', 'Admin access gained', 'Tried'].includes(p.status), `${at}: unknown status "${p.status}"`);
+    need(p.campaigns?.length && p.campaigns.every((id: string) => ids.has(id)), `${at}: names a campaign that doesn't exist`);
+    need(!p.cve || /^CVE-\d{4}-\d{4,}$/.test(p.cve), `${at}: bad CVE`);
+    noMarkup(p, at);
+  }
+  for (const r of replays) {
+    const at = `replay ${r.id}`;
+    text(r, ['tab', 'title', 'subtitle', 'note'], at);
+    source(r, at);
+    noMarkup(r, at);
+    need(ids.has(r.campaign), `${at}: campaign doesn't exist`);
+    need(Boolean(r.servers) !== Boolean(r.nodes), `${at}: needs either servers or nodes`);
+    const from = Date.parse(r.from), to = Date.parse(r.to);
+    need(from < to, `${at}: ends before it starts`);
+    for (const [name, list] of Object.entries({ steps: r.steps ?? [], evidence: r.evidence?.items ?? [], nodes: r.nodes ?? [] }) as [string, Json[]][]) {
+      let last = from;
+      need(name === 'nodes' || list.length, `${at}: no ${name}`);
+      for (const e of list) {
+        const t = Date.parse(e.at);
+        need(t >= last && t <= to, `${at}: ${name} out of order or range at ${e.at}`);
+        last = t;
+      }
+    }
+  }
+  return errors;
+}
+
+/** An alert must end within a month, so somebody has to decide to keep it. */
+export function checkAlert(a: Json, now: Date): string[] {
+  const errors: string[] = [];
+  if (!a.text?.trim() || !/^https:\/\//.test(a.url ?? '')) errors.push('alert: needs text and an https link');
+  const until = Date.parse(a.until);
+  if (Number.isNaN(until) || until > now.getTime() + 31 * 86_400_000) errors.push('alert: "until" must be a date within a month');
+  return errors;
+}
+
+export function loadAll(): [Json[], Json[], Json[]] {
+  const replays = readdirSync(new URL('replays/', root)).filter((f) => f.endsWith('.json')).map((f) => read(`replays/${f}`));
+  return [read('campaigns.json'), read('products.json'), replays];
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const all = loadAll();
+  const errors = [...check(...all), ...checkAlert(read('alert.json'), new Date())];
+  for (const e of errors) console.error(e);
+  if (errors.length) process.exit(1);
+  console.log(`${all[0].length} campaigns, ${all[1].length} products and ${all[2].length} replays are valid.`);
+}
