@@ -217,7 +217,7 @@ body::before{opacity:.45}
 #evidence li,#evidence .r0 li{grid-template-columns:7.4em 1fr}
 #evidence li span{grid-column:2}}
 /* logo: only the beam moves, about the red target at its center */
-.beam{transform-origin:32px 32px;animation:turn 5s linear infinite}
+.beam{transform-origin:32px 34px;animation:turn 5s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
 .blip>i{pointer-events:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
