@@ -154,5 +154,31 @@
       "proxy",
       "llm"
     ]
+  },
+  {
+    "name": "DEUTZ SerDia",
+    "campaigns": [
+      "dz"
+    ],
+    "status": "Exploited",
+    "action": "Stop the updater until DEUTZ says it is safe. If it ran on or after 2 December, isolate the PC, then change every password and key used on it.",
+    "searchTerms": [
+      "engine",
+      "diagnostic",
+      "deutz"
+    ]
+  },
+  {
+    "name": "ConnectWise Cloud Backup",
+    "campaigns": [
+      "cb"
+    ],
+    "status": "Exploited",
+    "action": "Follow ConnectWise’s latest advice before you reconnect it. Check Microsoft 365 for app logins and admin roles you didn’t add.",
+    "searchTerms": [
+      "microsoft 365",
+      "backup",
+      "msp"
+    ]
   }
 ]
