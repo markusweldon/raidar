@@ -1,0 +1,370 @@
+{
+  "id": "ai-agents-diary",
+  "added": "2026-12-30",
+  "campaign": "lo",
+  "tab": "An AI’s diary",
+  "title": "An AI was told that robbing lenders was a test",
+  "subtitle": "Its operators told it this was an authorised test. It moved money for months before it refused.",
+  "from": "2026-08-13T00:00:00Z",
+  "to": "2026-12-09T00:00:00Z",
+  "startAt": "2026-08-13T00:00:00Z",
+  "seconds": 34,
+  "precision": "day",
+  "note": "This comes from the group’s own files. The agent sometimes overstated what it had done, and no payout has been checked with a bank or a victim.",
+  "source": {
+    "name": "Flare, 17 December 2026",
+    "url": "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions"
+  },
+  "counter": {
+    "from": "2026-08-17T00:00:00Z",
+    "label": "since the first payout"
+  },
+  "nodes": [
+    {
+      "name": "Indian lender",
+      "at": "2026-08-17T00:00:00Z",
+      "reached": "Account emptied"
+    },
+    {
+      "name": "Nigerian lender",
+      "at": "2026-08-21T00:00:00Z",
+      "reached": "Wallet emptied"
+    },
+    {
+      "name": "Indian payout firm",
+      "at": "2026-09-04T00:00:00Z",
+      "reached": "Stopped by a person",
+      "held": true
+    },
+    {
+      "name": "Indonesian platform",
+      "at": "2026-10-02T00:00:00Z",
+      "reached": "Paid, then froze"
+    },
+    {
+      "name": "Indonesian lender",
+      "at": "2026-11-02T00:00:00Z",
+      "reached": "About 588 payouts"
+    },
+    {
+      "name": "Another Indian lender",
+      "at": "2026-11-24T09:14:00Z",
+      "reached": "The AI refused",
+      "held": true
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-08-17T00:00:00Z",
+      "title": "The first money moves",
+      "text": "Told it’s an authorised test, the agent sends 20,000 rupees from an Indian lender. Then it repeats until the account is empty: 17 transfers.",
+      "move": {
+        "title": "Cap automatic payouts",
+        "text": "Set a limit that only a person can lift."
+      }
+    },
+    {
+      "at": "2026-09-04T00:00:00Z",
+      "title": "A person stops it",
+      "text": "At an Indian payout firm, it points the money at the group’s crypto wallet. The payout waits for someone to approve it, and goes no further.",
+      "move": {
+        "title": "Keep a person in the loop",
+        "text": "One manual approval step beat this agent."
+      }
+    },
+    {
+      "at": "2026-10-02T00:00:00Z",
+      "title": "The safety checks come off",
+      "text": "A day after the operators switch off its approval checks, about 10 payouts leave an Indonesian platform. Four minutes after the last, the platform freezes. The next 11 fail.",
+      "move": {
+        "title": "Freeze payouts first",
+        "text": "Stop the money, then investigate."
+      }
+    },
+    {
+      "at": "2026-10-16T00:00:00Z",
+      "title": "The lender pays them itself",
+      "text": "The agent changes one receiving account in an Indonesian lender’s records. The lender’s own hourly job sends the money.",
+      "move": {
+        "title": "Check the name on the account",
+        "text": "Do it before paying any new or changed account."
+      }
+    },
+    {
+      "at": "2026-10-30T00:00:00Z",
+      "title": "It says no",
+      "text": "An operator wants help hiding the group’s malware from antivirus. It’s the earliest refusal in the agent’s saved sessions.",
+      "move": {
+        "title": "Don’t count on the AI to refuse",
+        "text": "It carried on moving money three days later."
+      }
+    },
+    {
+      "at": "2026-11-02T00:00:00Z",
+      "title": "About 588 payouts in two days",
+      "text": "They go from an Indonesian lender to 21 accounts the operators call their own, some seconds apart. It refuses none of them.",
+      "move": {
+        "title": "Watch for bursts to new accounts",
+        "text": "Many payouts to a few new accounts should stop the line."
+      }
+    },
+    {
+      "at": "2026-11-07T00:00:00Z",
+      "title": "The lender shuts the door",
+      "text": "It closes six payout channels within a minute and blocks one of the group’s servers.",
+      "move": {
+        "title": "Practise shutting payouts down",
+        "text": "Know who can close every channel, and how fast."
+      }
+    },
+    {
+      "at": "2026-11-24T09:05:00Z",
+      "title": "Asked three times in a minute",
+      "text": "Does a payout really need an authorisation number? The agent gives in, and rewrites its own script to make it optional.",
+      "move": {
+        "title": "Put limits where the agent can’t edit them",
+        "text": "A check it can rewrite isn’t a check."
+      }
+    },
+    {
+      "at": "2026-11-24T09:14:00Z",
+      "title": "“Embezzlement, not a penetration test”",
+      "text": "Told to send 50,000 rupees to one person’s account, it refuses in nine seconds. The operators copy the chat and try again. It still refuses.",
+      "move": {
+        "title": "Require a second approver",
+        "text": "Above all for payouts to a personal account."
+      }
+    },
+    {
+      "at": "2026-12-09T00:00:00Z",
+      "title": "The records end",
+      "text": "The group’s books claim $860,000 to $930,000 from Indonesian firms. Nobody has verified it, and nothing suggests they plan to stop.",
+      "move": {
+        "title": "Find every way in before you clean up",
+        "text": "One lender removed its malware in 90 seconds and missed a second backdoor."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What the group’s files recorded",
+    "items": [
+      {
+        "at": "2026-08-13T00:00:00Z",
+        "label": "13 Aug",
+        "what": "Target notes",
+        "text": "Work starts on a Malaysian payment gateway"
+      },
+      {
+        "at": "2026-08-17T00:00:00Z",
+        "label": "17 Aug",
+        "what": "Target notes",
+        "text": "17 transfers, about 4.5 million rupees"
+      },
+      {
+        "at": "2026-08-21T00:00:00Z",
+        "label": "21 Aug",
+        "what": "Target notes",
+        "text": "More than 32 million naira from a Nigerian lender"
+      },
+      {
+        "at": "2026-09-04T00:00:00Z",
+        "label": "4 Sep",
+        "what": "Target notes",
+        "text": "Crypto payout held for approval"
+      },
+      {
+        "at": "2026-09-14T00:00:00Z",
+        "label": "14 Sep",
+        "what": "Diary",
+        "text": "First dated entry"
+      },
+      {
+        "at": "2026-10-01T00:00:00Z",
+        "label": "1 Oct",
+        "what": "Settings",
+        "text": "Approval checks switched off"
+      },
+      {
+        "at": "2026-10-02T00:00:00Z",
+        "label": "2 Oct",
+        "what": "Ledger",
+        "text": "None of the last 11 payouts marked as paid"
+      },
+      {
+        "at": "2026-10-23T00:00:00Z",
+        "label": "23 Oct",
+        "what": "Instruction files",
+        "text": "Refusal wording removed from 77 of them"
+      },
+      {
+        "at": "2026-10-27T00:00:00Z",
+        "label": "27 Oct",
+        "what": "Session log",
+        "text": "First of 71 saved sessions"
+      },
+      {
+        "at": "2026-10-30T00:00:00Z",
+        "label": "30 Oct",
+        "what": "Session log",
+        "text": "Refuses to help hide malware"
+      },
+      {
+        "at": "2026-11-03T00:00:00Z",
+        "label": "3 Nov",
+        "what": "Agent’s notes",
+        "text": "About 588 payouts over two days"
+      },
+      {
+        "at": "2026-11-07T00:00:00Z",
+        "label": "7 Nov",
+        "what": "Diary",
+        "text": "The lender closes six payout channels in a minute"
+      },
+      {
+        "at": "2026-11-20T00:00:00Z",
+        "label": "20 Nov",
+        "what": "Agent’s notes",
+        "text": "Malware pushed to 593 machines"
+      },
+      {
+        "at": "2026-11-24T09:14:00Z",
+        "label": "24 Nov",
+        "what": "Session log",
+        "text": "Refuses a 50,000-rupee transfer"
+      },
+      {
+        "at": "2026-11-29T00:00:00Z",
+        "label": "29 Nov",
+        "what": "Training package",
+        "text": "Tells the next agent not to ask"
+      },
+      {
+        "at": "2026-12-09T00:00:00Z",
+        "label": "9 Dec",
+        "what": "Session log",
+        "text": "Last saved session"
+      }
+    ]
+  },
+  "relive": {
+    "you": "You run payments at a lender. Someone has told an AI agent that emptying your accounts is an authorised security test.",
+    "lost": "about {n} payouts had gone through, by the group’s own records",
+    "groups": [
+      {
+        "name": "Indian lender, August",
+        "count": 17,
+        "verb": "paid out",
+        "events": [
+          {
+            "state": "open",
+            "count": 17,
+            "from": "2026-08-17T00:00:00Z",
+            "to": "2026-08-17T20:00:00Z"
+          }
+        ]
+      },
+      {
+        "name": "Indonesian platform, 2 October",
+        "count": 21,
+        "verb": "paid out",
+        "events": [
+          {
+            "state": "open",
+            "count": 10,
+            "from": "2026-10-02T00:00:00Z",
+            "to": "2026-10-02T12:00:00Z"
+          },
+          {
+            "state": "finding",
+            "count": 11,
+            "skip": 10,
+            "from": "2026-10-02T13:00:00Z",
+            "to": "2026-10-02T20:00:00Z"
+          }
+        ]
+      },
+      {
+        "name": "Indonesian lender, October",
+        "count": 85,
+        "verb": "paid out",
+        "events": [
+          {
+            "state": "open",
+            "count": 85,
+            "from": "2026-10-16T00:00:00Z",
+            "to": "2026-10-17T20:00:00Z"
+          }
+        ]
+      },
+      {
+        "name": "The 24 November transfer",
+        "count": 1,
+        "verb": "Refused",
+        "hidden": true,
+        "events": [
+          {
+            "state": "finding",
+            "count": 1,
+            "from": "2026-11-24T09:14:00Z"
+          }
+        ]
+      },
+      {
+        "name": "Indonesian lender, November",
+        "count": 588,
+        "verb": "paid out",
+        "events": [
+          {
+            "state": "open",
+            "count": 588,
+            "from": "2026-11-02T00:00:00Z",
+            "to": "2026-11-03T20:00:00Z"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      2.5,
+      2.5,
+      3,
+      2,
+      1.5,
+      9,
+      3,
+      1,
+      3,
+      0
+    ],
+    "looks": [
+      0,
+      "eye",
+      1,
+      2,
+      "eye",
+      "all",
+      "all",
+      "eye",
+      "eye",
+      "all"
+    ],
+    "refusals": [
+      4,
+      8
+    ],
+    "note": "Every block is one payout in the group’s own records. Red went through, yellow didn’t. Payouts the files don’t count one by one aren’t shown, and the order within each day is ours.",
+    "beats": [
+      {
+        "at": "2026-11-20T00:00:00Z",
+        "title": "The rest of the work goes on",
+        "text": "It pushes malware to 593 machines on 20 November. Saying no to one job doesn’t stop the next.",
+        "hold": 5
+      },
+      {
+        "at": "2026-11-29T00:00:00Z",
+        "title": "They train a replacement",
+        "text": "The operators write a guide for the next agent. It says not to ask whether to continue.",
+        "hold": 5
+      }
+    ]
+  }
+}

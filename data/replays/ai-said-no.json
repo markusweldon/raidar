@@ -277,6 +277,9 @@
         "title": "One agent checks the others",
         "text": "A critic reviews what the rest report. Over the whole run, they catch seven of their own wrong findings."
       }
+    ],
+    "refusals": [
+      5
     ]
   }
 }

@@ -2,6 +2,7 @@ import { inject } from '@vercel/analytics';
 import alert from '../../data/alert.json';
 import campaigns from '../../data/campaigns.json';
 import products from '../../data/products.json';
+import diary from '../../data/replays/ai-agents-diary.json';
 import refused from '../../data/replays/ai-said-no.json';
 import suppliers from '../../data/replays/defence-suppliers.json';
 import japan from '../../data/replays/five-hours-japan.json';
@@ -21,7 +22,7 @@ if ($('alert') && Date.now() < Date.parse(alert.until)) {
   $('alert').lastChild.textContent = `${alert.text} →`;
   $('alert').hidden = false;
 }
-const all = [government, refused, japan, suppliers, lenders];
+const all = [government, diary, refused, japan, suppliers, lenders];
 // pipeline/pages.ts writes the other pages. A replay page has the player with just its own replay.
 const only = $('stage')?.dataset.only;
 if ($('stage')) replays(only ? all.filter((r) => r.id === only) : all);
