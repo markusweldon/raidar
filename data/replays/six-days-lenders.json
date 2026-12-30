@@ -134,7 +134,8 @@
             "state": "finding",
             "count": 11,
             "from": "2026-12-09T20:38:00Z",
-            "to": "2026-12-14T10:07:00Z"
+            "to": "2026-12-14T10:07:00Z",
+            "say": "look for a way in"
           }
         ],
         "verb": "attacked"
@@ -147,7 +148,8 @@
             "state": "finding",
             "count": 7,
             "from": "2026-12-14T07:35:00Z",
-            "to": "2026-12-15T09:34:00Z"
+            "to": "2026-12-15T09:34:00Z",
+            "say": "look for a way in"
           }
         ],
         "verb": "attacked"
@@ -173,6 +175,67 @@
         "at": "2026-12-12T00:00:00Z",
         "title": "The payment systems say no",
         "text": "The agents learn how to request payouts, then forge some. The saved replies show them being turned down."
+      }
+    ],
+    "key": {
+      "miss": "Attacked, not broken into"
+    },
+    "log": [
+      {
+        "at": "2026-12-09T20:38:00Z",
+        "who": "order",
+        "text": "Starts the first task against lenders and payment firms."
+      },
+      {
+        "at": "2026-12-09T21:38:00Z",
+        "who": "agent",
+        "text": "A supervisor checks on the others every 10 to 12 minutes."
+      },
+      {
+        "at": "2026-12-12T00:00:00Z",
+        "label": "9–14 Dec",
+        "who": "agent",
+        "text": "Learns a payment system’s rules and forges payout requests."
+      },
+      {
+        "at": "2026-12-12T00:00:00Z",
+        "label": "9–14 Dec",
+        "who": "stopped",
+        "text": "The saved replies show them turned down."
+      },
+      {
+        "at": "2026-12-14T07:35:00Z",
+        "who": "order",
+        "text": "Five attacks at once on betting sites, from one template."
+      },
+      {
+        "at": "2026-12-14T10:07:00Z",
+        "label": "9–14 Dec",
+        "who": "result",
+        "text": "1,227 phone numbers exposed on one test system."
+      },
+      {
+        "at": "2026-12-15T00:00:00Z",
+        "label": "14–15 Dec",
+        "who": "agent",
+        "text": "Gets past one site’s firewall."
+      },
+      {
+        "at": "2026-12-15T09:34:00Z",
+        "label": "14–15 Dec",
+        "who": "stopped",
+        "text": "An emailed code still blocks the payout change."
+      },
+      {
+        "at": "2026-12-15T09:34:00Z",
+        "label": "14–15 Dec",
+        "who": "order",
+        "text": "Pause there. A person will paste in the code."
+      },
+      {
+        "at": "2026-12-15T09:34:00Z",
+        "who": "result",
+        "text": "No theft confirmed in the files."
       }
     ]
   }

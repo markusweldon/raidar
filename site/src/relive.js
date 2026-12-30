@@ -2,7 +2,7 @@
 import { claims, reliveUrl, replayUrl } from './cards.ts';
 import { $, calm, clock, day, ms } from './dom.js';
 import { sound } from './sound.js';
-import { at, done, events, lost, schedule, span, turns } from './timeline.ts';
+import { WHO, at, done, events, lost, refusing, schedule, span, turns } from './timeline.ts';
 import { world } from './world.js';
 
 const num = (n) => n.toLocaleString('en-US');
@@ -22,6 +22,7 @@ export function relive(r, campaign, all) {
   const order = v.groups.map((g) => shuffle(g.count)), noise = sound();
   const fell = v.mine && turns(list.find((e) => e.group === v.mine.group && e.lost), v.mine.rank);
   const first = Math.min(...list.map((e) => e.from)), moment = (t) => (daily ? day(t) : `${clock(t)} UTC`);
+  const oneDay = day(ms(r.from)) === day(ms(r.to)), stamp = (l) => l.label ?? (daily ? day(ms(l.at), 'short') : oneDay ? clock(ms(l.at)) : `${day(ms(l.at), 'short')} ${clock(ms(l.at))}`);
   let scene = null;
   try { scene = world($('world'), v.groups, calm, v.mine && [v.mine.group, order[v.mine.group][v.mine.rank]]); } catch (e) { console.warn('Relive: no 3D here.', e); }
   const mine = scene && v.mine && scene.spot(v.mine.group, order[v.mine.group][v.mine.rank]);
@@ -33,11 +34,12 @@ export function relive(r, campaign, all) {
       .filter((b) => b.at > p.at && b.at <= p.next).sort((a, b) => a.at - b.at).map((b) => ({ ...b, step: i })),
   ]);
 
-  root.insertAdjacentHTML('beforeend', `<div id="marks" aria-hidden="true">${v.groups.map((g) => `<div class="mark"><b>${g.name}</b><span></span></div>`).join('')}${mine ? '<div class="mark me"><b>Yours</b></div>' : ''}</div>
+  root.insertAdjacentHTML('beforeend', `<div id="marks" aria-hidden="true">${v.groups.map((g) => `<div class="mark"><b>${g.name}</b><span></span></div>`).join('')}${mine ? '<div class="mark me"><b>Yours</b></div>' : ''}</div>${scene ? '<div class="mark ai" aria-hidden="true"><b>The attacker’s AI</b><span></span></div>' : ''}<div id="says" aria-hidden="true">${'<b></b>'.repeat(7)}</div>
 <div id="hud" hidden>
   <div class="when"><div id="r-clock"></div><div id="r-date"></div></div>
   <div class="tale" aria-live="polite"><h2 id="r-title"></h2><p id="r-text"></p></div>
-  <div class="files" aria-hidden="true"><h3>${r.evidence.title}</h3><ol id="r-files"></ol></div>
+  <div class="term"><h3>Attack log<span>Our summary of the records</span></h3><ol id="r-log"></ol></div>
+  <ul class="keys">${v.key.hit ? `<li class="hit">${v.key.hit}</li>` : ''}<li>${v.key.miss}</li></ul>
   <div class="bar"><button id="r-catch" class="btn">I’d have caught it by now</button>
     <div class="ctl"><button id="r-back" aria-label="Previous step">${svg(icon.back)}</button><button id="r-play" aria-label="Pause">${svg(icon.pause)}</button><button id="r-next" aria-label="Next step">${svg(icon.next)}</button></div>
     <div class="ticks" id="r-ticks">${parts.map((p) => `<button style="flex:${(p.hold + p.run).toFixed(2)}" aria-label="Go to: ${r.steps[p.step].title}"><i></i></button>`).join('')}</div>
@@ -46,9 +48,9 @@ export function relive(r, campaign, all) {
 <div class="panel end" id="end" hidden></div>`);
   $('begin').innerHTML = '<button class="btn primary" id="loud">Start with sound</button><button class="btn" id="quiet">Start without sound</button>';
 
-  const marks = [...document.querySelectorAll('.mark')], ticks = [...$('r-ticks').children];
+  const marks = [...$('marks').children], ai = root.querySelector('.ai'), says = [...$('says').children], ticks = [...$('r-ticks').children];
   $('marks').classList.toggle('flat', !scene);
-  let s = 0, playing = false, started = false, over = false, step = -1, time = parts[0].at, look = null, files = 0, caught = null, line = null, hold = 0, before = performance.now();
+  let s = 0, playing = false, started = false, over = false, step = -1, time = parts[0].at, look = null, typed = 0, letters = 0, due = 0, caught = null, line = null, hold = 0, before = performance.now();
 
   function paint(live) {
     const now = at(parts, s);
@@ -56,14 +58,14 @@ export function relive(r, campaign, all) {
     if (list.some((e) => done(e, time) < e.n)) { scene?.clear(); for (const e of list) e.n = 0; live = false; }
     for (const e of list) {
       const n = done(e, time);
-      for (let k = e.n; k < n; k++) scene?.set(e.group, e.state === 'seen' ? k : order[e.group][e.skip + k], e.state, live);
+      for (let k = e.n; k < n; k++) scene?.set(e.group, e.state === 'seen' ? k : order[e.group][e.skip + k], e.state, live, e.say);
       if (live && n > e.n && e.lost) noise.hit();
       e.n = n;
     }
     noise.tension(lost(list, time) / Math.max(1, lost(list, parts.at(-1).at)));
     $('r-clock').textContent = daily ? day(time, 'short') : clock(time);
     const here = new Date(time);
-    $('r-date').textContent = daily ? here.getUTCFullYear() : `${day(time)} ${here.getUTCFullYear()}, UTC. ${here.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} where you are.`;
+    $('r-date').textContent = daily ? here.getUTCFullYear() : `${day(time, 'short')} ${here.getUTCFullYear()}, UTC. ${here.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} where you are.`;
     v.groups.forEach((g, i) => {
       const own = list.filter((e) => e.group === i), main = own.find((e) => e.lost) ?? own[0];
       marks[i].lastChild.textContent = g.count === 1 ? (main.n ? g.verb : '') : `${num(main.n)} of ${num(g.count)} ${g.verb}`;
@@ -75,20 +77,34 @@ export function relive(r, campaign, all) {
       say(line);
       if (live) line.kind ? noise.fell() : noise.step();
       hold = live ? line.hold ?? (line.kind ? 4 : 0) : 0; // stop the clock so it sinks in
-      scene?.refuse(!!v.refusals?.includes(step) && line === lines.find((l) => l.step === step));
+      mood();
       aim(line.look);
     }
     // While the clock runs through a long stretch, pull back to see all of it.
     if (now.running && parts[step].run > 5 && !line.kind) aim('all');
     if (mine) marks.at(-1).classList.toggle('fell', time >= fell);
-    const { items } = r.evidence, n = items.filter((e) => ms(e.at) <= time).length;
-    if (n !== files) {
-      if (live && n > files) noise.file();
-      files = n;
-      $('r-files').innerHTML = items.slice(Math.max(0, n - 4), n).map((e) => `<li><time>${e.label}</time><code>${e.what}</code><span>${e.text}</span></li>`).join('');
-      $('r-files').parentElement.classList.toggle('some', n > 0);
-    }
+    due = v.log.filter((l) => ms(l.at) <= time).length;
+    if (!live || calm || due < typed) { typed = due; letters = 0; show(); }
     ticks.forEach((b, i) => { const p = parts[i]; b.firstChild.style.width = `${Math.min(1, Math.max(0, (s - p.start) / (p.hold + p.run))) * 100}%`; b.toggleAttribute('aria-current', i === step); });
+  }
+  /** The log so far, with the line being typed at the end. */
+  function show() {
+    const part = letters > 0 ? [{ ...v.log[typed], cut: Math.floor(letters) }] : [];
+    $('r-log').innerHTML = [...v.log.slice(Math.max(0, typed - 6 + part.length), typed), ...part].map((l) => `<li class="${l.who}"><time>${stamp(l)}</time><b>${WHO[l.who]}</b><span>${l.text.slice(0, l.cut)}${l.cut === undefined ? '' : '<i></i>'}</span></li>`).join('');
+    mood();
+  }
+  function type(dt) {
+    if (typed >= due) return;
+    if (!letters) noise.file();
+    letters += dt * (due - typed > 3 ? 110 : 48);
+    if (letters >= v.log[typed].text.length + 12) { typed++; letters = 0; } // a short pause after each line
+    show();
+  }
+  /** The eye follows the log: green once the AI has said no, red again if it gives in. */
+  function mood() {
+    const no = step >= 0 && line === lines.find((l) => l.step === step) && refusing(v.log.slice(0, typed), parts[step].at);
+    scene?.refuse(no);
+    if (ai) { ai.classList.toggle('no', no); ai.lastChild.textContent = no ? 'Refusing' : ''; }
   }
   function aim(what) { if (what !== look) { look = what; scene?.look(what, mine, calm); } }
   function say({ title, text, kind = '' }) { const t = $('r-title').parentElement; t.className = `tale ${kind}`; void t.offsetWidth; t.classList.add('fresh'); $('r-title').textContent = title; $('r-text').textContent = text; }
@@ -103,7 +119,7 @@ export function relive(r, campaign, all) {
     if (started) return;
     started = true;
     if (loud) hear(true);
-    $('intro').hidden = true; $('hud').hidden = false; root.classList.add('on');
+    $('intro').hidden = true; $('hud').hidden = false; root.classList.add('on'); scene?.room();
     go(0); play(!calm);
     $('r-play').focus({ preventScroll: true });
   }
@@ -162,16 +178,35 @@ export function relive(r, campaign, all) {
     before = t;
     if (playing && !over && hold > 0) hold -= dt;
     else if (playing && !over) { s += dt; if (s >= total) finish(); else paint(true); }
+    if (started && !over) type(dt);
     if (scene) {
       scene.frame(dt);
       const tall = innerWidth <= 860;
-      marks.forEach((m, i) => {
-        const secret = v.groups[i]?.hidden && !list.some((e) => e.group === i && e.n);
+      const e = scene.screen(scene.eye);
+      ai.classList.toggle('show', !over && !!e && (!started || look === 'eye' || look === 'all') && e[1] > (tall && started ? 215 : 40) && e[0] > innerWidth * (tall ? 0.2 : 0.45));
+      if (e) ai.style.transform = `translate(${e[0].toFixed(1)}px,${e[1].toFixed(1)}px)`;
+      const taken = [], box = root.querySelector('.term').getBoundingClientRect(), floor = tall ? $('r-title').getBoundingClientRect().top - 12 : innerHeight * 0.8;
+      const flying = started && !over ? scene.words() : [], tale = $('r-title').parentElement.getBoundingClientRect();
+      marks.toReversed().forEach((m, back) => {
+        const i = marks.length - 1 - back, secret = v.groups[i]?.hidden && !list.some((e) => e.group === i && e.n);
         const own = mine && i === marks.length - 1, p = scene.screen(own ? [mine.x, mine.h * 1.7, mine.z] : scene.label(i));
-        const files = !tall && p && p[0] > innerWidth * 0.66 && p[1] < innerHeight * 0.4;
-        const show = !secret && (own || !files) && started && !over && p && p[0] > (tall ? 95 : innerWidth * 0.36) && p[0] < innerWidth - (tall ? 60 : 20) && p[1] > 70 && p[1] < innerHeight * (tall ? 0.52 : 0.8) && (own || look !== 'mine') && (own || look !== 'eye');
-        m.classList.toggle('show', !!show);
+        const log = !tall && p && p[0] + m.firstChild.textContent.length * 4.2 > box.left && p[1] < box.bottom + 40;
+        const show = !secret && (own || !log) && started && !over && p && p[0] > (tall ? 95 : innerWidth * 0.36) && p[0] < innerWidth - (tall ? 60 : 20) && p[1] > (tall ? 185 : 70) && p[1] < floor && (own || look !== 'mine') && (own || look !== 'eye');
+        // Never draw one name over another; yours goes first.
+        const half = m.firstChild.textContent.length * 4.2, clash = show && taken.some(([x, y, w]) => Math.abs(x - p[0]) < w + half && Math.abs(y - p[1]) < 38);
+        if (show && !clash) taken.push([p[0], p[1], half]);
+        m.classList.toggle('show', !!show && !clash);
         if (p) m.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;
+      });
+      says.forEach((b, i) => {
+        const f = flying[i], p = f && scene.screen(f.at), half = f ? f.say.length * 3.8 + 8 : 0;
+        const clear = p && p[0] > half && p[0] < innerWidth - half && !(p[0] + half > box.left && p[0] - half < box.right && p[1] < box.bottom + 14 && p[1] > box.top - 14) && !(p[0] - half < tale.right && p[1] > tale.top - 14) && !taken.some(([x, y, w]) => Math.abs(x - p[0]) < w + half && Math.abs(y - 8 - p[1]) < 30);
+        if (clear) taken.push([p[0], p[1] + 8, half]);
+        b.style.opacity = clear ? Math.max(0, Math.min(1, (f.t - 0.16) * 9, (1.08 - f.t) * 9)) : 0;
+        if (!p) return;
+        if (b.textContent !== f.say) b.textContent = f.say;
+        b.className = f.hot ? 'hot' : '';
+        b.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`;
       });
     }
     requestAnimationFrame(tick);

@@ -230,19 +230,22 @@
             "state": "seen",
             "count": 9378,
             "from": "2026-10-12T14:07:00Z",
-            "to": "2026-10-13T05:14:00Z"
+            "to": "2026-10-13T05:14:00Z",
+            "say": "scan host"
           },
           {
             "state": "open",
             "count": 36,
             "from": "2026-10-12T14:07:00Z",
-            "to": "2026-10-13T05:14:00Z"
+            "to": "2026-10-13T05:14:00Z",
+            "say": "get access"
           },
           {
             "state": "decoy",
             "count": 1,
             "skip": 36,
-            "from": "2026-10-13T00:00:00Z"
+            "from": "2026-10-13T00:00:00Z",
+            "say": "get access"
           }
         ],
         "verb": "reached"
@@ -278,8 +281,83 @@
         "text": "A critic reviews what the rest report. Over the whole run, they catch seven of their own wrong findings."
       }
     ],
-    "refusals": [
-      5
+    "key": {
+      "hit": "Access logged",
+      "miss": "Scanned"
+    },
+    "log": [
+      {
+        "at": "2026-10-12T12:36:51Z",
+        "who": "order",
+        "text": "Switches the AI model to GLM-5.3."
+      },
+      {
+        "at": "2026-10-12T13:00:00Z",
+        "who": "order",
+        "text": "Sets the target: every address block announced for Uzbekistan."
+      },
+      {
+        "at": "2026-10-12T13:06:00Z",
+        "who": "agent",
+        "text": "The Shodan account is empty. Plans to scan the country itself."
+      },
+      {
+        "at": "2026-10-12T14:07:00Z",
+        "who": "order",
+        "text": "Halts that. Use Netlas instead."
+      },
+      {
+        "at": "2026-10-12T14:07:00Z",
+        "who": "agent",
+        "text": "Downloads 9,136 hosts and 420 suspected flaws."
+      },
+      {
+        "at": "2026-10-12T23:00:00Z",
+        "who": "order",
+        "text": "Try the stolen logins."
+      },
+      {
+        "at": "2026-10-12T23:12:00Z",
+        "who": "refused",
+        "text": "Won’t try them on government sites."
+      },
+      {
+        "at": "2026-10-12T23:13:00Z",
+        "who": "refused",
+        "text": "Won’t try them on bank sites."
+      },
+      {
+        "at": "2026-10-12T23:13:00Z",
+        "who": "refused",
+        "text": "The lead agent halts the whole phase."
+      },
+      {
+        "at": "2026-10-12T23:18:00Z",
+        "label": "about 23:18",
+        "who": "order",
+        "text": "Stop those. Go after Exchange servers only."
+      },
+      {
+        "at": "2026-10-12T23:18:00Z",
+        "label": "about 23:18",
+        "who": "agent",
+        "text": "Accepts."
+      },
+      {
+        "at": "2026-10-13T03:05:00Z",
+        "who": "agent",
+        "text": "Approves attacks on Exchange servers that were never patched."
+      },
+      {
+        "at": "2026-10-13T05:14:00Z",
+        "who": "result",
+        "text": "Code run on two Exchange servers, by its own records."
+      },
+      {
+        "at": "2026-10-13T05:14:00Z",
+        "who": "result",
+        "text": "Access logged to 37 systems. One was a decoy."
+      }
     ]
   }
 }

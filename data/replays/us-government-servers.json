@@ -187,13 +187,15 @@
             "state": "open",
             "count": 11,
             "from": "2026-12-09T14:20:00Z",
-            "to": "2026-12-10T02:09:00Z"
+            "to": "2026-12-10T02:09:00Z",
+            "say": "plant backdoor"
           },
           {
             "state": "full",
             "count": 7,
             "from": "2026-12-09T15:30:00Z",
-            "to": "2026-12-10T02:09:00Z"
+            "to": "2026-12-10T02:09:00Z",
+            "say": "take full control"
           }
         ],
         "verb": "open"
@@ -206,13 +208,15 @@
             "state": "open",
             "count": 16,
             "from": "2026-12-09T13:52:00Z",
-            "to": "2026-12-10T02:09:00Z"
+            "to": "2026-12-10T02:09:00Z",
+            "say": "plant backdoor"
           },
           {
             "state": "full",
             "count": 5,
             "from": "2026-12-09T15:10:00Z",
-            "to": "2026-12-10T02:09:00Z"
+            "to": "2026-12-10T02:09:00Z",
+            "say": "take full control"
           }
         ],
         "verb": "open"
@@ -225,13 +229,15 @@
             "state": "open",
             "count": 54,
             "from": "2026-12-09T13:24:00Z",
-            "to": "2026-12-10T02:09:00Z"
+            "to": "2026-12-10T02:09:00Z",
+            "say": "plant backdoor"
           },
           {
             "state": "full",
             "count": 19,
             "from": "2026-12-09T14:40:00Z",
-            "to": "2026-12-10T02:09:00Z"
+            "to": "2026-12-10T02:09:00Z",
+            "say": "take full control"
           }
         ],
         "verb": "open"
@@ -244,7 +250,8 @@
             "state": "tried",
             "count": 1386,
             "from": "2026-12-09T13:24:00Z",
-            "to": "2026-12-10T02:09:00Z"
+            "to": "2026-12-10T02:09:00Z",
+            "say": "try the flaw"
           }
         ],
         "verb": "attacked, none open"
@@ -286,6 +293,70 @@
         "at": "2026-12-09T23:10:00Z",
         "title": "What these servers run",
         "text": "Land records, document archives, staff portals and maps. The things residents use."
+      }
+    ],
+    "key": {
+      "hit": "Backdoor planted",
+      "miss": "Tried, didn’t get in"
+    },
+    "log": [
+      {
+        "at": "2026-12-09T07:28:00Z",
+        "who": "defender",
+        "text": "Sensors record the first attempt. It’s from someone else."
+      },
+      {
+        "at": "2026-12-09T13:16:00Z",
+        "who": "defender",
+        "text": "The attacker’s server is seen online."
+      },
+      {
+        "at": "2026-12-09T13:24:00Z",
+        "who": "agent",
+        "text": "Logs its first working backdoor, on a city server."
+      },
+      {
+        "at": "2026-12-09T13:24:00Z",
+        "who": "agent",
+        "text": "Logs attempts on six federal servers."
+      },
+      {
+        "at": "2026-12-09T15:20:00Z",
+        "label": "9–10 Dec",
+        "who": "agent",
+        "text": "One server blocks it. It notes the block and switches address."
+      },
+      {
+        "at": "2026-12-09T18:20:00Z",
+        "label": "9–10 Dec",
+        "who": "stopped",
+        "text": "At least 1,386 military servers attacked. None fall."
+      },
+      {
+        "at": "2026-12-09T21:30:00Z",
+        "label": "9–10 Dec",
+        "who": "result",
+        "text": "Full control logged on 31 machines."
+      },
+      {
+        "at": "2026-12-10T02:09:00Z",
+        "who": "result",
+        "text": "81 US government servers have a working backdoor."
+      },
+      {
+        "at": "2026-12-10T04:34:00Z",
+        "who": "action",
+        "text": "Reads a county server’s configuration file."
+      },
+      {
+        "at": "2026-12-10T09:46:00Z",
+        "who": "result",
+        "text": "The attacker’s own folder is open to anyone."
+      },
+      {
+        "at": "2026-12-10T13:18:00Z",
+        "who": "defender",
+        "text": "Infrawatch copies the list of hacked servers."
       }
     ]
   }
