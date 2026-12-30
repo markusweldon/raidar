@@ -1,3 +1,4 @@
+import { campaignCard, softwareUrl } from './cards.ts';
 import { $ } from './dom.js';
 
 const KEY = 'raidar-picks', TAG = { Impersonated: 'w', Tried: 'm' };
@@ -10,7 +11,7 @@ function saved(products) {
   return new Set(['Microsoft IIS']);
 }
 
-export function picker(products, campaigns, replayed) {
+export function picker(products, campaigns, replays) {
   const picks = saved(products), title = (id) => campaigns.find((c) => c.id === id).title;
 
   function draw() {
@@ -21,13 +22,10 @@ export function picker(products, campaigns, replayed) {
     $('chips').innerHTML = found.map((p) => `<button data-name="${p.name}" aria-pressed="${picks.has(p.name)}">${p.name}</button>`).join('');
     // Missing from the list never means safe, and the page has to say so.
     const none = q && !found.length ? '<article><h3>No campaign here names that</h3><p>That doesn’t mean you’re safe. It means none of the reports we’ve covered so far mention it.</p></article>' : '';
-    const cards = mine.map((p) => `<article><header><h3>${p.name}</h3><span class="tag ${TAG[p.status] ?? ''}">${p.status}</span></header><p><b>Do this first:</b> ${p.action}</p><p class="s">Seen in: ${p.campaigns.map(title).join(', ')}${p.cve ? ` · <a href="https://cverdict.dev/cve/${p.cve}">${p.cve}</a>` : ''}</p></article>`).join('');
+    const cards = mine.map((p) => `<article><header><h3><a href="${softwareUrl(p)}">${p.name}</a></h3><span class="tag ${TAG[p.status] ?? ''}">${p.status}</span></header><p><b>Do this first:</b> ${p.action}</p><p class="s">Seen in: ${p.campaigns.map(title).join(', ')}${p.cve ? ` · <a href="https://cverdict.dev/cve/${p.cve}">${p.cve}</a>` : ''}</p></article>`).join('');
     $('hits').innerHTML = none + (cards || '<article><h3>Nothing picked yet</h3><p>Choose the software you run to see which campaigns involve it and what to do first.</p></article>');
 
-    $('camps').innerHTML = [...campaigns].sort((a, b) => involved.has(b.id) - involved.has(a.id)).map((c) => {
-      const me = involved.has(c.id);
-      return `<article id="c-${c.id}" class="camp${me ? ' me' : ''}"><div class="top"><div class="big">${c.figure}</div><span class="s">${c.figureLabel}</span>${me ? '<span class="tag">Involves your software</span>' : ''}</div><div><h3>${c.title}</h3><p>${c.summary}</p></div><dl><dt>When</dt><dd>${c.when}</dd><dt>AI tool</dt><dd>${c.aiTool}</dd><dt>Evidence</dt><dd>${c.evidence}, <a href="${c.source.url}">${c.source.name}</a></dd><dt>Still unknown</dt><dd>${c.unknown}</dd></dl>${replayed.has(c.id) ? `<a class="watch" href="#stage" data-watch="${c.id}">Watch the replay</a>` : ''}</article>`;
-    }).join('');
+    $('camps').innerHTML = [...campaigns].sort((a, b) => involved.has(b.id) - involved.has(a.id)).map((c) => campaignCard(c, replays, involved.has(c.id))).join('');
   }
 
   $('q').oninput = draw;

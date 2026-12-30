@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { image } from '../pipeline/og.ts';
+import { atom, pages, render, sitemap } from '../pipeline/pages.ts';
+import { loadAll } from '../pipeline/validate.ts';
+
+const data = loadAll(), site = 'https://raidar.dev';
+const template = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
+const list = pages(data, template), html = new Map(list.map((p) => [p.path, render(template, p, site)]));
+
+test('every attack, replay and product has one page', () => {
+  assert.equal(list.length, data[0].length + data[1].length + data[2].length);
+  assert.equal(html.size, list.length);
+});
+
+test('links between pages all lead somewhere', () => {
+  for (const [path, page] of html) {
+    for (const [, to] of page.matchAll(/href="(\/(?:attacks|replays|software)\/[^"]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);
+  }
+});
+
+test('a page has its own title, address, image and source', () => {
+  for (const [path, page] of html) {
+    assert.equal(page.match(/<title>/g)?.length, 1, path);
+    assert.equal(page.match(/<h1/g)?.length, 1, path);
+    assert.equal(page.match(/name="viewport"/g)?.length, 1, path);
+    assert.ok(page.includes(`<link rel="canonical" href="${site}${path}">`), path);
+    assert.ok(page.includes(`${site}/og/`), path);
+    assert.match(page, /<main[\s\S]*https:\/\/[\s\S]*<\/main>/, path);
+  }
+});
+
+test('the feed and sitemap list the pages', () => {
+  const feed = atom(data, site), map = sitemap(list, site);
+  assert.equal(feed.match(/<entry>/g)?.length, data[0].length + data[2].length);
+  for (const p of list) assert.ok(map.includes(`<loc>${site}${p.path}</loc>`));
+});
+
+test('a preview image is a 1200 by 630 PNG', async () => {
+  const png = await image(list[0]!);
+  assert.equal(png.toString('latin1', 1, 4), 'PNG');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+});

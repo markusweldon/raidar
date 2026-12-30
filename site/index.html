@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Raidar: AI-driven cyber attacks, with the evidence</title>
+<!--head--><title>Raidar: AI-driven cyber attacks, with the evidence</title>
 <meta name="description" content="Real attacks run by AI agents, rebuilt minute by minute from what investigators found. See which ones involve the software you use.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="%SITE%/">
@@ -14,16 +14,17 @@
 <meta property="og:image" content="%SITE%/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><!--/head-->
 <meta name="theme-color" content="#0a0e16">
+<link rel="alternate" type="application/atom+xml" title="New attacks and replays" href="/feed.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/src/styles.css">
 <script type="module" src="/src/main.js"></script>
 </head>
 <body>
 <header class="nav"><div class="in">
-  <a class="logo" id="logo" href="#top" aria-label="Raidar home"></a>
-  <nav aria-label="Sections"><a href="#affected">Am I affected?</a><a href="#campaigns">Campaigns</a><a href="#latest">Latest</a><a href="#how">How it works</a></nav>
+  <a class="logo" href="/" aria-label="Raidar home">%LOGO%</a>
+  <nav aria-label="Sections"><a href="/#affected">Am I affected?</a><a href="/#campaigns">Campaigns</a><a href="/#latest">Latest</a><a href="/#how">How it works</a></nav>
 </div></header>
 
 <main class="in" id="top">
@@ -35,7 +36,7 @@
     <div class="cta"><a class="btn primary" href="#stage">Watch a break-in</a><a class="btn" href="#affected">Am I affected?</a></div>
   </div>
 
-  <div class="card" id="stage">
+  <!--stage--><div class="card" id="stage">
     <canvas id="lines" aria-hidden="true"></canvas>
     <div class="tabs" id="tabs" role="group" aria-label="Choose a replay"></div>
     <div class="pad">
@@ -50,13 +51,13 @@
       <p class="s note" id="note"></p>
       <details><summary>Every step in this replay</summary><ol id="steps"></ol></details>
     </div>
-  </div>
+  </div><!--/stage-->
 
   <section id="affected"><h2>Do they attack what you use?</h2><p class="lead">Pick your software. You'll see which attacks involve it and what to do first.</p>
     <div class="pick"><div class="card pad"><label for="q">Your software</label><input id="q" type="search" placeholder="Try Jenkins or Exchange" autocomplete="off"><div id="chips"></div></div><div id="hits" aria-live="polite"></div></div>
   </section>
 
-  <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps"></div></section>
+  <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps">%CAMPAIGNS%</div></section>
 
   <section id="latest"><h2>Just reported</h2><p class="lead">Not reviewed yet. These are links picked up from security publishers by keyword, not findings of ours.</p><ul class="feed card" id="feed"></ul><p class="s note" id="checked" role="status">Loading the latest reports…</p></section>
 
@@ -70,6 +71,7 @@
 <footer><div class="in s">
   <p>Campaigns and replays are written by hand from the linked public reports. Spotted a mistake? <a href="https://github.com/markusweldon/raidar/issues">Tell me</a>.</p>
   <p>This site counts page views with Vercel Web Analytics, without cookies. The software you pick stays in your browser.</p>
+  <p>Follow new attacks and replays with the <a href="/feed.xml">RSS feed</a>.</p>
   <p>By Markus Weldon. See also <a href="https://cverdict.dev">CVErdict</a>, <a href="https://openfix.dev">OpenFix</a>, <a href="https://pqcshift.dev">PQCShift</a> and <a href="https://markusweldon.github.io/agentinel/">Agentinel</a>.</p>
 </div></footer>
 </body>

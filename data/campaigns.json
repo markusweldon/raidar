@@ -1,6 +1,8 @@
 [
   {
     "id": "us",
+    "slug": "us-government-servers",
+    "added": "2026-12-30",
     "figure": "81",
     "figureLabel": "servers broken into",
     "title": "US government web servers",
@@ -16,6 +18,8 @@
   },
   {
     "id": "pc",
+    "slug": "papercut",
+    "added": "2026-12-30",
     "figure": "Now",
     "figureLabel": "being exploited",
     "title": "PaperCut print servers",
@@ -31,6 +35,8 @@
   },
   {
     "id": "jp",
+    "slug": "japan",
+    "added": "2026-12-30",
     "figure": "10,000",
     "figureLabel": "servers on one target list",
     "title": "Japanese organisations",
@@ -46,6 +52,8 @@
   },
   {
     "id": "cw",
+    "slug": "crypto-and-finance-workers",
+    "added": "2026-12-30",
     "figure": "1,900+",
     "figureLabel": "victims",
     "title": "Crypto and finance workers",
@@ -61,6 +69,8 @@
   },
   {
     "id": "hu",
+    "slug": "defence-suppliers",
+    "added": "2026-12-30",
     "figure": "130",
     "figureLabel": "suppliers targeted",
     "title": "US and European defence suppliers",
@@ -76,6 +86,8 @@
   },
   {
     "id": "cc",
+    "slug": "uzbekistan",
+    "added": "2026-12-30",
     "figure": "37",
     "figureLabel": "systems accessed",
     "title": "A whole country’s internet",
@@ -91,6 +103,8 @@
   },
   {
     "id": "et",
+    "slug": "lenders-and-betting-sites",
+    "added": "2026-12-30",
     "figure": "6 days",
     "figureLabel": "of nonstop attacks",
     "title": "Lenders, payment firms and betting sites",

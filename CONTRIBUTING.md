@@ -14,6 +14,8 @@
 2. If it involves software people can check for, add that to [`data/products.json`](data/products.json) with the first thing to do.
 3. Run `npm run validate` and `npm test`.
 
+Its page, preview image, sitemap entry and feed entry are made for you. `slug` is its web address, so don't change it later. `added` is the date it goes on Raidar.
+
 A replay needs a report with real timestamps. If the report leaves gaps, the replay's `note` has to say what was filled in and how.
 
 ## Adding a publisher

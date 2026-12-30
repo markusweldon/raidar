@@ -9,24 +9,26 @@ import lenders from '../../data/replays/six-days-lenders.json';
 import government from '../../data/replays/us-government-servers.json';
 import { $ } from './dom.js';
 import { feed } from './feed.js';
-import logo from './logo.svg?raw';
 import { picker } from './picker.js';
 import { radar } from './radar.js';
 import { replays } from './replay.js';
 
 // Vercel Web Analytics: page views without cookies, served from this site's own address.
 if (import.meta.env.PROD) inject({ framework: 'vite' });
-$('logo').innerHTML = logo.replace('<svg ', '<svg aria-hidden="true" ');
 // An alert has an end date, so an old one can never keep saying NOW.
-if (Date.now() < Date.parse(alert.until)) {
+if ($('alert') && Date.now() < Date.parse(alert.until)) {
   $('alert').href = alert.url;
   $('alert').lastChild.textContent = `${alert.text} →`;
   $('alert').hidden = false;
 }
 const all = [government, refused, japan, suppliers, lenders];
-picker(products, campaigns, new Set(all.map((r) => r.campaign)));
-replays(all);
-// Everything the beam reveals is a real time and file name from JPCERT/CC's evidence list.
-radar(campaigns, japan.evidence.items.map((e) => `${e.label} ${e.what.split(',')[0]}`));
-feed();
+// pipeline/pages.ts writes the other pages. A replay page has the player with just its own replay.
+const only = $('stage')?.dataset.only;
+if ($('stage')) replays(only ? all.filter((r) => r.id === only) : all);
+if ($('field')) {
+  picker(products, campaigns, all);
+  // Everything the beam reveals is a real time and file name from JPCERT/CC's evidence list.
+  radar(campaigns, japan.evidence.items.map((e) => `${e.label} ${e.what.split(',')[0]}`));
+  feed();
+}
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

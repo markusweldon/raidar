@@ -17,11 +17,14 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     else if (o && typeof o === 'object') for (const v of Object.values(o)) noMarkup(v, at);
   };
 
-  const ids = new Set<string>();
+  const ids = new Set<string>(), slugs = new Set<string>(), DATE = /^\d{4}-\d\d-\d\d$/;
   for (const c of campaigns) {
     const at = `campaign ${c.id}`;
     need(/^[a-z0-9-]+$/.test(c.id ?? ''), `${at}: bad id`);
     need(!ids.has(c.id), `${at}: used twice`);
+    need(/^[a-z0-9-]+$/.test(c.slug ?? '') && !slugs.has(c.slug), `${at}: needs a slug of its own`);
+    slugs.add(c.slug);
+    need(DATE.test(c.added ?? ''), `${at}: "added" must be a date`);
     ids.add(c.id);
     text(c, ['figure', 'figureLabel', 'title', 'summary', 'when', 'aiTool', 'evidence', 'unknown'], at);
     source(c, at);
@@ -40,6 +43,7 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     text(r, ['tab', 'title', 'subtitle', 'note'], at);
     source(r, at);
     noMarkup(r, at);
+    need(DATE.test(r.added ?? ''), `${at}: "added" must be a date`);
     need(ids.has(r.campaign), `${at}: campaign doesn't exist`);
     need([r.servers, r.nodes, r.waves].filter(Boolean).length === 1, `${at}: needs one of servers, nodes or waves`);
     need(r.servers || (r.counter?.label && Date.parse(r.counter?.from) >= Date.parse(r.from)), `${at}: needs a counter`);

@@ -22,6 +22,7 @@ Real attacks run by AI agents, rebuilt minute by minute from what investigators 
 - **Answers "am I affected?"** Pick the software you use to see which campaigns involve it and what to do first.
 - **Lists the campaigns.** Each one links to the original report and says what is still unknown.
 - **Watches for new reports.** Every hour it checks the feeds of security publishers for reports about AI-run attacks.
+- **Gives everything its own page.** Each attack, replay and piece of software has a link you can share. There is an [RSS feed](https://raidar.dev/feed.xml) of new attacks and replays.
 
 ## Reviewed and not reviewed
 
@@ -56,7 +57,7 @@ npm run dev
 | `npm test` | Runs the tests |
 | `npm run validate` | Checks that every campaign has a source and every replay is in order |
 | `npm run collect` | Checks the feeds and writes `out/feed.json` |
-| `npm run build` | Builds the site into `site/dist` |
+| `npm run build` | Builds the site, with a page and a preview image for each entry, into `site/dist` |
 
 ## Add a campaign or fix a mistake
 

@@ -1,0 +1,34 @@
+/** Draws each page's 1200 by 630 link-preview image. */
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { Resvg } from '@resvg/resvg-js';
+import satori from 'satori';
+import type { Page } from './pages.ts';
+
+const require = createRequire(import.meta.url);
+const font = (family: string, weight: 500 | 700) => ({
+  name: family, weight, style: 'normal' as const,
+  data: readFileSync(require.resolve(`@fontsource/${family}/files/${family}-latin-${weight}-normal.woff2`)),
+});
+const fonts = [font('space-grotesk', 700), font('space-grotesk', 500), font('jetbrains-mono', 500), font('jetbrains-mono', 700)];
+const logo = `data:image/svg+xml;base64,${readFileSync(new URL('../site/src/logo.svg', import.meta.url)).toString('base64')}`;
+const box = (style: object, children: unknown) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
+
+export async function image({ card }: Page): Promise<Buffer> {
+  const size = card.figure ? 60 : card.big.length > 60 ? 64 : card.big.length > 32 ? 76 : 104;
+  const tree = box({ boxSizing: 'border-box', width: 1200, height: 630, flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', background: '#0a0e16', color: '#f2f5fa', fontFamily: 'space-grotesk', borderLeft: '14px solid #ff4d4f' }, [
+    box({ justifyContent: 'space-between', alignItems: 'center' }, [
+      { type: 'img', props: { src: logo, width: 235, height: 64 } },
+      box({ fontFamily: 'jetbrains-mono', fontSize: 26, color: '#a9b3c4' }, card.kicker),
+    ]),
+    box({ flexDirection: 'column' }, [
+      ...(card.figure ? [box({ fontFamily: 'jetbrains-mono', fontSize: 170, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.07em', color: '#ff4d4f' }, card.figure)] : []),
+      box({ fontSize: size, fontWeight: 700, lineHeight: 1.08, letterSpacing: '-0.03em', marginTop: card.figure ? 14 : 0 }, card.big),
+    ]),
+    box({ justifyContent: 'space-between', alignItems: 'flex-end', fontSize: 32, fontWeight: 500 }, [
+      box({ color: '#a9b3c4', maxWidth: 780 }, card.line),
+      box({ color: '#c6f432' }, 'raidar.dev'),
+    ]),
+  ]);
+  return Buffer.from(new Resvg(await satori(tree as any, { width: 1200, height: 630, fonts })).render().asPng());
+}

@@ -235,3 +235,32 @@ body::before{opacity:.45}
 .wave .bar{height:6px;border-radius:3px;background:var(--border);margin:14px 0 9px;overflow:hidden}
 .wave i{display:block;height:100%;width:0;background:var(--red)}
 .watch{display:inline-block;margin-top:14px;padding:4px 0;font-weight:600;color:var(--lime)}
+/* pages for one attack, replay or piece of software */
+.page{padding-top:34px}
+.page section{padding-top:clamp(40px,5vw,60px)}
+.page h1{max-width:22ch}
+.page .sub{font-size:18px;color:var(--muted);max-width:64ch;margin-top:16px}
+.crumb{font:500 13px var(--mono);color:var(--faint);margin-bottom:22px}
+.crumb a{display:inline-block;padding:12px 0}
+.fact{margin-top:28px;display:grid;gap:18px}
+.fact .top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.fact .big{font:700 clamp(40px,5vw,64px)/1 var(--mono);letter-spacing:-.06em}
+.fact dl{margin:0;padding-top:18px;border-top:1px solid var(--border);display:grid;grid-template-columns:9em 1fr;gap:8px 14px}
+.fact dt{color:var(--faint)}
+.fact dd{margin:0}
+.row{padding:20px 22px;margin-top:14px}
+.row header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+.row p{color:var(--muted);margin-top:6px}
+.row b{color:var(--text)}
+.story{list-style:none;margin:0;padding:0}
+.more{margin-top:28px}
+h3 a{text-decoration-color:var(--strong)}
+h3 a:hover{text-decoration-color:var(--lime)}
+#stage[data-only] .tabs{display:none}
+#stage[data-only] #title{max-width:none;letter-spacing:-.02em;line-height:1.15}
+.watch{padding:10px 0}
+.alert{min-height:44px}
+@media(max-width:600px){.fact dl{grid-template-columns:1fr;gap:0}.fact dd{margin-bottom:10px}}
+.page #camps{grid-template-columns:minmax(0,1fr)}
+/* the steps are written out in full below the player */
+#stage[data-only] details{display:none}
