@@ -344,8 +344,8 @@ body:has(.relive)>header,body:has(.relive)>footer,body:has(.relive)::before{disp
 .ticks button::before{content:"";position:absolute;inset:20px 0;border-radius:3px;background:#f2f5fa2e;transition:inset .15s}
 .ticks button:hover::before{inset:18px 0}
 .ticks i{position:relative;display:block;height:4px;border-radius:3px;background:var(--text)}
-#r-sound,#r-exit{flex:none;min-height:44px;padding:0 10px;border:0;background:none;font:500 14px var(--disp);display:flex;align-items:center;text-decoration:none;border-radius:10px;white-space:nowrap}
-#r-sound:hover,#r-exit:hover{background:#f2f5fa14}
+#r-exit{flex:none;min-height:44px;padding:0 10px;border:0;background:none;font:500 14px var(--disp);display:flex;align-items:center;text-decoration:none;border-radius:10px;white-space:nowrap}
+#r-exit:hover{background:#f2f5fa14}
 .end{width:min(880px,calc(100vw - 40px));top:0;transform:none;height:100dvh;padding:clamp(28px,8vh,88px) 14px 60px 4px}
 .relive.over .shade{background:#070a10d9}
 .end h2{font-size:clamp(32px,4.4vw,56px);outline:0;max-width:18ch}

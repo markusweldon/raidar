@@ -1,7 +1,6 @@
 /** Relive: the attack at full screen, as one of the people it happened to. */
 import { claims, reliveUrl, replayUrl } from './cards.ts';
 import { $, calm, clock, day, ms } from './dom.js';
-import { sound } from './sound.js';
 import { WHO, at, done, events, lost, refusing, schedule, span, turns } from './timeline.ts';
 import { world } from './world.js';
 
@@ -19,7 +18,7 @@ function shuffle(count) {
 
 export function relive(r, campaign, all) {
   const root = $('relive'), v = r.relive, { parts, total } = schedule(r), list = events(r).map((e) => ({ ...e, n: 0 })), daily = r.precision === 'day';
-  const order = v.groups.map((g) => shuffle(g.count)), noise = sound();
+  const order = v.groups.map((g) => shuffle(g.count));
   const fell = v.mine && turns(list.find((e) => e.group === v.mine.group && e.lost), v.mine.rank);
   const first = Math.min(...list.map((e) => e.from)), moment = (t) => (daily ? day(t) : `${clock(t)} UTC`);
   const oneDay = day(ms(r.from)) === day(ms(r.to)), stamp = (l) => l.label ?? (daily ? day(ms(l.at), 'short') : oneDay ? clock(ms(l.at)) : `${day(ms(l.at), 'short')} ${clock(ms(l.at))}`);
@@ -43,10 +42,10 @@ export function relive(r, campaign, all) {
   <div class="bar"><button id="r-catch" class="btn">I’d have caught it by now</button>
     <div class="ctl"><button id="r-back" aria-label="Previous step">${svg(icon.back)}</button><button id="r-play" aria-label="Pause">${svg(icon.pause)}</button><button id="r-next" aria-label="Next step">${svg(icon.next)}</button></div>
     <div class="ticks" id="r-ticks">${parts.map((p) => `<button style="flex:${(p.hold + p.run).toFixed(2)}" aria-label="Go to: ${r.steps[p.step].title}"><i></i></button>`).join('')}</div>
-    <button id="r-sound" aria-pressed="false">Sound off</button><a href="${replayUrl(r)}" id="r-exit">Exit</a></div>
+    <a href="${replayUrl(r)}" id="r-exit">Exit</a></div>
 </div>
 <div class="panel end" id="end" hidden></div>`);
-  $('begin').innerHTML = '<button class="btn primary" id="loud">Start with sound</button><button class="btn" id="quiet">Start without sound</button>';
+  $('begin').innerHTML = '<button class="btn primary" id="start">Start</button>';
 
   const marks = [...$('marks').children], ai = root.querySelector('.ai'), says = [...$('says').children], ticks = [...$('r-ticks').children];
   $('marks').classList.toggle('flat', !scene);
@@ -59,10 +58,8 @@ export function relive(r, campaign, all) {
     for (const e of list) {
       const n = done(e, time);
       for (let k = e.n; k < n; k++) scene?.set(e.group, e.state === 'seen' ? k : order[e.group][e.skip + k], e.state, live, e.say);
-      if (live && n > e.n && e.lost) noise.hit();
       e.n = n;
     }
-    noise.tension(lost(list, time) / Math.max(1, lost(list, parts.at(-1).at)));
     $('r-clock').textContent = daily ? day(time, 'short') : clock(time);
     const here = new Date(time);
     $('r-date').textContent = daily ? here.getUTCFullYear() : `${day(time, 'short')} ${here.getUTCFullYear()}, UTC. ${here.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} where you are.`;
@@ -75,7 +72,6 @@ export function relive(r, campaign, all) {
     if (next !== line) {
       line = next; step = now.step;
       say(line);
-      if (live) line.kind ? noise.fell() : noise.step();
       hold = live ? line.hold ?? (line.kind ? 4 : 0) : 0; // stop the clock so it sinks in
       mood();
       aim(line.look);
@@ -95,7 +91,6 @@ export function relive(r, campaign, all) {
   }
   function type(dt) {
     if (typed >= due) return;
-    if (!letters) noise.file();
     letters += dt * (due - typed > 3 ? 110 : 48);
     if (letters >= v.log[typed].text.length + 12) { typed++; letters = 0; } // a short pause after each line
     show();
@@ -115,15 +110,13 @@ export function relive(r, campaign, all) {
     paint(false);
   }
 
-  function start(loud) {
+  function start() {
     if (started) return;
     started = true;
-    if (loud) hear(true);
     $('intro').hidden = true; $('hud').hidden = false; root.classList.add('on'); scene?.room();
     go(0); play(!calm);
     $('r-play').focus({ preventScroll: true });
   }
-  async function hear(on) { await noise.toggle(on); $('r-sound').textContent = noise.on ? 'Sound on' : 'Sound off'; $('r-sound').setAttribute('aria-pressed', noise.on); }
 
   function verdict() {
     if (!caught) return ['You let it run to the end.', v.mine ? `Yours fell at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.'];
@@ -156,13 +149,11 @@ export function relive(r, campaign, all) {
     };
   }
 
-  $('loud').onclick = () => start(true);
-  $('quiet').onclick = () => start(false);
+  $('start').onclick = start;
   $('r-play').onclick = () => play(!playing);
   $('r-back').onclick = () => go(s - parts[step].start > 2.5 && !calm ? step : step - 1);
   $('r-next').onclick = () => go(step + 1);
   $('r-ticks').onclick = (e) => { const i = ticks.indexOf(e.target.closest('button')); if (i >= 0) go(i); };
-  $('r-sound').onclick = () => hear(!noise.on);
   $('r-catch').onclick = () => { caught = time; $('r-catch').disabled = true; $('r-catch').textContent = `You’d have caught it: ${moment(time)}`; };
   addEventListener('keydown', (e) => {
     if (!started || over || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -171,7 +162,6 @@ export function relive(r, campaign, all) {
     if (e.key === 'ArrowLeft') go(step - 1);
   });
   if (!calm && scene && matchMedia('(pointer:fine)').matches) addEventListener('pointermove', (e) => { scene.mouse[0] = e.clientX / innerWidth - 0.5; scene.mouse[1] = e.clientY / innerHeight - 0.5; });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && noise.on) { noise.toggle(false); root.dataset.quiet = '1'; } else if (root.dataset.quiet) { delete root.dataset.quiet; noise.toggle(true); } });
 
   function tick(t) {
     const dt = Math.min(0.1, (t - before) / 1000);
