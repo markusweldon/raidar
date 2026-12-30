@@ -1,0 +1,124 @@
+{
+  "id": "six-days-lenders",
+  "campaign": "et",
+  "tab": "Six days on lenders",
+  "title": "Six days, 41 tasks, one person giving orders",
+  "subtitle": "A Russian-speaking operator set AI agents on lenders and payment firms, then on betting sites.",
+  "from": "2026-12-09T18:00:00Z",
+  "to": "2026-12-15T09:34:00Z",
+  "startAt": "2026-12-09T18:00:00Z",
+  "seconds": 26,
+  "note": "The report times each wave but not each break-in, so the bars show time passing, not progress. Targets aren’t named.",
+  "source": {
+    "name": "Etugen, 25 December 2026",
+    "url": "https://etugen.io/blog/artex-autonomous-swarm-financial-igaming/"
+  },
+  "counter": {
+    "from": "2026-12-09T20:38:00Z",
+    "label": "since the first task"
+  },
+  "waves": [
+    {
+      "name": "Lenders and payment firms",
+      "targets": "About seven lenders, three payment firms and a loan site",
+      "from": "2026-12-09T20:38:00Z",
+      "to": "2026-12-14T10:07:00Z",
+      "result": "Customer records exposed. No payouts confirmed."
+    },
+    {
+      "name": "Betting sites",
+      "targets": "Four betting sites and three affiliate networks",
+      "from": "2026-12-14T07:35:00Z",
+      "to": "2026-12-15T09:34:00Z",
+      "result": "One firewall bypassed. No theft confirmed."
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-09T20:38:00Z",
+      "title": "The first wave starts",
+      "text": "The agents go after consumer lenders in Eastern Europe and the firms that move their payments.",
+      "move": {
+        "title": "Take test systems offline",
+        "text": "Forgotten test sites gave these agents their best results."
+      }
+    },
+    {
+      "at": "2026-12-09T21:38:00Z",
+      "title": "An AI supervisor keeps them moving",
+      "text": "In one run it checks on the other agents every 10 to 12 minutes, even when some get stuck.",
+      "move": {
+        "title": "Limit repeated requests",
+        "text": "Strict limits on login pages wore the agents out."
+      }
+    },
+    {
+      "at": "2026-12-14T07:35:00Z",
+      "title": "It turns to betting sites",
+      "text": "Five attacks run side by side from one template. The aim is to redirect players’ withdrawals.",
+      "move": {
+        "title": "Test your firewall for gaps",
+        "text": "On one betting site, adding “;.js” to a web address got past the filter."
+      }
+    },
+    {
+      "at": "2026-12-14T10:07:00Z",
+      "title": "The lenders’ wave ends",
+      "text": "One test system was fed with live data. It exposed 1,227 phone numbers, plus card and passport details.",
+      "move": {
+        "title": "Keep live data out of test systems",
+        "text": "Use made-up customers instead."
+      }
+    },
+    {
+      "at": "2026-12-15T09:34:00Z",
+      "title": "The second wave ends",
+      "text": "It took over 1,160 agent runs. An emailed code still stood in the way, so the plan had a person paste it in.",
+      "move": {
+        "title": "Ask for a code before payout changes",
+        "text": "It forced this attack to stop and wait for a human."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What the attacker’s files recorded",
+    "items": [
+      {
+        "at": "2026-12-09T20:38:00Z",
+        "label": "9 Dec 20:38",
+        "what": "Wave 1",
+        "text": "First task starts"
+      },
+      {
+        "at": "2026-12-09T21:38:00Z",
+        "label": "9 Dec 21:38",
+        "what": "Supervisor log",
+        "text": "Studied section starts"
+      },
+      {
+        "at": "2026-12-10T00:06:00Z",
+        "label": "10 Dec 00:06",
+        "what": "Supervisor log",
+        "text": "13 scheduled checks in under 2.5 hours"
+      },
+      {
+        "at": "2026-12-14T07:35:00Z",
+        "label": "14 Dec 07:35",
+        "what": "Wave 2",
+        "text": "Betting sites and affiliates"
+      },
+      {
+        "at": "2026-12-14T10:07:00Z",
+        "label": "14 Dec 10:07",
+        "what": "Wave 1",
+        "text": "Ends"
+      },
+      {
+        "at": "2026-12-15T09:34:00Z",
+        "label": "15 Dec 09:34",
+        "what": "Wave 2",
+        "text": "Ends"
+      }
+    ]
+  }
+}

@@ -10,7 +10,7 @@ function saved(products) {
   return new Set(['Microsoft IIS']);
 }
 
-export function picker(products, campaigns) {
+export function picker(products, campaigns, replayed) {
   const picks = saved(products), title = (id) => campaigns.find((c) => c.id === id).title;
 
   function draw() {
@@ -26,7 +26,7 @@ export function picker(products, campaigns) {
 
     $('camps').innerHTML = [...campaigns].sort((a, b) => involved.has(b.id) - involved.has(a.id)).map((c) => {
       const me = involved.has(c.id);
-      return `<article id="c-${c.id}" class="camp${me ? ' me' : ''}"><div class="top"><div class="big">${c.figure}</div><span class="s">${c.figureLabel}</span>${me ? '<span class="tag">Involves your software</span>' : ''}</div><div><h3>${c.title}</h3><p>${c.summary}</p></div><dl><dt>When</dt><dd>${c.when}</dd><dt>AI tool</dt><dd>${c.aiTool}</dd><dt>Evidence</dt><dd>${c.evidence}, <a href="${c.source.url}">${c.source.name}</a></dd><dt>Still unknown</dt><dd>${c.unknown}</dd></dl></article>`;
+      return `<article id="c-${c.id}" class="camp${me ? ' me' : ''}"><div class="top"><div class="big">${c.figure}</div><span class="s">${c.figureLabel}</span>${me ? '<span class="tag">Involves your software</span>' : ''}</div><div><h3>${c.title}</h3><p>${c.summary}</p></div><dl><dt>When</dt><dd>${c.when}</dd><dt>AI tool</dt><dd>${c.aiTool}</dd><dt>Evidence</dt><dd>${c.evidence}, <a href="${c.source.url}">${c.source.name}</a></dd><dt>Still unknown</dt><dd>${c.unknown}</dd></dl>${replayed.has(c.id) ? `<a class="watch" href="#stage" data-watch="${c.id}">Watch the replay</a>` : ''}</article>`;
     }).join('');
   }
 

@@ -38,18 +38,42 @@ function serversView({ firstAt, lastAt, tasks, groups }) {
   };
 }
 
-function networkView({ nodes, breakIn }) {
-  $('picture').innerHTML = `<div class="chain">${nodes.map((n) => `<div class="node"><b>${n.name}</b><span></span></div>`).join('')}</div>`;
+/** Time since `from`: days once it runs past two, unless the source only gives dates. */
+function counter({ from, label }, precision) {
+  return (t) => {
+    const mins = Math.max(0, Math.floor((t - ms(from)) / 6e4)), days = Math.floor(mins / 1440), hours = Math.floor(mins / 60);
+    const text = precision === 'day' ? `${days} day${days === 1 ? '' : 's'}` : days >= 2 ? `${days}d ${hours % 24}h` : `${hours}h ${mins % 60}m`;
+    $('nums').innerHTML = `<div><b>${text}</b><span>${label}</span></div>`;
+  };
+}
+
+/** Two or more periods of attack, for sources that time the periods but not the events inside them. */
+function wavesView(r) {
+  $('picture').innerHTML = `<div class="waves">${r.waves.map((w) => `<div class="wave"><b>${w.name}</b><span>${w.targets}</span><div class="bar"><i></i></div><p></p></div>`).join('')}</div>`;
+  const els = [...document.querySelectorAll('.wave')], count = counter(r.counter);
+  return (t) => {
+    r.waves.forEach((w, i) => {
+      const p = Math.min(1, Math.max(0, (t - ms(w.from)) / (ms(w.to) - ms(w.from))));
+      els[i].classList.toggle('on', t >= ms(w.from));
+      els[i].querySelector('i').style.width = `${p * 100}%`;
+      els[i].querySelector('p').textContent = p === 1 ? w.result : t >= ms(w.from) ? 'Under way' : 'Not started';
+    });
+    count(t);
+  };
+}
+
+function networkView(r) {
+  const { nodes } = r, count = counter(r.counter, r.precision), when = (n) => (r.precision === 'day' ? day(ms(n.at), 'short') : clock(ms(n.at)));
+  $('picture').innerHTML = `<div class="chain">${nodes.map((n) => `<div class="node${n.held ? ' held' : ''}"><b>${n.name}</b><span></span></div>`).join('')}</div>`;
   const els = [...document.querySelectorAll('.node')];
   return (t) => {
     nodes.forEach((n, i) => {
       const on = t >= ms(n.at);
       if (on && i && !els[i].classList.contains('on')) trace(els[i - 1], els[i]);
       els[i].classList.toggle('on', on);
-      els[i].lastChild.textContent = on ? `${n.reached}, ${clock(ms(n.at))}` : 'Not reached';
+      els[i].lastChild.textContent = on ? `${n.reached}, ${when(n)}` : 'Not yet';
     });
-    const mins = Math.max(0, Math.floor((t - ms(breakIn)) / 6e4));
-    $('nums').innerHTML = `<div><b>${Math.floor(mins / 60)}h ${mins % 60}m</b><span>since the break-in</span></div>`;
+    count(t);
   };
 }
 
@@ -83,19 +107,21 @@ export function replays(all) {
     $('subtitle').textContent = r.subtitle;
     $('tabs').innerHTML = all.map((x, i) => `<button data-replay="${i}" aria-pressed="${x.id === r.id}">${x.tab}</button>`).join('');
     $('ticks').innerHTML = r.steps.map((s) => `<i class="tick" style="left:${((ms(s.at) - r.a) / (r.b - r.a)) * 100}%"></i>`).join('');
-    $('steps').innerHTML = r.steps.map((s, i) => `<li><button data-step="${i}"><b>${s.label ?? `${day(ms(s.at), 'short')}, ${clock(ms(s.at))}`}</b><span>${s.title}</span></button></li>`).join('');
+    $('steps').innerHTML = r.steps.map((s, i) => `<li><button data-step="${i}"><b>${s.label ?? (r.precision === 'day' ? day(ms(s.at)) : `${day(ms(s.at), 'short')}, ${clock(ms(s.at))}`)}</b><span>${s.title}</span></button></li>`).join('');
     $('note').innerHTML = `${r.note} Source: <a href="${r.source.url}">${r.source.name}</a>. All times are UTC.`;
     const dated = r.evidence.items[0].label.includes(' ');
     $('evidence').innerHTML = `<header>${r.evidence.title}<span></span></header><ol class="${dated ? 'r0' : ''}" tabindex="0" aria-label="${r.evidence.title}">${r.evidence.items.map((e) => `<li hidden><time datetime="${e.at}">${e.label}</time><code>${e.what}</code><span>${e.text}</span></li>`).join('')}<li class="none">Nothing yet.</li></ol>`;
-    drawPicture = r.servers ? serversView(r.servers) : networkView(r);
+    drawPicture = r.servers ? serversView(r.servers) : r.waves ? wavesView(r) : networkView(r);
     seek(ms(r.startAt));
   }
 
   function seek(to) {
     t = Math.min(r.b, Math.max(r.a, to));
     const p = (t - r.a) / (r.b - r.a);
-    $('clock').textContent = clock(t);
-    $('date').textContent = `${day(t)} ${new Date(t).getUTCFullYear()}, UTC`;
+    const daily = r.precision === 'day', year = new Date(t).getUTCFullYear();
+    $('clock').textContent = daily ? day(t, 'short') : clock(t);
+    $('clock').classList.toggle('daily', daily);
+    $('date').textContent = daily ? year : `${day(t)} ${year}, UTC`;
     $('seek').value = Math.round(p * 1000);
     $('seek').setAttribute('aria-valuetext', `${day(t)} ${clock(t)}`);
     $('fill').style.width = `${p * 100}%`;
@@ -153,14 +179,21 @@ export function replays(all) {
   $('speed').onclick = () => { speed = speed === 4 ? 1 : speed * 2; $('speed').textContent = `${speed}x`; };
   $('seek').oninput = (e) => { play(false); seek(r.a + (e.target.value / 1000) * (r.b - r.a)); };
   $('steps').onclick = (e) => { const b = e.target.closest('button'); if (b) jump(+b.dataset.step); };
-  $('tabs').onclick = (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
+  const open = (next) => {
     waiting.disconnect();
     play(false);
-    load(all[+b.dataset.replay]);
+    load(next);
     if (!calm) play(true);
   };
+  $('tabs').onclick = (e) => {
+    const b = e.target.closest('button');
+    if (b) open(all[+b.dataset.replay]);
+  };
+  // "Watch the replay" links on the campaign cards. The link itself scrolls to the player.
+  $('camps').addEventListener('click', (e) => {
+    const id = e.target.closest('[data-watch]')?.dataset.watch;
+    if (id) open(all.find((x) => x.campaign === id));
+  });
 
   // Start by itself the first time it is really on screen, unless motion is off.
   const waiting = new IntersectionObserver(([e]) => {

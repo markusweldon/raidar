@@ -13,7 +13,10 @@
     "name": "JPCERT/CC, 22 December 2026",
     "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html"
   },
-  "breakIn": "2026-12-10T16:04:46Z",
+  "counter": {
+    "from": "2026-12-10T16:04:46Z",
+    "label": "since the break-in"
+  },
   "nodes": [
     {
       "name": "Web server",

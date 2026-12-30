@@ -1,7 +1,10 @@
 import alert from '../../data/alert.json';
 import campaigns from '../../data/campaigns.json';
 import products from '../../data/products.json';
+import refused from '../../data/replays/ai-said-no.json';
+import suppliers from '../../data/replays/defence-suppliers.json';
 import japan from '../../data/replays/five-hours-japan.json';
+import lenders from '../../data/replays/six-days-lenders.json';
 import government from '../../data/replays/us-government-servers.json';
 import { $ } from './dom.js';
 import { feed } from './feed.js';
@@ -17,8 +20,9 @@ if (Date.now() < Date.parse(alert.until)) {
   $('alert').lastChild.textContent = `${alert.text} →`;
   $('alert').hidden = false;
 }
-picker(products, campaigns);
-replays([government, japan]);
+const all = [government, refused, japan, suppliers, lenders];
+picker(products, campaigns, new Set(all.map((r) => r.campaign)));
+replays(all);
 // Everything the beam reveals is a real time and file name from JPCERT/CC's evidence list.
 radar(campaigns, japan.evidence.items.map((e) => `${e.label} ${e.what.split(',')[0]}`));
 feed();

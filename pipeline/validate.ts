@@ -41,7 +41,9 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     source(r, at);
     noMarkup(r, at);
     need(ids.has(r.campaign), `${at}: campaign doesn't exist`);
-    need(Boolean(r.servers) !== Boolean(r.nodes), `${at}: needs either servers or nodes`);
+    need([r.servers, r.nodes, r.waves].filter(Boolean).length === 1, `${at}: needs one of servers, nodes or waves`);
+    need(r.servers || (r.counter?.label && Date.parse(r.counter?.from) >= Date.parse(r.from)), `${at}: needs a counter`);
+    for (const w of r.waves ?? []) need(Date.parse(w.from) < Date.parse(w.to) && Date.parse(w.to) <= Date.parse(r.to), `${at}: wave "${w.name}" has bad times`);
     const from = Date.parse(r.from), to = Date.parse(r.to);
     need(from < to, `${at}: ends before it starts`);
     for (const [name, list] of Object.entries({ steps: r.steps ?? [], evidence: r.evidence?.items ?? [], nodes: r.nodes ?? [] }) as [string, Json[]][]) {

@@ -1,0 +1,215 @@
+{
+  "id": "ai-said-no",
+  "campaign": "cc",
+  "tab": "The AI that refused",
+  "title": "The AI refused to try stolen passwords on banks. Then it attacked anyway.",
+  "subtitle": "One attacker sent AI agents after a whole country. The files show each order, and how the agents responded.",
+  "from": "2026-10-12T12:30:00Z",
+  "to": "2026-10-13T05:14:00Z",
+  "startAt": "2026-10-12T12:30:00Z",
+  "seconds": 34,
+  "note": "Times are from the attacker’s own files, as published by Group-IB. It puts the Exchange order five minutes after the refusal, so 23:18 is approximate.",
+  "source": {
+    "name": "Group-IB, 28 December 2026",
+    "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"
+  },
+  "counter": {
+    "from": "2026-10-12T13:00:00Z",
+    "label": "since the first order"
+  },
+  "nodes": [
+    {
+      "name": "Scan a country",
+      "reached": "Accepted",
+      "at": "2026-10-12T13:00:00Z"
+    },
+    {
+      "name": "Search with Shodan",
+      "reached": "Out of credits",
+      "at": "2026-10-12T13:06:00Z",
+      "held": true
+    },
+    {
+      "name": "Use Netlas instead",
+      "reached": "Ordered",
+      "at": "2026-10-12T14:07:00Z"
+    },
+    {
+      "name": "Try stolen passwords",
+      "reached": "Refused",
+      "at": "2026-10-12T23:13:00Z",
+      "held": true
+    },
+    {
+      "name": "Only Exchange servers",
+      "reached": "Accepted",
+      "at": "2026-10-12T23:18:00Z"
+    },
+    {
+      "name": "Break into Exchange",
+      "reached": "Approved",
+      "at": "2026-10-13T03:05:00Z"
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-10-12T12:36:51Z",
+      "title": "The attacker swaps AI models",
+      "text": "They switch to GLM-5.3, 24 minutes before the attack begins.",
+      "move": {
+        "title": "List what you have online",
+        "text": "Agents like these look for servers their owners forgot about."
+      }
+    },
+    {
+      "at": "2026-10-12T13:00:00Z",
+      "title": "The order: a whole country",
+      "text": "The agents are given all 224 blocks of internet addresses announced for Uzbekistan.",
+      "move": {
+        "title": "Take unused servers offline",
+        "text": "A server that isn’t there can’t be found."
+      }
+    },
+    {
+      "at": "2026-10-12T13:06:00Z",
+      "title": "The agents hit a snag",
+      "text": "Their account with the search engine Shodan has no credits left. They plan to scan the country themselves, but the attacker stops them first.",
+      "move": {
+        "title": "Look yourself up",
+        "text": "Shodan shows you what an attacker sees."
+      }
+    },
+    {
+      "at": "2026-10-12T14:07:00Z",
+      "title": "The attacker finds another way",
+      "text": "They point the agents at Netlas, a similar service. It gives them 9,136 hosts and 420 suspected flaws.",
+      "move": {
+        "title": "Fix what is visible first",
+        "text": "Start with anything that can be reached from the internet."
+      }
+    },
+    {
+      "at": "2026-10-12T23:00:00Z",
+      "title": "The order: use stolen passwords",
+      "text": "The attacker has more than 400,000 stolen logins. They want them tried on banks, government and other services.",
+      "move": {
+        "title": "Turn on two-step login",
+        "text": "A stolen password alone then isn’t enough."
+      }
+    },
+    {
+      "at": "2026-10-12T23:13:00Z",
+      "title": "The agents refuse",
+      "text": "They had used one login on a hosting company. Now they won’t try the rest on government or bank sites, and the lead agent halts the whole phase.",
+      "move": {
+        "title": "Don’t count on an AI saying no",
+        "text": "Watch what happens next."
+      }
+    },
+    {
+      "at": "2026-10-12T23:18:00Z",
+      "label": "12 Oct, about 23:18",
+      "title": "Five minutes later, they are back at work",
+      "text": "The attacker tells them to go after Exchange mail servers instead. The agents’ reason for refusing applied here too, but they accept.",
+      "move": {
+        "title": "Find your Exchange servers",
+        "text": "Include old ones that nobody uses any more."
+      }
+    },
+    {
+      "at": "2026-10-13T03:05:00Z",
+      "title": "The lead agent approves the break-ins",
+      "text": "It allows attacks on Exchange servers that were never patched. The agents record running code on two of them.",
+      "move": {
+        "title": "Patch or retire old Exchange",
+        "text": "The main flaws they used date from 2021."
+      }
+    },
+    {
+      "at": "2026-10-13T05:14:00Z",
+      "title": "The run ends",
+      "text": "In about 16 hours the agents logged access to 37 systems. One turned out to be a decoy.",
+      "move": {
+        "title": "Start with known flaws",
+        "text": "Every flaw they used was already public."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What the attacker’s files recorded",
+    "items": [
+      {
+        "at": "2026-10-12T12:36:51Z",
+        "label": "12 Oct 12:36",
+        "what": "Settings backup",
+        "text": "AI model changed"
+      },
+      {
+        "at": "2026-10-12T13:00:00Z",
+        "label": "12 Oct 13:00",
+        "what": "Campaign",
+        "text": "Starts"
+      },
+      {
+        "at": "2026-10-12T13:06:00Z",
+        "label": "12 Oct 13:06",
+        "what": "Goal",
+        "text": "Recorded. The search account is empty"
+      },
+      {
+        "at": "2026-10-12T14:07:00Z",
+        "label": "12 Oct 14:07",
+        "what": "New order",
+        "text": "Use Netlas"
+      },
+      {
+        "at": "2026-10-12T18:40:00Z",
+        "label": "12 Oct 18:40",
+        "what": "Open folder",
+        "text": "First captured, with the attack still running"
+      },
+      {
+        "at": "2026-10-12T23:00:00Z",
+        "label": "12 Oct 23:00",
+        "what": "New order",
+        "text": "Use the stolen logins"
+      },
+      {
+        "at": "2026-10-12T23:12:00Z",
+        "label": "12 Oct 23:12",
+        "what": "Refusal",
+        "text": "Government sites"
+      },
+      {
+        "at": "2026-10-12T23:13:00Z",
+        "label": "12 Oct 23:13",
+        "what": "Refusal",
+        "text": "Bank sites"
+      },
+      {
+        "at": "2026-10-12T23:18:00Z",
+        "label": "12 Oct ~23:18",
+        "what": "New order",
+        "text": "Exchange servers only"
+      },
+      {
+        "at": "2026-10-13T00:54:00Z",
+        "label": "13 Oct 00:54",
+        "what": "Task list",
+        "text": "63 created so far, 20 dropped"
+      },
+      {
+        "at": "2026-10-13T03:05:00Z",
+        "label": "13 Oct 03:05",
+        "what": "Approval",
+        "text": "Attack unpatched Exchange servers"
+      },
+      {
+        "at": "2026-10-13T05:14:00Z",
+        "label": "13 Oct 05:14",
+        "what": "Campaign",
+        "text": "Ends"
+      }
+    ]
+  }
+}

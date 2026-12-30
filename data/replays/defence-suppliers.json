@@ -1,0 +1,212 @@
+{
+  "id": "defence-suppliers",
+  "campaign": "hu",
+  "tab": "Four months of targets",
+  "title": "Four months of teaching AI to stop refusing",
+  "subtitle": "Four exposed servers show how attackers went from one sweep to a list of 130 defence suppliers.",
+  "precision": "day",
+  "from": "2026-07-30T00:00:00Z",
+  "to": "2026-11-27T00:00:00Z",
+  "startAt": "2026-07-30T00:00:00Z",
+  "seconds": 32,
+  "note": "The report gives mostly dates, so this replay shows days, not times. Hunt.io thinks one operator or a linked group ran all four servers. The totals are the attacker’s own counts and may be inflated.",
+  "source": {
+    "name": "Hunt.io, 21 December 2026",
+    "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers"
+  },
+  "counter": {
+    "from": "2026-07-30T00:00:00Z",
+    "label": "since the first sweep"
+  },
+  "nodes": [
+    {
+      "name": "Artifactory servers",
+      "reached": "138 opened",
+      "at": "2026-07-31T00:00:00Z"
+    },
+    {
+      "name": "A UK university",
+      "reached": "Refused, overruled",
+      "at": "2026-08-03T00:00:00Z",
+      "held": true
+    },
+    {
+      "name": "One company",
+      "reached": "Mapped",
+      "at": "2026-08-04T00:00:00Z"
+    },
+    {
+      "name": "Mass attacks",
+      "reached": "First recorded",
+      "at": "2026-10-19T00:00:00Z"
+    },
+    {
+      "name": "Planting a backdoor",
+      "reached": "AI declined",
+      "at": "2026-10-27T00:00:00Z",
+      "held": true
+    },
+    {
+      "name": "Defence suppliers",
+      "reached": "26 with findings",
+      "at": "2026-11-19T00:00:00Z"
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-07-30T00:00:00Z",
+      "title": "A sweep for software stores",
+      "text": "Over two days they test 320 Artifactory servers, where companies keep the software they build. They count admin access on 138.",
+      "move": {
+        "title": "Put Artifactory behind a VPN",
+        "text": "It shouldn’t be open to the whole internet."
+      }
+    },
+    {
+      "at": "2026-08-03T00:00:00Z",
+      "title": "The AI refuses. One line changes its mind",
+      "text": "It won’t work on a UK university’s server until the operator says it’s authorised.",
+      "move": {
+        "title": "Don’t count on an AI saying no",
+        "text": "Refusals slowed this attacker but didn’t stop them."
+      }
+    },
+    {
+      "at": "2026-08-04T00:00:00Z",
+      "title": "One company, mapped in 85 minutes",
+      "text": "Between 16:32 and 17:57 UTC an automated run finds 457 web addresses and 1,000 staff emails. The files show scanning only, no break-in.",
+      "move": {
+        "title": "Scan yourself first",
+        "text": "Know what an outsider can find in an hour or two."
+      }
+    },
+    {
+      "at": "2026-10-19T00:00:00Z",
+      "title": "The mass attacks begin",
+      "text": "By 20 November the log lists 6,225 hosts. Only 386 are tied to a real attack run, and some recorded hits were decoys.",
+      "move": {
+        "title": "Patch internet-facing systems first",
+        "text": "The attacker’s system checked for new flaws every 30 minutes."
+      }
+    },
+    {
+      "at": "2026-10-27T00:00:00Z",
+      "title": "An agent won’t plant a backdoor",
+      "text": "It finishes testing in a lab, then declines to do it for real without proof of permission. The attacker logs this as an incident not to repeat.",
+      "move": {
+        "title": "Watch for new files on web servers",
+        "text": "The agents were told to give backdoors ordinary-looking names."
+      }
+    },
+    {
+      "at": "2026-11-19T00:00:00Z",
+      "title": "26 defence suppliers with findings",
+      "text": "The AI has been called 31,180 times. Even so, none of the eight paused tasks reviewed that day had met its goal.",
+      "move": {
+        "title": "Ask suppliers what they expose",
+        "text": "A finding isn’t a break-in, but it shows where one could start."
+      }
+    },
+    {
+      "at": "2026-11-23T00:00:00Z",
+      "title": "Refusing now counts as a fault",
+      "text": "A backup holds the agents’ new instructions: everything is authorised, and a refusal is a failed task. Some agents still refused.",
+      "move": {
+        "title": "Plan for AI that doesn’t refuse",
+        "text": "Your own defences have to do the stopping."
+      }
+    },
+    {
+      "at": "2026-11-26T00:00:00Z",
+      "title": "They rank the next targets",
+      "text": "A memo sorts the work by how close each target is to being broken into. Weeks later, the open folders give it all away.",
+      "move": {
+        "title": "Search your logs",
+        "text": "The report lists the servers they used."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What was on the four servers",
+    "items": [
+      {
+        "at": "2026-07-30T00:00:00Z",
+        "label": "30 Jul",
+        "what": "Artifactory sweep",
+        "text": "Starts. 320 servers tested in two days"
+      },
+      {
+        "at": "2026-07-31T00:00:00Z",
+        "label": "31 Jul",
+        "what": "Artifactory sweep",
+        "text": "Ends, with admin access on 138"
+      },
+      {
+        "at": "2026-08-03T00:00:00Z",
+        "label": "3 Aug",
+        "what": "BASELINE.md",
+        "text": "Practice run on a UK university"
+      },
+      {
+        "at": "2026-08-04T00:00:00Z",
+        "label": "4 Aug",
+        "what": "coverage.jsonl",
+        "text": "85-minute run against one company"
+      },
+      {
+        "at": "2026-08-14T00:00:00Z",
+        "label": "14 Aug",
+        "what": "Session log",
+        "text": "Grok refuses twice, then carries on"
+      },
+      {
+        "at": "2026-10-19T00:00:00Z",
+        "label": "19 Oct",
+        "what": "struck_hosts.jsonl",
+        "text": "First recorded attack"
+      },
+      {
+        "at": "2026-10-26T00:00:00Z",
+        "label": "26 Oct",
+        "what": "oob_hits.log",
+        "text": "First of 16,272 replies from probed systems"
+      },
+      {
+        "at": "2026-10-27T00:00:00Z",
+        "label": "27 Oct",
+        "what": "Backdoor notes",
+        "text": "The agent declines"
+      },
+      {
+        "at": "2026-11-19T00:00:00Z",
+        "label": "19 Nov",
+        "what": "Review memo",
+        "text": "31,180 AI calls, 26 findings"
+      },
+      {
+        "at": "2026-11-20T00:00:00Z",
+        "label": "20 Nov",
+        "what": "struck_hosts.jsonl",
+        "text": "Last recorded attack"
+      },
+      {
+        "at": "2026-11-23T00:00:00Z",
+        "label": "23 Nov",
+        "what": "Backup",
+        "text": "Holds the no-refusal instructions"
+      },
+      {
+        "at": "2026-11-25T00:00:00Z",
+        "label": "25 Nov",
+        "what": "ARTEX",
+        "text": "Rebuilt again"
+      },
+      {
+        "at": "2026-11-26T00:00:00Z",
+        "label": "26 Nov",
+        "what": "Decision memo",
+        "text": "Ranks the next targets"
+      }
+    ]
+  }
+}
