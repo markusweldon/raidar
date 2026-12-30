@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadAll } from '../pipeline/validate.ts';
-import { at, done, events, lost, schedule, span, turns } from '../site/src/timeline.ts';
+import { at, done, events, lost, schedule, span, turns, refusing } from '../site/src/timeline.ts';
 
 const replays = loadAll()[2];
 
@@ -33,4 +33,13 @@ test('time spans read naturally', () => {
   assert.equal(span(60_000), '1 minute');
   assert.equal(span(3 * 36e5 + 5 * 6e4), '3 hours 5 minutes');
   assert.equal(span(4 * 864e5), '4 days');
+});
+
+test('the eye is green only while the AI is still refusing', () => {
+  const line = (who: string, day: number) => ({ at: `2026-08-0${day}T00:00:00Z`, who, text: 'x' });
+  const from = Date.parse('2026-08-03T00:00:00Z');
+  assert.equal(refusing([line('agent', 2), line('refused', 3)], from), true);
+  assert.equal(refusing([line('refused', 3), line('order', 3)], from), true, 'being asked again changes nothing');
+  assert.equal(refusing([line('refused', 3), line('order', 3), line('agent', 3)], from), false, 'it gave in');
+  assert.equal(refusing([line('refused', 2)], from), false, 'that was an earlier step');
 });

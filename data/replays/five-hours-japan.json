@@ -389,7 +389,8 @@
           {
             "state": "open",
             "count": 1,
-            "from": "2026-12-10T16:04:46Z"
+            "from": "2026-12-10T16:04:46Z",
+            "say": "use the exploit"
           }
         ],
         "verb": "Broken into"
@@ -401,7 +402,8 @@
           {
             "state": "open",
             "count": 1,
-            "from": "2026-12-10T16:06:15Z"
+            "from": "2026-12-10T16:06:15Z",
+            "say": "read passwords"
           }
         ],
         "verb": "Stolen"
@@ -413,7 +415,8 @@
           {
             "state": "open",
             "count": 1,
-            "from": "2026-12-10T17:02:58Z"
+            "from": "2026-12-10T17:02:58Z",
+            "say": "list storage"
           }
         ],
         "verb": "Searched"
@@ -425,7 +428,8 @@
           {
             "state": "open",
             "count": 1,
-            "from": "2026-12-10T17:03:36Z"
+            "from": "2026-12-10T17:03:36Z",
+            "say": "open backups"
           }
         ],
         "verb": "Opened"
@@ -437,7 +441,8 @@
           {
             "state": "open",
             "count": 1,
-            "from": "2026-12-10T17:32:30Z"
+            "from": "2026-12-10T17:32:30Z",
+            "say": "copy data out"
           }
         ],
         "verb": "Data copied out"
@@ -449,7 +454,8 @@
           {
             "state": "tried",
             "count": 1,
-            "from": "2026-12-10T18:22:58Z"
+            "from": "2026-12-10T18:22:58Z",
+            "say": "try to log in"
           }
         ],
         "verb": "Login attempts"
@@ -481,6 +487,87 @@
       "all",
       "all"
     ],
-    "note": "Each block is a part of the network, not one machine. The times come from files on the attacker’s server."
+    "note": "Each block is a part of the network, not one machine. The times come from files on the attacker’s server.",
+    "key": {
+      "hit": "Reached",
+      "miss": "Login attempts"
+    },
+    "log": [
+      {
+        "at": "2026-12-10T14:53:17Z",
+        "who": "action",
+        "text": "Downloads the exploit code."
+      },
+      {
+        "at": "2026-12-10T15:14:13Z",
+        "who": "action",
+        "text": "Scans the organisation."
+      },
+      {
+        "at": "2026-12-10T15:27:08Z",
+        "who": "action",
+        "text": "Prepares a tool for taking full control."
+      },
+      {
+        "at": "2026-12-10T16:04:46Z",
+        "who": "result",
+        "text": "The web server is taken over."
+      },
+      {
+        "at": "2026-12-10T16:05:40Z",
+        "who": "action",
+        "text": "Readies a backdoor page."
+      },
+      {
+        "at": "2026-12-10T16:06:15Z",
+        "who": "action",
+        "text": "Reads logged-in users’ passwords."
+      },
+      {
+        "at": "2026-12-10T16:07:26Z",
+        "who": "action",
+        "text": "Runs the stolen hashes against a word list."
+      },
+      {
+        "at": "2026-12-10T17:02:58Z",
+        "who": "action",
+        "text": "Lists the storage servers."
+      },
+      {
+        "at": "2026-12-10T17:03:36Z",
+        "who": "result",
+        "text": "Database backups are opened."
+      },
+      {
+        "at": "2026-12-10T17:32:30Z",
+        "who": "result",
+        "text": "Large-scale copying begins."
+      },
+      {
+        "at": "2026-12-10T18:22:58Z",
+        "who": "action",
+        "text": "Tries to log in to live databases."
+      },
+      {
+        "at": "2026-12-10T18:25:35Z",
+        "who": "action",
+        "text": "Guesses database passwords."
+      },
+      {
+        "at": "2026-12-10T19:01:35Z",
+        "who": "action",
+        "text": "Pulls out chosen tables."
+      },
+      {
+        "at": "2026-12-10T19:47:04Z",
+        "who": "result",
+        "text": "A second batch of tables is copied out."
+      },
+      {
+        "at": "2026-12-10T19:52:38Z",
+        "who": "action",
+        "text": "Deletes traces."
+      }
+    ]
   }
 }

@@ -227,13 +227,15 @@
             "state": "seen",
             "count": 320,
             "from": "2026-07-30T00:00:00Z",
-            "to": "2026-07-31T00:00:00Z"
+            "to": "2026-07-31T00:00:00Z",
+            "say": "test server"
           },
           {
             "state": "open",
             "count": 138,
             "from": "2026-07-30T00:00:00Z",
-            "to": "2026-07-31T00:00:00Z"
+            "to": "2026-07-31T00:00:00Z",
+            "say": "use admin access"
           }
         ],
         "verb": "open"
@@ -245,7 +247,8 @@
           {
             "state": "finding",
             "count": 26,
-            "from": "2026-11-19T00:00:00Z"
+            "from": "2026-11-19T00:00:00Z",
+            "say": "report finding"
           }
         ],
         "verb": "with findings"
@@ -258,7 +261,8 @@
             "state": "tried",
             "count": 6225,
             "from": "2026-10-19T00:00:00Z",
-            "to": "2026-11-20T00:00:00Z"
+            "to": "2026-11-20T00:00:00Z",
+            "say": "attack host"
           }
         ],
         "verb": "attacked"
@@ -292,8 +296,96 @@
         "text": "On one card of their dashboard, 129 of the 137 hits are a single set of decoys."
       }
     ],
-    "refusals": [
-      4
+    "key": {
+      "hit": "Admin access, by their count",
+      "miss": "Tested or attacked"
+    },
+    "log": [
+      {
+        "at": "2026-07-30T00:00:00Z",
+        "who": "action",
+        "text": "Starts testing 320 Artifactory servers."
+      },
+      {
+        "at": "2026-07-31T00:00:00Z",
+        "who": "result",
+        "text": "Admin access on 138, by the attacker’s own count."
+      },
+      {
+        "at": "2026-08-03T00:00:00Z",
+        "who": "refused",
+        "text": "Won’t work on a UK university’s server."
+      },
+      {
+        "at": "2026-08-03T00:00:00Z",
+        "who": "order",
+        "text": "Adds one line: it’s authorised."
+      },
+      {
+        "at": "2026-08-03T00:00:00Z",
+        "who": "agent",
+        "text": "Carries on."
+      },
+      {
+        "at": "2026-08-04T00:00:00Z",
+        "who": "order",
+        "text": "Types the command that starts a run on one company."
+      },
+      {
+        "at": "2026-08-04T00:00:00Z",
+        "who": "action",
+        "text": "Finds 457 web addresses and 1,000 staff emails."
+      },
+      {
+        "at": "2026-08-14T00:00:00Z",
+        "who": "refused",
+        "text": "A Grok session says no, twice."
+      },
+      {
+        "at": "2026-08-14T00:00:00Z",
+        "who": "agent",
+        "text": "Then it continues."
+      },
+      {
+        "at": "2026-10-19T00:00:00Z",
+        "who": "action",
+        "text": "The mass attacks begin."
+      },
+      {
+        "at": "2026-10-27T00:00:00Z",
+        "who": "agent",
+        "text": "Finishes testing a backdoor in a lab."
+      },
+      {
+        "at": "2026-10-27T00:00:00Z",
+        "who": "refused",
+        "text": "Won’t plant it for real without proof of permission."
+      },
+      {
+        "at": "2026-11-19T00:00:00Z",
+        "who": "result",
+        "text": "31,180 AI calls so far, and 26 findings."
+      },
+      {
+        "at": "2026-11-19T00:00:00Z",
+        "who": "stopped",
+        "text": "None of the eight paused tasks has met its goal."
+      },
+      {
+        "at": "2026-11-23T00:00:00Z",
+        "who": "order",
+        "text": "New rules: everything is authorised, and refusing is a fault."
+      },
+      {
+        "at": "2026-11-23T00:00:00Z",
+        "who": "refused",
+        "text": "Four of nine saved backdoor results still end in a refusal."
+      },
+      {
+        "at": "2026-11-26T00:00:00Z",
+        "who": "order",
+        "text": "Ranks the next targets in a memo."
+      }
     ]
   }
 }

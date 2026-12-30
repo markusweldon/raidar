@@ -1,6 +1,7 @@
 /** Checks the reviewed data: every claim has a source, every reference resolves, every time is in order. */
 import { readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { WHO } from '../site/src/timeline.ts';
 
 type Json = Record<string, any>;
 const root = new URL('../data/', import.meta.url);
@@ -56,13 +57,15 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     const v = r.relive;
     text(v ?? {}, ['you', 'note'], `${at}, relive`);
     need(v?.runs?.length === r.steps?.length && v?.looks?.length === r.steps?.length, `${at}: relive needs one run and one look for each step`);
-    for (const i of v?.refusals ?? []) need(r.steps[i], `${at}: refusal ${i} isn't a step`);
+    need(v?.key?.miss, `${at}: relive needs a key`);
+    for (const l of v?.log ?? []) { text(l, ['text'], `${at}, log`); need(l.who in WHO && l.text.length <= 70, `${at}: log line "${l.text}" is too long or has no known "who"`); }
     for (const g of v?.groups ?? []) for (const e of g.events) need(e.count + (e.skip ?? 0) <= g.count && Date.parse(e.from) >= Date.parse(r.from) && Date.parse(e.to ?? e.from) <= Date.parse(r.to), `${at}: relive group "${g.name}" has a bad event`);
+    for (const g of v?.groups ?? []) for (const e of g.events) need(e.unsent ? !e.say : e.say?.length <= 18, `${at}: every event in "${g.name}" needs a short "say", or "unsent"`);
     for (const b of v?.beats ?? []) { text(b, ['title', 'text'], `${at}, beat`); need(Date.parse(b.at) > Date.parse(r.from) && Date.parse(b.at) < Date.parse(r.to), `${at}: beat out of range`); }
     need(!v?.mine || v.fell && v.mine.rank < (v.groups[v.mine.group]?.events.find((e: Json) => e.state === 'open')?.count ?? 0), `${at}: "mine" must be a machine that falls`);
     const from = Date.parse(r.from), to = Date.parse(r.to);
     need(from < to, `${at}: ends before it starts`);
-    for (const [name, list] of Object.entries({ steps: r.steps ?? [], evidence: r.evidence?.items ?? [], nodes: r.nodes ?? [] }) as [string, Json[]][]) {
+    for (const [name, list] of Object.entries({ steps: r.steps ?? [], evidence: r.evidence?.items ?? [], log: v?.log ?? [], nodes: r.nodes ?? [] }) as [string, Json[]][]) {
       let last = from;
       need(name === 'nodes' || list.length, `${at}: no ${name}`);
       for (const e of list) {

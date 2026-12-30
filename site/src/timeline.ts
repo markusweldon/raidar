@@ -2,7 +2,7 @@
 import type { Json } from './cards.ts';
 
 export type State = 'seen' | 'tried' | 'finding' | 'decoy' | 'open' | 'full';
-export interface Event { group: number; state: State; count: number; skip: number; from: number; to: number; lost: boolean }
+export interface Event { group: number; state: State; count: number; skip: number; from: number; to: number; lost: boolean; say?: string }
 interface Part { step: number; start: number; hold: number; run: number; at: number; next: number }
 
 const ms = (iso: string) => Date.parse(iso);
@@ -28,7 +28,7 @@ export function at(parts: Part[], seconds: number): { step: number; time: number
 
 export function events(r: Json): Event[] {
   return r.relive.groups.flatMap((g: Json, group: number) => g.events.map((e: Json): Event => ({
-    group, state: e.state, count: e.count, skip: e.skip ?? 0, from: ms(e.from), to: ms(e.to ?? e.from), lost: e.state === 'open',
+    group, state: e.state, count: e.count, skip: e.skip ?? 0, from: ms(e.from), to: ms(e.to ?? e.from), lost: e.state === 'open', say: e.say,
   })));
 }
 
@@ -40,6 +40,12 @@ export function done(e: Event, time: number): number {
 
 /** When the machine with this rank changes. */
 export const turns = (e: Event, rank: number) => (e.count > 1 ? e.from + ((e.to - e.from) * rank) / (e.count - 1) : e.from);
+
+/** Who a line in the attack log is about. Only the last two are good news. */
+export const WHO = { order: 'ORDER', agent: 'AGENT', action: 'ACTION', result: 'RESULT', stopped: 'STOPPED', defender: 'DEFENDER', refused: 'REFUSED' };
+
+/** Whether the AI is refusing: its last word since `from` was a no, and it hasn't gone back to work. */
+export const refusing = (log: Json[], from: number): boolean => log.findLast((l) => ms(l.at) >= from && ['refused', 'agent', 'action'].includes(l.who))?.who === 'refused';
 
 export const lost = (list: Event[], time: number) => list.filter((e) => e.lost).reduce((n, e) => n + done(e, time), 0);
 

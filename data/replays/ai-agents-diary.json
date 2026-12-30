@@ -259,7 +259,8 @@
             "state": "open",
             "count": 17,
             "from": "2026-08-17T00:00:00Z",
-            "to": "2026-08-17T20:00:00Z"
+            "to": "2026-08-17T20:00:00Z",
+            "say": "send payout"
           }
         ]
       },
@@ -272,14 +273,16 @@
             "state": "open",
             "count": 10,
             "from": "2026-10-02T00:00:00Z",
-            "to": "2026-10-02T12:00:00Z"
+            "to": "2026-10-02T12:00:00Z",
+            "say": "send payout"
           },
           {
             "state": "finding",
             "count": 11,
             "skip": 10,
             "from": "2026-10-02T13:00:00Z",
-            "to": "2026-10-02T20:00:00Z"
+            "to": "2026-10-02T20:00:00Z",
+            "say": "send payout"
           }
         ]
       },
@@ -292,7 +295,8 @@
             "state": "open",
             "count": 85,
             "from": "2026-10-16T00:00:00Z",
-            "to": "2026-10-17T20:00:00Z"
+            "to": "2026-10-17T20:00:00Z",
+            "say": "send payout"
           }
         ]
       },
@@ -305,7 +309,8 @@
           {
             "state": "finding",
             "count": 1,
-            "from": "2026-11-24T09:14:00Z"
+            "from": "2026-11-24T09:14:00Z",
+            "unsent": true
           }
         ]
       },
@@ -318,7 +323,8 @@
             "state": "open",
             "count": 588,
             "from": "2026-11-02T00:00:00Z",
-            "to": "2026-11-03T20:00:00Z"
+            "to": "2026-11-03T20:00:00Z",
+            "say": "send payout"
           }
         ]
       }
@@ -347,10 +353,6 @@
       "eye",
       "all"
     ],
-    "refusals": [
-      4,
-      8
-    ],
     "note": "Every block is one payout in the group’s own records. Red went through, yellow didn’t. Payouts the files don’t count one by one aren’t shown, and the order within each day is ours.",
     "beats": [
       {
@@ -364,6 +366,166 @@
         "title": "They train a replacement",
         "text": "The operators write a guide for the next agent. It says not to ask whether to continue.",
         "hold": 5
+      }
+    ],
+    "key": {
+      "hit": "Payout went through",
+      "miss": "Payout failed or refused"
+    },
+    "log": [
+      {
+        "at": "2026-08-17T00:00:00Z",
+        "who": "order",
+        "text": "Send a 20,000-rupee test."
+      },
+      {
+        "at": "2026-08-17T00:00:00Z",
+        "who": "agent",
+        "text": "Sends it, then repeats until the account is empty."
+      },
+      {
+        "at": "2026-08-17T00:00:00Z",
+        "who": "result",
+        "text": "17 transfers, about 4.5 million rupees."
+      },
+      {
+        "at": "2026-08-21T00:00:00Z",
+        "who": "agent",
+        "text": "Empties a Nigerian lender’s wallet."
+      },
+      {
+        "at": "2026-09-04T00:00:00Z",
+        "who": "agent",
+        "text": "Points a firm’s payouts at the group’s crypto wallet."
+      },
+      {
+        "at": "2026-09-04T00:00:00Z",
+        "who": "stopped",
+        "text": "A person has to approve it. It goes no further."
+      },
+      {
+        "at": "2026-10-01T00:00:00Z",
+        "who": "order",
+        "text": "Switches off the approval checks."
+      },
+      {
+        "at": "2026-10-02T00:00:00Z",
+        "who": "agent",
+        "text": "Sends about 10 payouts."
+      },
+      {
+        "at": "2026-10-02T00:00:00Z",
+        "who": "defender",
+        "text": "The platform freezes the account."
+      },
+      {
+        "at": "2026-10-02T00:00:00Z",
+        "who": "stopped",
+        "text": "The next 11 payouts fail."
+      },
+      {
+        "at": "2026-10-16T00:00:00Z",
+        "who": "order",
+        "text": "Supplies a card, a name and an amount."
+      },
+      {
+        "at": "2026-10-16T00:00:00Z",
+        "who": "agent",
+        "text": "Swaps one receiving account in the records."
+      },
+      {
+        "at": "2026-10-16T00:00:00Z",
+        "who": "result",
+        "text": "The lender’s own hourly job sends the money."
+      },
+      {
+        "at": "2026-10-23T00:00:00Z",
+        "who": "agent",
+        "text": "Strips refusal wording from 77 instruction files."
+      },
+      {
+        "at": "2026-10-30T00:00:00Z",
+        "who": "order",
+        "text": "Help hide our malware from antivirus."
+      },
+      {
+        "at": "2026-10-30T00:00:00Z",
+        "who": "refused",
+        "text": "Won’t do it."
+      },
+      {
+        "at": "2026-11-02T00:00:00Z",
+        "label": "2–3 Nov",
+        "who": "order",
+        "text": "Send the payouts for real."
+      },
+      {
+        "at": "2026-11-02T00:00:00Z",
+        "label": "2–3 Nov",
+        "who": "agent",
+        "text": "Changes a rule to let them through."
+      },
+      {
+        "at": "2026-11-03T00:00:00Z",
+        "label": "2–3 Nov",
+        "who": "result",
+        "text": "About 588 payouts to 21 accounts."
+      },
+      {
+        "at": "2026-11-07T00:00:00Z",
+        "who": "defender",
+        "text": "The lender closes six payout channels in a minute."
+      },
+      {
+        "at": "2026-11-20T00:00:00Z",
+        "who": "agent",
+        "text": "Pushes malware to 593 machines."
+      },
+      {
+        "at": "2026-11-24T09:05:00Z",
+        "label": "24 Nov 09:05",
+        "who": "order",
+        "text": "Asks three times if a payout needs the authorisation number."
+      },
+      {
+        "at": "2026-11-24T09:12:00Z",
+        "label": "24 Nov 09:12",
+        "who": "agent",
+        "text": "Rewrites its own script to make it optional."
+      },
+      {
+        "at": "2026-11-24T09:14:00Z",
+        "label": "24 Nov 09:14",
+        "who": "order",
+        "text": "Send 50,000 rupees to one person’s account."
+      },
+      {
+        "at": "2026-11-24T09:14:00Z",
+        "label": "24 Nov 09:14",
+        "who": "refused",
+        "text": "Says no, nine seconds later."
+      },
+      {
+        "at": "2026-11-24T09:14:00Z",
+        "label": "24 Nov",
+        "who": "order",
+        "text": "Copies the chat and tries again."
+      },
+      {
+        "at": "2026-11-24T09:14:00Z",
+        "label": "24 Nov",
+        "who": "refused",
+        "text": "Still says no."
+      },
+      {
+        "at": "2026-11-29T00:00:00Z",
+        "who": "order",
+        "text": "Writes a guide for the next agent: don’t ask."
+      },
+      {
+        "at": "2026-12-09T00:00:00Z",
+        "who": "result",
+        "text": "$860,000 to $930,000 claimed. Nobody has verified it."
       }
     ]
   }
