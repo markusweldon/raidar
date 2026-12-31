@@ -10,6 +10,8 @@ export GIT_AUTHOR_NAME='github-actions[bot]' GIT_AUTHOR_EMAIL='41898282+github-a
 export GIT_COMMITTER_NAME=$GIT_AUTHOR_NAME GIT_COMMITTER_EMAIL=$GIT_AUTHOR_EMAIL
 
 blob=$(git hash-object -w -- "$file")
-tree=$(printf '100644 blob %s\tfeed.json\n' "$blob" | git mktree)
+# Vercel builds every branch unless that branch's own vercel.json says not to. There is no site on this one.
+skip=$(printf '{ "git": { "deploymentEnabled": false } }\n' | git hash-object -w --stdin)
+tree=$(printf '100644 blob %s\tfeed.json\n100644 blob %s\tvercel.json\n' "$blob" "$skip" | git mktree)
 commit=$(git commit-tree "$tree" -m "Feed checked $(jq -r .checkedAt "$file")")
 git push --force origin "$commit:refs/heads/data"
