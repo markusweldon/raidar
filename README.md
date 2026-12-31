@@ -2,9 +2,9 @@
 
 <img alt="Raidar" src="docs/brand/logo-dark.svg#gh-dark-mode-only" width="360"><img alt="Raidar" src="docs/brand/logo-light.svg#gh-light-mode-only" width="360">
 
-**AI is breaking in. Here is the evidence.**
+**The hacker was an AI. Watch what it did.**
 
-Real attacks run by AI agents, rebuilt minute by minute from what investigators found.
+Documented attacks, told from what investigators found. Each one is graded on how well the AI part is proven.
 
 [![ci](https://github.com/markusweldon/raidar/actions/workflows/ci.yml/badge.svg)](https://github.com/markusweldon/raidar/actions/workflows/ci.yml)
 [![refresh-data](https://github.com/markusweldon/raidar/actions/workflows/refresh.yml/badge.svg)](https://github.com/markusweldon/raidar/actions/workflows/refresh.yml)
