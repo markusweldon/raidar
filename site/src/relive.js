@@ -1,7 +1,7 @@
 /** Relive: the attack at full screen, as one of the people it happened to. */
 import { claims, reliveUrl, replayUrl } from './cards.ts';
 import { $, calm, clock, day, ms } from './dom.js';
-import { WHO, at, done, events, lost, refusing, schedule, span, turns } from './timeline.ts';
+import { WHO, at, done, events, falls, lost, refusing, schedule, span } from './timeline.ts';
 import { shuffle, world } from './world.js';
 
 const num = (n) => n.toLocaleString('en-US');
@@ -12,7 +12,7 @@ const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/>
 export function relive(r, campaign, all) {
   const root = $('relive'), v = r.relive, { parts, total } = schedule(r), list = events(r).map((e) => ({ ...e, n: 0 })), daily = r.precision === 'day';
   const order = v.groups.map((g) => shuffle(g.count));
-  const fell = v.mine && turns(list.find((e) => e.group === v.mine.group && e.lost), v.mine.rank);
+  const fell = v.mine && falls(list, v.mine);
   const first = Math.min(...list.map((e) => e.from)), undated = (t) => r.steps.findLast((x) => ms(x.at) <= t)?.when, moment = (t) => undated(t) ?? (daily ? day(t) : `${clock(t)} UTC`);
   const oneDay = day(ms(r.from)) === day(ms(r.to)), stamp = (l) => l.label ?? (daily ? day(ms(l.at), 'short') : oneDay ? clock(ms(l.at)) : `${day(ms(l.at), 'short')} ${clock(ms(l.at))}`);
   let scene = null;
@@ -57,9 +57,9 @@ export function relive(r, campaign, all) {
     const here = new Date(time);
     $('r-date').textContent = daily ? here.getUTCFullYear() : `${day(time, 'short')} ${here.getUTCFullYear()}, UTC. ${here.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} where you are.`;
     v.groups.forEach((g, i) => {
-      const own = list.filter((e) => e.group === i), main = own.find((e) => e.lost) ?? own[0];
-      marks[i].lastChild.textContent = g.count === 1 ? (main.n ? g.verb : '') : `${num(main.n)} of ${num(g.count)} ${g.verb}`;
-      marks[i].classList.toggle('hot', main.lost && main.n > 0);
+      const own = list.filter((e) => e.group === i), main = own.find((e) => e.lost) ?? own[0], n = own.reduce((sum, e) => sum + (e.state === main.state ? e.n : 0), 0);
+      marks[i].lastChild.textContent = g.count === 1 ? (n ? g.verb : '') : `${num(n)} of ${num(g.count)} ${g.verb}`;
+      marks[i].classList.toggle('hot', main.lost && n > 0);
     });
     const next = lines.findLast((l) => l.step === now.step && l.at <= time) ?? lines.find((l) => l.step === now.step);
     if (next !== line) {
@@ -112,11 +112,13 @@ export function relive(r, campaign, all) {
   }
 
   function verdict() {
-    if (!caught) return ['You let it run to the end.', v.mine ? `Yours fell at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.'];
+    // Where the report says when the real defenders noticed, compare with them.
+    const real = v.real && `${v.real.who} caught it ${caught && day(caught) === day(ms(v.real.at)) ? 'the same day' : `on ${day(ms(v.real.at))}`}.`;
+    if (!caught) return ['You let it run to the end.', real ? `${real} Press the button next time you think you’d have noticed.` : v.mine ? `Yours fell at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.'];
     if (caught < first) return ['You caught it before it had begun.', 'Most of the people in this story didn’t get the chance.'];
     const n = lost(v.tally === undefined ? list : list.filter((e) => e.group === v.tally), caught), what = v.lost && n ? ` By then, ${v.lost.replace('{n}', num(n))}.` : '';
     const own = fell && !undated(caught) ? (caught >= fell && caught - fell < 6e4 ? ' Yours had just fallen.' : caught >= fell ? ` Yours had been open for ${span(caught - fell)}.` : ' Yours was still standing.') : '';
-    return [`You caught it ${undated(caught) ? 'after the break-ins' : caught - first < 6e4 ? 'as it began' : `${span(caught - first)} in`}.`, `${undated(caught) ? 'The report gives no date for that part' : `That was ${moment(caught)}`}.${what}${own}`];
+    return [`You caught it ${undated(caught) ? 'after the break-ins' : caught - first < 6e4 ? 'as it began' : `${span(caught - first)} in`}.`, `${undated(caught) ? 'The report gives no date for that part' : `That was ${moment(caught)}`}.${what}${own}${real ? ` ${real}` : ''}`];
   }
   function finish() {
     if (over) return;

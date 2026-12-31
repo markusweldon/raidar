@@ -1,0 +1,322 @@
+{
+  "id": "the-one-that-held",
+  "added": "2026-12-30",
+  "campaign": "px",
+  "tab": "The one that held",
+  "title": "48,000 requests in 13 minutes, and nothing opened",
+  "subtitle": "An AI agent spent two weeks attacking Perplexity. Then the defenders found its server wide open.",
+  "from": "2026-10-24T00:00:00Z",
+  "to": "2026-11-08T00:00:00Z",
+  "startAt": "2026-10-24T00:00:00Z",
+  "seconds": 30,
+  "precision": "day",
+  "note": "This is Perplexity’s own account of its own defence. It gives dates, not times, so the order within a day is ours. What it says about the other two companies comes partly from the agent’s notes, which can overstate things.",
+  "source": {
+    "name": "Perplexity, 2 December 2026",
+    "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+  },
+  "counter": {
+    "from": "2026-10-24T00:00:00Z",
+    "label": "since the first throwaway account"
+  },
+  "waves": [
+    {
+      "name": "A quiet look round",
+      "targets": "A few throwaway accounts",
+      "from": "2026-10-24T00:00:00Z",
+      "to": "2026-10-28T00:00:00Z",
+      "result": "Low-volume scouting only."
+    },
+    {
+      "name": "The flood",
+      "targets": "28,000 guessed addresses, then two more sweeps",
+      "from": "2026-11-02T08:00:00Z",
+      "to": "2026-11-03T20:00:00Z",
+      "result": "Every probe blocked."
+    },
+    {
+      "name": "Behind other addresses",
+      "targets": "More than 40 accounts and about 290 proxies",
+      "from": "2026-11-04T00:00:00Z",
+      "to": "2026-11-08T00:00:00Z",
+      "result": "The probing stopped. Nothing was reached."
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-10-24T00:00:00Z",
+      "title": "It starts quietly",
+      "text": "A few throwaway accounts sign up and look around for five days, keeping the volume low.",
+      "move": {
+        "title": "Look at new accounts together",
+        "text": "Sign-ups that share an address or email domain can be one attacker."
+      }
+    },
+    {
+      "at": "2026-11-02T08:00:00Z",
+      "title": "48,000 requests in 13 minutes",
+      "text": "The agent guesses 28,000 addresses that might exist, peaking at over 200 requests a second. It wants logins for expensive AI models.",
+      "move": {
+        "title": "Limit how fast anyone can ask",
+        "text": "Per account, but also per address, or a new account gets round it."
+      }
+    },
+    {
+      "at": "2026-11-02T08:14:00Z",
+      "title": "Perplexity’s own AI joins the dots",
+      "text": "No single account shows the whole attack. The defenders’ AI links dozens of them by their addresses and email domains, and calls in the team.",
+      "move": {
+        "title": "Join up your alerts",
+        "text": "Seen one at a time, each of these accounts looks like noise."
+      }
+    },
+    {
+      "at": "2026-11-03T00:00:00Z",
+      "title": "Block it, and it changes its face",
+      "text": "It switches to new accounts and new addresses each time. It feeds disguised links to features that open web pages, aiming at internal systems. They all fail.",
+      "move": {
+        "title": "Check links when you connect",
+        "text": "Look at where a link really leads at that moment, not only when it’s submitted."
+      }
+    },
+    {
+      "at": "2026-11-04T08:00:00Z",
+      "title": "The attacker left its own door open",
+      "text": "The probes keep pointing back to one server. The team scans it: 207 open ports, and more than 10,000 of its files there for anyone to read.",
+      "move": {
+        "title": "Follow the attack back",
+        "text": "The addresses an attacker uses can show you who else is in trouble."
+      }
+    },
+    {
+      "at": "2026-11-04T12:00:00Z",
+      "title": "One order, then 276 tasks of its own",
+      "text": "In another company’s files, a person sets the goal and the agent invents the rest. It runs for 19.5 hours, up to 14 tasks at once.",
+      "move": {
+        "title": "Point an AI at yourself first",
+        "text": "Let it hunt for your leaked logins before somebody else’s does."
+      }
+    },
+    {
+      "at": "2026-11-04T16:00:00Z",
+      "title": "Two other companies weren’t so lucky",
+      "text": "The files show working access at both, so Perplexity warns them within hours. At one, the way in was a customer’s login, deleted from some code but still working.",
+      "move": {
+        "title": "Cancel leaked logins",
+        "text": "Deleting one from your code isn’t enough. The history still has it."
+      }
+    },
+    {
+      "at": "2026-11-08T00:00:00Z",
+      "title": "It leaves with nothing",
+      "text": "The last throwaway accounts appear on 6 November, then it stops. None of the three attacks got the AI models.",
+      "move": {
+        "title": "Give logins only what they need",
+        "text": "One stolen cloud login was real, but it wasn’t allowed to use the AI models."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What Perplexity recorded",
+    "items": [
+      {
+        "at": "2026-10-24T00:00:00Z",
+        "label": "24 Oct",
+        "what": "Sign-ups",
+        "text": "First throwaway accounts"
+      },
+      {
+        "at": "2026-11-02T08:00:00Z",
+        "label": "2 Nov",
+        "what": "Web API",
+        "text": "About 48,000 requests in 13 minutes"
+      },
+      {
+        "at": "2026-11-02T08:14:00Z",
+        "label": "2 Nov",
+        "what": "Security team",
+        "text": "Alerted by its own AI"
+      },
+      {
+        "at": "2026-11-03T00:00:00Z",
+        "label": "3 Nov",
+        "what": "Web API",
+        "text": "Two 15-minute sweeps, all 404s"
+      },
+      {
+        "at": "2026-11-04T08:00:00Z",
+        "label": "4 Nov",
+        "what": "Attacker’s server",
+        "text": "207 open ports"
+      },
+      {
+        "at": "2026-11-04T12:00:00Z",
+        "label": "4 Nov",
+        "what": "graph.yaml",
+        "text": "277 tasks, 265 facts, 19.5 hours"
+      },
+      {
+        "at": "2026-11-04T18:00:00Z",
+        "label": "4 Nov",
+        "what": "Security team",
+        "text": "Warns both companies"
+      },
+      {
+        "at": "2026-11-06T00:00:00Z",
+        "label": "6 Nov",
+        "what": "Sign-ups",
+        "text": "Last throwaway accounts"
+      }
+    ]
+  },
+  "relive": {
+    "you": "You’re on the security team at Perplexity. An AI agent has just picked you as a target.",
+    "lost": "",
+    "real": {
+      "at": "2026-11-02T08:14:00Z",
+      "who": "Perplexity’s own AI"
+    },
+    "groups": [
+      {
+        "name": "Throwaway accounts",
+        "count": 40,
+        "verb": "created",
+        "events": [
+          {
+            "state": "finding",
+            "count": 40,
+            "from": "2026-10-24T00:00:00Z",
+            "to": "2026-11-04T06:00:00Z",
+            "say": "sign up"
+          }
+        ]
+      },
+      {
+        "name": "Other companies",
+        "count": 2,
+        "verb": "broken into",
+        "hidden": true,
+        "events": [
+          {
+            "state": "open",
+            "count": 2,
+            "from": "2026-11-04T16:00:00Z",
+            "to": "2026-11-04T18:00:00Z",
+            "unsent": true
+          }
+        ]
+      },
+      {
+        "name": "Addresses guessed",
+        "count": 28000,
+        "verb": "tried, none opened",
+        "events": [
+          {
+            "state": "tried",
+            "count": 28000,
+            "from": "2026-11-02T08:00:00Z",
+            "to": "2026-11-02T08:13:00Z",
+            "say": "is this open?"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      3,
+      8,
+      2,
+      3,
+      1.5,
+      1.5,
+      2.5,
+      0
+    ],
+    "looks": [
+      0,
+      "all",
+      "eye",
+      0,
+      "eye",
+      "eye",
+      1,
+      "all"
+    ],
+    "note": "Each block is a guessed address, a throwaway account (“more than 40”, so we draw 40) or another company. The order they light up in is ours.",
+    "beats": [],
+    "key": {
+      "hit": "Broken into, by the attacker’s own files",
+      "miss": "A throwaway account, or a guess that failed"
+    },
+    "log": [
+      {
+        "at": "2026-10-24T00:00:00Z",
+        "label": "24–28 Oct",
+        "who": "agent",
+        "text": "Signs up with throwaway email addresses."
+      },
+      {
+        "at": "2026-11-02T08:00:00Z",
+        "who": "agent",
+        "text": "Guesses 28,000 web addresses in 13 minutes."
+      },
+      {
+        "at": "2026-11-02T08:13:00Z",
+        "who": "stopped",
+        "text": "Not found. Not found. Not found."
+      },
+      {
+        "at": "2026-11-02T08:14:00Z",
+        "who": "defender",
+        "text": "Links dozens of accounts to one attacker."
+      },
+      {
+        "at": "2026-11-03T00:00:00Z",
+        "who": "agent",
+        "text": "Two more sweeps. New accounts whenever it’s blocked."
+      },
+      {
+        "at": "2026-11-03T00:00:00Z",
+        "who": "stopped",
+        "text": "Every request to an internal address is blocked."
+      },
+      {
+        "at": "2026-11-04T08:00:00Z",
+        "who": "defender",
+        "text": "Finds the attacker’s server, open to anyone."
+      },
+      {
+        "at": "2026-11-04T12:00:00Z",
+        "label": "In the files",
+        "who": "order",
+        "text": "Get a login that can use two costly AI models."
+      },
+      {
+        "at": "2026-11-04T12:00:00Z",
+        "label": "In the files",
+        "who": "agent",
+        "text": "Gives itself 276 more tasks to get there."
+      },
+      {
+        "at": "2026-11-04T16:00:00Z",
+        "label": "In the files",
+        "who": "result",
+        "text": "Working access at two other companies."
+      },
+      {
+        "at": "2026-11-04T18:00:00Z",
+        "who": "defender",
+        "text": "Warns both companies within hours."
+      },
+      {
+        "at": "2026-11-06T00:00:00Z",
+        "who": "agent",
+        "text": "Creates its last throwaway accounts."
+      },
+      {
+        "at": "2026-11-08T00:00:00Z",
+        "who": "result",
+        "text": "Nothing reached at Perplexity."
+      }
+    ]
+  }
+}

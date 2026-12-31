@@ -1,0 +1,442 @@
+{
+  "id": "fourteen-quiet-days",
+  "added": "2026-12-30",
+  "campaign": "aw",
+  "tab": "Fourteen quiet days",
+  "title": "56 scripts in 141 milliseconds, then silence",
+  "subtitle": "One server used eight stolen logins in four Amazon accounts, vanished for 14 days, and came back.",
+  "from": "2026-09-30T00:00:00Z",
+  "to": "2026-10-16T06:00:00Z",
+  "startAt": "2026-09-30T00:00:00Z",
+  "seconds": 30,
+  "precision": "day",
+  "note": "The report gives dates, and times counted from the start of each phase. Where each phase falls in its day is ours. Elastic can’t prove that an AI made the decisions.",
+  "source": {
+    "name": "Elastic Security Labs, 13 November 2026",
+    "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
+  },
+  "counter": {
+    "from": "2026-09-30T00:00:00Z",
+    "label": "since the first stolen login was used"
+  },
+  "waves": [
+    {
+      "name": "Day one",
+      "targets": "Five stolen logins, three accounts",
+      "from": "2026-09-30T00:00:00Z",
+      "to": "2026-09-30T12:00:00Z",
+      "result": "56 startup scripts read in one burst."
+    },
+    {
+      "name": "Two more days",
+      "targets": "Secrets, then a remote command",
+      "from": "2026-10-01T00:00:00Z",
+      "to": "2026-10-02T12:00:00Z",
+      "result": "The log doesn’t show what the command did."
+    },
+    {
+      "name": "The return",
+      "targets": "Three logins, one of them new",
+      "from": "2026-10-16T00:00:00Z",
+      "to": "2026-10-16T06:00:00Z",
+      "result": "A fourth account reached."
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-09-30T00:00:00Z",
+      "title": "It checks which stolen logins work",
+      "text": "Four logins in 51 minutes. Three of the checks land in the same second, in three different accounts.",
+      "move": {
+        "title": "Replace old service logins",
+        "text": "Logins used by software are rarely changed, and fewer people watch them."
+      }
+    },
+    {
+      "at": "2026-09-30T02:00:00Z",
+      "title": "It opens the first secret",
+      "text": "A fifth login, taken from a machine, reads a stored secret. Three hours later it asks for one startup script, probably as a test.",
+      "move": {
+        "title": "Notice machine logins used elsewhere",
+        "text": "A machine’s own login should never turn up at an outside address."
+      }
+    },
+    {
+      "at": "2026-09-30T08:10:00Z",
+      "title": "56 scripts in 141 milliseconds",
+      "text": "Startup scripts often have passwords written in them. It asks for one every 2.5 milliseconds, as if working down a list.",
+      "move": {
+        "title": "Take secrets out of startup scripts",
+        "text": "Keep them in a secrets store, and limit who can read the scripts."
+      }
+    },
+    {
+      "at": "2026-10-01T00:00:00Z",
+      "title": "Then it tries the test systems",
+      "text": "A login from a test environment reads two more secrets. Test systems are often less protected, and can share secrets with live ones.",
+      "move": {
+        "title": "Protect test systems like live ones",
+        "text": "If someone gets into one, assume they can reach the other."
+      }
+    },
+    {
+      "at": "2026-10-02T00:00:00Z",
+      "title": "29 seconds from secret to command",
+      "text": "Another machine’s login unlocks an encrypted setting, then sends a remote command. The log doesn’t say what it was, or if it worked.",
+      "move": {
+        "title": "Check your command history",
+        "text": "Look for any remote command nobody on your team sent."
+      }
+    },
+    {
+      "at": "2026-10-02T12:00:00Z",
+      "title": "And then, nothing",
+      "text": "The server goes quiet for 14 days. It has set off 75 alerts so far, and every one was rated medium or low.",
+      "move": {
+        "title": "Look back weeks, not hours",
+        "text": "Group alerts by where they came from, even when they’re days apart."
+      }
+    },
+    {
+      "at": "2026-10-16T00:00:00Z",
+      "title": "It comes back",
+      "text": "Same server, same address. This time it starts with a login it has never used before, in a fourth account.",
+      "move": {
+        "title": "Cancel every login it touched",
+        "text": "And end their open sessions, or a quiet attacker can walk back in."
+      }
+    },
+    {
+      "at": "2026-10-16T06:00:00Z",
+      "title": "78 alerts, and none rated high",
+      "text": "Each one looked routine. Only the server’s address ties them together. Nobody knows how the logins were stolen.",
+      "move": {
+        "title": "Set one loud alarm",
+        "text": "One login reading startup scripts from over 20 machines in ten minutes should wake someone."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What Amazon’s activity log recorded",
+    "items": [
+      {
+        "at": "2026-09-30T00:00:00Z",
+        "label": "30 Sep",
+        "what": "GetCallerIdentity",
+        "text": "Checks a stolen login"
+      },
+      {
+        "at": "2026-09-30T00:51:00Z",
+        "label": "30 Sep",
+        "what": "GetCallerIdentity",
+        "text": "Three accounts in one second"
+      },
+      {
+        "at": "2026-09-30T02:00:00Z",
+        "label": "30 Sep",
+        "what": "GetSecretValue",
+        "text": "First secret read"
+      },
+      {
+        "at": "2026-09-30T05:18:00Z",
+        "label": "30 Sep",
+        "what": "DescribeInstanceAttribute",
+        "text": "One startup script"
+      },
+      {
+        "at": "2026-09-30T08:10:00Z",
+        "label": "30 Sep",
+        "what": "DescribeInstanceAttribute",
+        "text": "56 more in 141 milliseconds"
+      },
+      {
+        "at": "2026-10-01T04:10:00Z",
+        "label": "1 Oct",
+        "what": "GetSecretValue",
+        "text": "A test environment’s secret"
+      },
+      {
+        "at": "2026-10-02T00:00:00Z",
+        "label": "2 Oct",
+        "what": "GetParameter",
+        "text": "Encrypted setting unlocked"
+      },
+      {
+        "at": "2026-10-02T00:00:29Z",
+        "label": "2 Oct",
+        "what": "SendCommand",
+        "text": "Sent 29 seconds later"
+      },
+      {
+        "at": "2026-10-16T00:10:00Z",
+        "label": "16 Oct",
+        "what": "GetSessionToken",
+        "text": "New login, fourth account"
+      }
+    ]
+  },
+  "relive": {
+    "you": "You look after one of these four Amazon accounts. Someone has a login to it, and you don’t know.",
+    "fell": "That login was for your account. It has just asked Amazon for a temporary pass.",
+    "lost": "{n} of the 8 stolen logins had been used",
+    "tally": 0,
+    "mine": {
+      "group": 1,
+      "rank": 3
+    },
+    "groups": [
+      {
+        "name": "Stolen logins",
+        "count": 8,
+        "verb": "used",
+        "events": [
+          {
+            "state": "open",
+            "count": 2,
+            "from": "2026-09-30T00:00:00Z",
+            "to": "2026-09-30T00:26:00Z",
+            "say": "does this work?"
+          },
+          {
+            "state": "open",
+            "count": 2,
+            "skip": 2,
+            "from": "2026-09-30T00:51:00Z",
+            "say": "does this work?"
+          },
+          {
+            "state": "open",
+            "count": 1,
+            "skip": 4,
+            "from": "2026-09-30T02:00:00Z",
+            "say": "read a secret"
+          },
+          {
+            "state": "open",
+            "count": 1,
+            "skip": 5,
+            "from": "2026-10-01T04:10:00Z",
+            "say": "read a secret"
+          },
+          {
+            "state": "open",
+            "count": 1,
+            "skip": 6,
+            "from": "2026-10-02T00:00:00Z",
+            "say": "unlock setting"
+          },
+          {
+            "state": "open",
+            "count": 1,
+            "skip": 7,
+            "from": "2026-10-16T00:10:00Z",
+            "say": "get temporary pass"
+          }
+        ]
+      },
+      {
+        "name": "Amazon accounts",
+        "count": 4,
+        "verb": "reached",
+        "events": [
+          {
+            "state": "open",
+            "count": 1,
+            "from": "2026-09-30T00:00:00Z",
+            "say": "who am I?"
+          },
+          {
+            "state": "open",
+            "count": 2,
+            "skip": 1,
+            "from": "2026-09-30T00:51:00Z",
+            "say": "who am I?"
+          },
+          {
+            "state": "open",
+            "count": 1,
+            "skip": 3,
+            "from": "2026-10-16T00:10:00Z",
+            "say": "get temporary pass"
+          }
+        ]
+      },
+      {
+        "name": "Startup scripts",
+        "count": 56,
+        "verb": "read",
+        "events": [
+          {
+            "state": "open",
+            "count": 56,
+            "from": "2026-09-30T08:10:00Z",
+            "say": "read script"
+          }
+        ]
+      },
+      {
+        "name": "Alerts, all medium or low",
+        "count": 78,
+        "verb": "set off",
+        "events": [
+          {
+            "state": "finding",
+            "count": 7,
+            "from": "2026-09-30T00:00:00Z",
+            "to": "2026-09-30T00:51:00Z",
+            "unsent": true
+          },
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 7,
+            "from": "2026-09-30T02:00:00Z",
+            "unsent": true
+          },
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 8,
+            "from": "2026-09-30T05:18:00Z",
+            "unsent": true
+          },
+          {
+            "state": "finding",
+            "count": 56,
+            "skip": 9,
+            "from": "2026-09-30T08:10:00Z",
+            "unsent": true
+          },
+          {
+            "state": "finding",
+            "count": 8,
+            "skip": 65,
+            "from": "2026-10-01T00:00:00Z",
+            "to": "2026-10-01T04:14:00Z",
+            "unsent": true
+          },
+          {
+            "state": "finding",
+            "count": 2,
+            "skip": 73,
+            "from": "2026-10-02T00:00:00Z",
+            "to": "2026-10-02T00:00:29Z",
+            "unsent": true
+          },
+          {
+            "state": "finding",
+            "count": 3,
+            "skip": 75,
+            "from": "2026-10-16T00:10:00Z",
+            "to": "2026-10-16T03:17:00Z",
+            "unsent": true
+          }
+        ]
+      }
+    ],
+    "runs": [
+      4,
+      3,
+      1.5,
+      3,
+      1.5,
+      7,
+      4,
+      0
+    ],
+    "looks": [
+      1,
+      0,
+      2,
+      0,
+      0,
+      3,
+      1,
+      "all"
+    ],
+    "note": "Every block is counted in the report: 8 logins, 4 accounts, 78 alerts and the burst of 56 scripts. Which block is which is ours.",
+    "beats": [
+      {
+        "at": "2026-10-09T00:00:00Z",
+        "title": "Still nothing",
+        "text": "A rule that only links alerts a few hours apart has forgotten all about it by now."
+      }
+    ],
+    "key": {
+      "hit": "Used, reached or read by the attacker",
+      "miss": "An alert, rated medium or low"
+    },
+    "log": [
+      {
+        "at": "2026-09-30T00:00:00Z",
+        "who": "action",
+        "text": "Checks if a stolen login still works."
+      },
+      {
+        "at": "2026-09-30T00:51:00Z",
+        "who": "action",
+        "text": "Checks three accounts in the same second."
+      },
+      {
+        "at": "2026-09-30T02:00:00Z",
+        "who": "action",
+        "text": "Reads a stored secret."
+      },
+      {
+        "at": "2026-09-30T05:18:00Z",
+        "who": "action",
+        "text": "Asks for one startup script. Probably a test."
+      },
+      {
+        "at": "2026-09-30T08:10:00Z",
+        "who": "action",
+        "text": "Asks for 56 startup scripts in 141 milliseconds."
+      },
+      {
+        "at": "2026-09-30T08:10:00Z",
+        "who": "defender",
+        "text": "65 alerts on day one. All medium or low."
+      },
+      {
+        "at": "2026-10-01T00:00:00Z",
+        "who": "action",
+        "text": "Checks its logins again, then reads another secret."
+      },
+      {
+        "at": "2026-10-01T04:10:00Z",
+        "who": "action",
+        "text": "Reads secrets from a test environment."
+      },
+      {
+        "at": "2026-10-02T00:00:00Z",
+        "who": "action",
+        "text": "Unlocks an encrypted setting."
+      },
+      {
+        "at": "2026-10-02T00:00:29Z",
+        "who": "action",
+        "text": "Sends a remote command, 29 seconds later."
+      },
+      {
+        "at": "2026-10-02T00:00:29Z",
+        "who": "result",
+        "text": "Unknown. The log doesn’t say what it did."
+      },
+      {
+        "at": "2026-10-16T00:10:00Z",
+        "who": "action",
+        "text": "Uses a new login, in a fourth account."
+      },
+      {
+        "at": "2026-10-16T02:07:00Z",
+        "who": "action",
+        "text": "Checks that two of the old logins still work."
+      },
+      {
+        "at": "2026-10-16T06:00:00Z",
+        "who": "result",
+        "text": "8 logins, 4 accounts, 78 alerts. None rated high."
+      }
+    ]
+  }
+}

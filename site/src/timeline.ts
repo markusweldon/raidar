@@ -41,6 +41,12 @@ export function done(e: Event, time: number): number {
 /** When the machine with this rank changes. */
 export const turns = (e: Event, rank: number) => (e.count > 1 ? e.from + ((e.to - e.from) * rank) / (e.count - 1) : e.from);
 
+/** When the visitor's own machine falls. Its rank counts across all of its group's events. */
+export function falls(list: Event[], { group, rank }: { group: number; rank: number }): number {
+  const e = list.find((x) => x.group === group && x.lost && rank >= x.skip && rank < x.skip + x.count)!;
+  return turns(e, rank - e.skip);
+}
+
 /** Who a line in the attack log is about. Only the last two are good news. */
 export const WHO = { order: 'ORDER', agent: 'AGENT', action: 'ACTION', result: 'RESULT', stopped: 'STOPPED', defender: 'DEFENDER', refused: 'REFUSED' };
 
