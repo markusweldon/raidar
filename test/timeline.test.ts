@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { loadAll } from '../pipeline/validate.ts';
-import { at, done, events, lost, schedule, span, turns, refusing } from '../site/src/timeline.ts';
+import { at, done, events, falls, lost, schedule, span, turns, refusing } from '../site/src/timeline.ts';
 
 const replays = loadAll()[2];
 
@@ -17,7 +17,7 @@ test('the show visits every step, in order, and lasts between 30 seconds and 2 m
 
 test('totals at the end match the reports', () => {
   const end = Object.fromEntries(replays.map((r) => [r.id, lost(events(r), Date.parse(r.to))]));
-  assert.deepEqual(end, { 'ai-agents-diary': 700, 'ai-said-no': 36, 'defence-suppliers': 138, 'five-hours-japan': 5, 'online-shops': 226, 'six-days-lenders': 0, 'us-government-servers': 81 });
+  assert.deepEqual(end, { 'ai-agents-diary': 700, 'ai-said-no': 36, 'defence-suppliers': 138, 'five-hours-japan': 5, 'fourteen-quiet-days': 68, 'online-shops': 226, 'poisoned-update': 1001, 'six-days-lenders': 0, 'the-one-that-held': 2, 'us-government-servers': 81 });
 });
 
 test('an event starts at its first time and finishes at its last', () => {
@@ -27,6 +27,12 @@ test('an event starts at its first time and finishes at its last', () => {
   assert.equal(done(e, e.to - 1), 53);
   assert.equal(done(e, e.to), 54);
   assert.equal(done(e, turns(e, 33) + 1), 34);
+});
+
+test('yours can fall in a later wave', () => {
+  const list = events(replays.find((r) => r.id === 'fourteen-quiet-days')!);
+  assert.equal(falls(list, { group: 1, rank: 0 }), Date.parse('2026-09-30T00:00:00Z'));
+  assert.equal(falls(list, { group: 1, rank: 3 }), Date.parse('2026-10-16T00:10:00Z'));
 });
 
 test('time spans read naturally', () => {

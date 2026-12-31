@@ -1,0 +1,334 @@
+{
+  "id": "poisoned-update",
+  "added": "2026-12-30",
+  "campaign": "dz",
+  "tab": "Poisoned update",
+  "title": "The update you trusted was the attack",
+  "subtitle": "Attackers took over the update service for engine software. Over a thousand devices installed what it sent.",
+  "from": "2026-12-02T19:00:00Z",
+  "to": "2026-12-03T03:17:23Z",
+  "startAt": "2026-12-02T19:00:00Z",
+  "seconds": 28,
+  "note": "Microsoft times the first delivery, the wide spread and each version of the script. It doesn’t say how the attackers got into the update service, or when.",
+  "source": {
+    "name": "Microsoft, 14 December 2026",
+    "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+  },
+  "counter": {
+    "from": "2026-12-02T19:00:00Z",
+    "label": "since the first bad update"
+  },
+  "waves": [
+    {
+      "name": "The bad updates",
+      "targets": "Over a thousand devices, at hundreds of companies",
+      "from": "2026-12-02T19:00:00Z",
+      "to": "2026-12-03T03:17:23Z",
+      "result": "Older versions kept arriving alongside new ones."
+    },
+    {
+      "name": "The rewrites",
+      "targets": "Seven versions of one password-stealing script",
+      "from": "2026-12-03T01:34:06Z",
+      "to": "2026-12-03T03:17:23Z",
+      "result": "All seven sent out in under two hours."
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-02T19:00:00Z",
+      "title": "A trusted updater turns",
+      "text": "DEUTZ makes engines. The tool that updates its diagnostic software starts installing something the attackers made.",
+      "move": {
+        "title": "Watch what your updaters do",
+        "text": "An updater that adds programs to the startup folder needs a closer look."
+      }
+    },
+    {
+      "at": "2026-12-03T01:00:00Z",
+      "title": "Now it goes everywhere",
+      "text": "Six hours later it’s spreading widely. Nobody clicked a bad link. The software updated itself, as it always does.",
+      "move": {
+        "title": "Know which tools update themselves",
+        "text": "You can only switch off a bad updater quickly if you know you have it."
+      }
+    },
+    {
+      "at": "2026-12-03T01:34:06Z",
+      "title": "The password thief arrives",
+      "text": "Scripts start arriving that collect saved logins from browsers, email, remote access and cloud tools. They run when someone signs in.",
+      "move": {
+        "title": "Keep passwords out of the browser",
+        "text": "Above all on shared or specialist computers. Use a second check that can’t be phished."
+      }
+    },
+    {
+      "at": "2026-12-03T02:14:10Z",
+      "title": "It’s rewritten while it runs",
+      "text": "This is the third version in 40 minutes. It also starts a helper built to unlock passwords saved in the browser.",
+      "move": {
+        "title": "Block scripts in open folders",
+        "text": "Scripts shouldn’t run from places any program can write to."
+      }
+    },
+    {
+      "at": "2026-12-03T03:08:29Z",
+      "title": "The gaps get shorter",
+      "text": "The last three versions come eight or nine minutes apart. Each goes out through the same updater, with no new break-in.",
+      "move": {
+        "title": "Cut off the updater first",
+        "text": "Block it everywhere until the maker says it’s safe again."
+      }
+    },
+    {
+      "at": "2026-12-03T03:17:23Z",
+      "title": "Seven versions in under two hours",
+      "text": "Microsoft thinks an AI tool ran some or all of it. It lists what the scripts looked for, but can’t say what they got.",
+      "move": {
+        "title": "Change passwords from a clean computer",
+        "text": "Reinstalling the software doesn’t remove the script, or make stolen passwords safe."
+      }
+    }
+  ],
+  "evidence": {
+    "title": "What Microsoft saw arrive",
+    "items": [
+      {
+        "at": "2026-12-02T19:00:00Z",
+        "label": "2 Dec 19:00",
+        "what": "DeutzUpdateTool.exe",
+        "text": "Starts installing the first beacons"
+      },
+      {
+        "at": "2026-12-03T01:00:00Z",
+        "label": "3 Dec 01:00",
+        "what": "DeutzUpdateTool.exe",
+        "text": "Widespread from here"
+      },
+      {
+        "at": "2026-12-03T01:34:06Z",
+        "label": "3 Dec 01:34",
+        "what": "zz9911v8.vbs",
+        "text": "First numbered version seen"
+      },
+      {
+        "at": "2026-12-03T01:47:26Z",
+        "label": "3 Dec 01:47",
+        "what": "zz9911v9.vbs",
+        "text": "New version"
+      },
+      {
+        "at": "2026-12-03T02:14:10Z",
+        "label": "3 Dec 02:14",
+        "what": "zz9911v10.vbs",
+        "text": "New version"
+      },
+      {
+        "at": "2026-12-03T02:26:25Z",
+        "label": "3 Dec 02:26",
+        "what": "zz9911v11.vbs",
+        "text": "New version"
+      },
+      {
+        "at": "2026-12-03T03:00:23Z",
+        "label": "3 Dec 03:00",
+        "what": "zz9911v12.vbs",
+        "text": "New version"
+      },
+      {
+        "at": "2026-12-03T03:08:29Z",
+        "label": "3 Dec 03:08",
+        "what": "zz9911v13.vbs",
+        "text": "New version"
+      },
+      {
+        "at": "2026-12-03T03:17:23Z",
+        "label": "3 Dec 03:17",
+        "what": "zz9911v14.vbs",
+        "text": "Last of the seven"
+      }
+    ]
+  },
+  "relive": {
+    "you": "You service engines for a living. The DEUTZ software on your laptop updates itself, so you never think about it.",
+    "fell": "Your laptop installed the update, like every other time. The next time you sign in, the script runs.",
+    "lost": "about {n} devices had been hit",
+    "tally": 0,
+    "mine": {
+      "group": 0,
+      "rank": 330
+    },
+    "groups": [
+      {
+        "name": "Devices with the software",
+        "count": 1000,
+        "verb": "hit",
+        "events": [
+          {
+            "state": "open",
+            "count": 20,
+            "from": "2026-12-02T19:00:00Z",
+            "to": "2026-12-03T00:50:00Z",
+            "say": "install update"
+          },
+          {
+            "state": "open",
+            "count": 980,
+            "skip": 20,
+            "from": "2026-12-03T01:00:00Z",
+            "to": "2026-12-03T03:17:23Z",
+            "say": "install update"
+          }
+        ]
+      },
+      {
+        "name": "Update service",
+        "count": 1,
+        "verb": "Taken over",
+        "events": [
+          {
+            "state": "open",
+            "count": 1,
+            "from": "2026-12-02T19:00:00Z",
+            "say": "take over updates"
+          }
+        ]
+      },
+      {
+        "name": "Versions of the script",
+        "count": 7,
+        "verb": "sent out",
+        "events": [
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 0,
+            "from": "2026-12-03T01:34:06Z",
+            "say": "send version 8"
+          },
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 1,
+            "from": "2026-12-03T01:47:26Z",
+            "say": "send version 9"
+          },
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 2,
+            "from": "2026-12-03T02:14:10Z",
+            "say": "send version 10"
+          },
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 3,
+            "from": "2026-12-03T02:26:25Z",
+            "say": "send version 11"
+          },
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 4,
+            "from": "2026-12-03T03:00:23Z",
+            "say": "send version 12"
+          },
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 5,
+            "from": "2026-12-03T03:08:29Z",
+            "say": "send version 13"
+          },
+          {
+            "state": "finding",
+            "count": 1,
+            "skip": 6,
+            "from": "2026-12-03T03:17:23Z",
+            "say": "send version 14"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      4,
+      3,
+      5,
+      5,
+      2.5,
+      0
+    ],
+    "looks": [
+      1,
+      0,
+      2,
+      2,
+      2,
+      "all"
+    ],
+    "note": "Microsoft counts “over a thousand” devices; we draw 1,000. It gives the start and the wide spread, so how many were hit at each moment is ours.",
+    "beats": [],
+    "key": {
+      "hit": "Hit by the bad update",
+      "miss": "A new version of the script"
+    },
+    "log": [
+      {
+        "at": "2026-12-02T19:00:00Z",
+        "who": "action",
+        "text": "The updater installs the attackers’ first files."
+      },
+      {
+        "at": "2026-12-02T19:00:00Z",
+        "who": "result",
+        "text": "They’re set to start when someone signs in."
+      },
+      {
+        "at": "2026-12-03T01:00:00Z",
+        "who": "result",
+        "text": "The bad update is spreading widely."
+      },
+      {
+        "at": "2026-12-03T01:34:06Z",
+        "who": "action",
+        "text": "Sends out version 8 of the script, the first one seen."
+      },
+      {
+        "at": "2026-12-03T01:47:26Z",
+        "who": "action",
+        "text": "Version 9, 13 minutes later."
+      },
+      {
+        "at": "2026-12-03T02:14:10Z",
+        "who": "action",
+        "text": "Version 10. Adds a helper to unlock browser passwords."
+      },
+      {
+        "at": "2026-12-03T02:26:25Z",
+        "who": "action",
+        "text": "Version 11."
+      },
+      {
+        "at": "2026-12-03T03:00:23Z",
+        "who": "action",
+        "text": "Version 12, after the longest gap: 34 minutes."
+      },
+      {
+        "at": "2026-12-03T03:08:29Z",
+        "who": "action",
+        "text": "Version 13, eight minutes later."
+      },
+      {
+        "at": "2026-12-03T03:17:23Z",
+        "who": "action",
+        "text": "Version 14, nine minutes later."
+      },
+      {
+        "at": "2026-12-03T03:17:23Z",
+        "who": "result",
+        "text": "Over a thousand devices hit, at hundreds of companies."
+      }
+    ]
+  }
+}

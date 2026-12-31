@@ -1,6 +1,6 @@
 /** The government break-in, playing by itself on the home page. The full story is on its own page. */
 import { animate, calm, clock, ms } from './dom.js';
-import { done, events, lost, turns } from './timeline.ts';
+import { done, events, falls, lost } from './timeline.ts';
 import { shuffle, world } from './world.js';
 
 const SHOW = 34, REST = 4; // seconds
@@ -11,7 +11,7 @@ export function teaser(el, r) {
   let scene = null;
   try { scene = world(canvas, v.groups, calm, [group, cell]); } catch (e) { console.warn('Relive: no 3D here.', e); }
   if (!scene) return; // the picture behind it stays
-  const own = scene.spot(group, cell), fell = turns(list.find((e) => e.group === group && e.lost), rank);
+  const own = scene.spot(group, cell), fell = falls(list, v.mine);
   const from = Math.min(...list.map((e) => e.from)), to = Math.max(...list.map((e) => e.to));
   const [time, count] = el.querySelector('.ticker').children, layer = el.querySelector('.fly');
   layer.innerHTML = `${'<b></b>'.repeat(5)}<b class="yours"></b>`;

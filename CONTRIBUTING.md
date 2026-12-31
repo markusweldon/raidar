@@ -18,6 +18,8 @@ Its page, preview image, sitemap entry and feed entry are made for you. `slug` i
 
 A replay needs a report with real timestamps. If the report leaves gaps, the replay's `note` has to say what was filled in and how.
 
+If the report says when the defenders noticed, add `real` (`who` and `at`) to `relive`. The ending then compares the visitor with them.
+
 ## Adding a publisher
 
 Add its feed to [`data/sources.json`](data/sources.json). `hosts` lists the only sites its links may point to. Then run `npm run collect` and read what it picks up.

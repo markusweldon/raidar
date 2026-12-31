@@ -140,7 +140,7 @@ export function world(canvas, groups, calm, mark) {
   const index = groups.map(() => []);
   spots.forEach((s, i) => index[s.group].push(i));
   const own = mark ? index[mark[0]][mark[1]] : -1;
-  let now = 0, mood = 0, fire = 0, open = 0, opening = false, refusing = false, dirty = false, flights = [], spoke = -9, slot = 0, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
+  let now = 0, mood = 0, fire = 0, open = 0, opening = false, refusing = false, dirty = false, flights = [], spoke = -9, slot = 0, spare = 60, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
   const mouse = [0, 0];
   const shot = { target: [0, 0, 0], dist: reach * 2, pitch: 0.5, yaw: 0.4 }, goal = structuredClone(shot);
 
@@ -155,6 +155,9 @@ export function world(canvas, groups, calm, mark) {
     dirty = true;
     if (!live || calm || !say) return;
     fire = 1;
+    // In a flood, only as many lines as can finish their flight before their place is needed again.
+    if (!worded && spare < 1) return;
+    spare--;
     const s = spots[i];
     runs.set([s.x, s.h, s.z, now, value > 3 ? 1 : 0, time], (slot++ % MAX_STREAKS) * 6);
     gl.bindBuffer(gl.ARRAY_BUFFER, runB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, runs);
@@ -182,6 +185,7 @@ export function world(canvas, groups, calm, mark) {
 
   function frame(dt) {
     now += dt;
+    spare = Math.min(60, spare + dt * 200);
     const box = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.75) * scale;
     W = Math.max(1, Math.round(box.width * d)); H = Math.max(1, Math.round(box.height * d));
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
