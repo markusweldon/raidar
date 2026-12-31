@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { check, checkFlaws, checkAlert, loadAll } from '../pipeline/validate.ts';
+import { cover, ranked } from '../pipeline/defences.ts';
 import { numbers } from '../pipeline/findings.ts';
 import { grade, GRADES } from '../site/src/proof.js';
 import { caught, cveLink, flaws, verdicts } from '../site/src/flaws.js';
@@ -69,4 +70,22 @@ test('every attack is counted once by grade, by who did the work and by source',
   const [campaigns] = loadAll(), n = numbers(campaigns), total = (key: string, group: 'alone' | 'basis') => [...new Set(campaigns.map((c) => c[key][group]))].reduce((sum, v) => sum + n[group](v).length, 0);
   assert.equal(Object.keys(GRADES).reduce((sum, g) => sum + n.graded(g).length, 0), n.all);
   assert.deepEqual([total('proof', 'alone'), total('pattern', 'basis')], [n.all, n.all]);
+});
+
+test('what would have stopped an attack is chosen from the list, or explained', () => {
+  const [campaigns, products, replays] = structuredClone(loadAll());
+  campaigns[0]!.stops[0].defence = 'magic';
+  campaigns[1]!.stops = [];
+  campaigns[3]!.stops.push(campaigns[3]!.stops[0]);
+  const errors = check(campaigns, products, replays).join();
+  assert.match(errors, /campaign us: unknown answer under "stops": magic/);
+  assert.match(errors, /campaign pg: say what would have stopped it/);
+  assert.match(errors, /campaign rw: the same defence is listed twice/);
+});
+
+test('the ranking counts every answer once, most common first', () => {
+  const [campaigns] = loadAll(), list = ranked(campaigns), sizes = list.map((d) => d.fits.length);
+  assert.equal(sizes.reduce((a, b) => a + b, 0), campaigns.reduce((n, c) => n + c.stops.length, 0));
+  assert.deepEqual(sizes, sizes.toSorted((a, b) => b - a));
+  assert.equal(cover(campaigns).known + cover(campaigns).unknown.length, campaigns.length);
 });

@@ -20,9 +20,19 @@ Every campaign answers three questions under `proof`, each with a one-line reaso
 - Put a tool in `toolsUnsure` if the report isn't certain about it.
 - Add `refused` only if the report shows the AI refusing part of the job.
 
+## What would have stopped it
+
+`stops` lists the defences that fit, chosen from [`site/src/stops.js`](site/src/stops.js). Each one needs:
+
+- `effect`: "Keeps them out" only if it would have closed the way in for at least some targets. Otherwise "Limits the damage".
+- `from`: "It worked here" if the report shows it, "The report’s advice" if the report recommends it, or "Our reading" for anything you worked out yourself.
+- `why`: one or two sentences about this attack.
+
+If the report doesn't say enough, leave the list empty and explain in `stopsNote`. Don't guess.
+
 ## Adding a campaign
 
-1. Add it to [`data/campaigns.json`](data/campaigns.json), with its `proof` and `pattern` answers.
+1. Add it to [`data/campaigns.json`](data/campaigns.json), with its `proof`, `pattern` and `stops` answers.
 2. If it involves software people can check for, add that to [`data/products.json`](data/products.json) with the first thing to do. List any other names headlines use for it under `names`, so alerts can match them.
 3. If the report names a CVE, add it to [`data/flaws.json`](data/flaws.json) and run `npm run verdicts`. That copies what CVErdict says into `data/verdicts.json`, so don't edit that file by hand.
 4. Run `npm run validate` and `npm test`.

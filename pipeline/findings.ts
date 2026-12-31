@@ -53,7 +53,7 @@ ${section('way-in', 'They mostly used old ways in', `Only ${n.way('New flaw').le
 ${section('pace', 'Some took minutes, some took days', `${count(n.timed.length, 'report')} time the attack. Each one starts and stops the clock at a different point, so compare them loosely.`,
     `<ol class="card times">${n.timed.map((c) => `<li><b>${c.pattern.hours < 1 ? `${Math.round(c.pattern.hours * 60)} min` : `${Math.ceil(c.pattern.hours)} h`}</b><span>${c.pattern.speed}<small>${name(c)}</small></span></li>`).join('')}</ol>`)}
 ${section('defences', 'Ordinary defences still worked', `${count(new Set([...n.held('A check held'), ...n.held('Access cut off')]).size, 'report')} name something that stopped or slowed the attack. Most of the others don’t say what ended it.`,
-    chart(Object.entries(HELD).map(([h, note]) => ({ label: h, note, found: n.held(h), why: why('heldWhy') })), n.all))}
+    `${chart(Object.entries(HELD).map(([h, note]) => ({ label: h, note, found: n.held(h), why: why('heldWhy') })), n.all)}<p class="s note"><a href="/defences">See what would have stopped the rest</a></p>`)}
 ${section('refusals', 'The AI said no, and it wasn’t enough', `In ${count(n.refused.length, 'attack')} an AI refused part of the job. The attackers found a way to carry on each time.`,
     `<ul class="card pad says">${n.refused.map((c) => `<li>${name(c)}. ${c.pattern.refused}</li>`).join('')}</ul>`)}
 ${section('shared-tools', `ARTEX turns up in ${artex + maybe} of ${n.all}`, `It is a hacking tool that runs AI agents. In ${maybe} of those, the report isn’t certain it was ARTEX. These tools are shared, so using the same one doesn’t mean it was the same attacker.`,

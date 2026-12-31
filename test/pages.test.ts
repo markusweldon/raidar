@@ -9,8 +9,8 @@ const data = loadAll(), site = 'https://raidar.dev';
 const template = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
 const list = pages(data), html = new Map(list.map((p) => [p.path, render(template, p, site)]));
 
-test('every attack, replay and product has one page, and the findings, the flaws and the data have one each', () => {
-  assert.equal(list.length, data[0].length + data[1].length + data[2].length * 2 + 3);
+test('every attack, replay and product has one page, and the findings, the defences, the flaws and the data have one each', () => {
+  assert.equal(list.length, data[0].length + data[1].length + data[2].length * 2 + 4);
   assert.equal(html.size, list.length);
 });
 
@@ -20,7 +20,7 @@ test('every replay has a picture for the home page', () => {
 
 test('links between pages all lead somewhere', () => {
   for (const [path, page] of html) {
-    for (const [, to] of page.matchAll(/href="(\/(?:(?:attacks|replays|watch|software)\/|findings|flaws|data(?=["#]))[^"#]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);
+    for (const [, to] of page.matchAll(/href="(\/(?:(?:attacks|replays|watch|software)\/|findings|defences|flaws|data(?=["#]))[^"#]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);
   }
 });
 
@@ -37,7 +37,7 @@ test('a page has its own title, address, image and source', () => {
 
 test('the feed and sitemap list the pages', () => {
   const feed = atom(data, site), map = sitemap(list, site);
-  assert.equal(feed.match(/<entry>/g)?.length, data[0].length + data[2].length + 1);
+  assert.equal(feed.match(/<entry>/g)?.length, data[0].length + data[2].length + 2);
   for (const p of list) assert.ok(map.includes(`<loc>${site}${p.path}</loc>`));
 });
 

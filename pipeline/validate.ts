@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { BASIS, HELD, QUESTIONS, WAYS } from '../site/src/proof.js';
+import { DEFENCES, EFFECTS, REASONS } from '../site/src/stops.js';
 import { WHO } from '../site/src/timeline.ts';
 
 type Json = Record<string, any>;
@@ -46,6 +47,13 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     need(f.hours === null || f.hours > 0, `${at}: "hours" must be a number, or null if the report gives no time`);
     need(f.refused === undefined || f.refused.trim?.(), `${at}: "refused" is empty`);
     for (const k of ['tools', 'toolsUnsure', 'models']) need(Array.isArray(f[k]), `${at}: "${k}" must be a list`);
+    // What would have stopped it. See the list in site/src/stops.js.
+    need(c.stops?.length || c.stopsNote?.trim?.(), `${at}: say what would have stopped it, or why nobody can tell in "stopsNote"`);
+    need(new Set(c.stops?.map((s: Json) => s.defence)).size === (c.stops?.length ?? 0), `${at}: the same defence is listed twice`);
+    for (const s of c.stops ?? []) {
+      need(Object.hasOwn(DEFENCES, s.defence) && Object.hasOwn(EFFECTS, s.effect) && Object.hasOwn(REASONS, s.from), `${at}: unknown answer under "stops": ${s.defence}`);
+      text(s, ['why'], `${at}, stops`);
+    }
     noMarkup(c, at);
   }
   for (const p of products) {

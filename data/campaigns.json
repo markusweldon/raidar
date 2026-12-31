@@ -39,6 +39,20 @@
       ],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "The fix came out the day before. Infrawatch thinks the first break-ins came within 23 hours of it, so it had to go in the same day."
+      },
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Look for web files you didn’t make, and for your web server starting other programs."
+      }
+    ],
     "claims": [
       {
         "claim": "The attacker’s register lists 144 backdoors on 92 servers.",
@@ -101,6 +115,32 @@
         "DeepSeek"
       ]
     },
+    "stops": [
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "The attackers built their tools by comparing the old and fixed versions. The flaws had been public for four days."
+      },
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "They went after print servers that anyone on the internet could reach."
+      },
+      {
+        "defence": "firewall",
+        "effect": "Keeps them out",
+        "from": "It worked here",
+        "why": "Cloudflare’s web firewall stopped the agents at one target."
+      },
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "Our reading",
+        "why": "Some print servers ran with top administrator rights, or on the server that controls every login. That handed over the whole network."
+      }
+    ],
     "claims": [
       {
         "claim": "The agents broke into 11 organisations in 26 seconds.",
@@ -166,6 +206,8 @@
         "DeepSeek"
       ]
     },
+    "stops": [],
+    "stopsNote": "The report doesn’t say how the attacker got through, so we can’t say what would have stopped it.",
     "claims": [
       {
         "claim": "ARTEX was behind the bank attacks.",
@@ -226,6 +268,26 @@
       ],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "An alert on odd activity woke an engineer. Switching off every cloud login ended the attack."
+      },
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Railway has since cut each service account down to what it needs."
+      },
+      {
+        "defence": "keys",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Railway now uses short-lived keys wherever it can. The attacker had reused one taken from a build machine."
+      }
+    ],
     "claims": [
       {
         "claim": "Secrets from 100,000 workspaces were stolen.",
@@ -284,6 +346,20 @@
       ],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "endpoint",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Microsoft advises blocking scripts that run from shared folders and at startup. This attack relied on them."
+      },
+      {
+        "defence": "login",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "A second step that can’t be phished makes stolen passwords worth less."
+      }
+    ],
     "claims": [
       {
         "claim": "More than a thousand devices were hit, at hundreds of companies.",
@@ -344,6 +420,20 @@
         "DeepSeek"
       ]
     },
+    "stops": [
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "The fix was two days old. JPCERT/CC urges everyone to act at once."
+      },
+      {
+        "defence": "endpoint",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "The team says modern security software might have caught it early."
+      }
+    ],
     "claims": [
       {
         "claim": "One AI agent was given a list of 10,000 servers.",
@@ -399,6 +489,15 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "Anthropic noticed the activity and banned the accounts. That was the AI company, not the victims."
+      }
+    ],
+    "stopsNote": "The report doesn’t name the flaws, so we can’t say what would have kept the attackers out.",
     "claims": [
       {
         "claim": "AI did 80 to 90% of the work.",
@@ -459,6 +558,38 @@
       ],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "login",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Amazon says default passwords were one of the ways in."
+      },
+      {
+        "defence": "keys",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Keys were left in code and public files."
+      },
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "AI tools were open to the internet with no login."
+      },
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Software without the latest fixes was another way in."
+      },
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Watch your AI bill. Unexpected spending is a sign that a key was stolen."
+      }
+    ],
     "claims": [
       {
         "claim": "The operation paid for itself with stolen keys.",
@@ -515,6 +646,20 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "PaperCut told everyone to take the server off the internet, before there was a fix."
+      },
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "It couldn’t help at first. Since 29 December there is a fix."
+      }
+    ],
     "claims": [
       {
         "claim": "PaperCut servers are being broken into.",
@@ -569,6 +714,14 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "paste",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "The fake meeting page told people to run a command. On Windows, the copy button copied a different one from the one on screen."
+      }
+    ],
     "claims": [
       {
         "claim": "More than 1,900 people were compromised.",
@@ -632,6 +785,32 @@
         "DeepSeek"
       ]
     },
+    "stops": [
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "The system built attacks from newly published flaws. Hunt.io lists the ones to fix first."
+      },
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Hunt.io says to limit admin pages to networks you trust."
+      },
+      {
+        "defence": "keys",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Replace long-lived keys with ones that expire, and take them out of public code."
+      },
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Look for one visitor working through every page and login in order."
+      }
+    ],
     "claims": [
       {
         "claim": "The attacker’s dashboard shows 137 hits for one flaw.",
@@ -693,6 +872,32 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "One of the flaws was fixed in 2021. Group-IB says to treat any flaw with a public attack as urgent."
+      },
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Move admin pages and databases behind a VPN, even on unusual ports."
+      },
+      {
+        "defence": "login",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Add a second step to every login the internet can reach."
+      },
+      {
+        "defence": "keys",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Search code for keys and passwords, and replace any you find."
+      }
+    ],
     "claims": [
       {
         "claim": "The agents broke into 37 systems.",
@@ -755,6 +960,38 @@
         "DeepSeek"
       ]
     },
+    "stops": [
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Keep databases on a private network with a login. Protect test tools like the live ones."
+      },
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Test systems held copies of live customer data. They shouldn’t."
+      },
+      {
+        "defence": "check",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "The payment systems checked the forged payouts and turned them down."
+      },
+      {
+        "defence": "firewall",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "Blocks and bot checks kept sending the agents into dead ends."
+      },
+      {
+        "defence": "login",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "An emailed code stopped the agent until a person pasted it in."
+      }
+    ],
     "claims": [
       {
         "claim": "The agents forged payouts from payment firms.",
@@ -819,6 +1056,26 @@
         "DeepSeek"
       ]
     },
+    "stops": [
+      {
+        "defence": "check",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "Many shops fell to mistakes in their own code, such as an upload page that took any file."
+      },
+      {
+        "defence": "login",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "Some fell to stolen or guessed admin passwords."
+      },
+      {
+        "defence": "backup",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "The agent’s clean-up deleted a shop’s backup tables too. Gambit says to prove you can bring the key systems back."
+      }
+    ],
     "claims": [
       {
         "claim": "More than 600,000 card records were taken.",
@@ -886,6 +1143,26 @@
         "DeepSeek"
       ]
     },
+    "stops": [
+      {
+        "defence": "approve",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "A person who checked payouts by hand stopped a crypto payment."
+      },
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "One platform froze its account about four minutes after the last payout that worked. The next 11 failed."
+      },
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "One way in was a flaw from 2017."
+      }
+    ],
     "claims": [
       {
         "claim": "The group took $860,000 to $930,000 from Indonesian firms.",
@@ -946,6 +1223,20 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Microsoft says to give apps that reach many customers only the access they need."
+      },
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Watch for apps that get new keys or administrator roles."
+      }
+    ],
     "claims": [
       {
         "claim": "The agents tried to sign in to more than 2,250 customers’ Microsoft 365 setups.",
@@ -1007,6 +1298,32 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "check",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "The document service ran what it was sent, with no login. Group-IB says a login there would have broken the chain."
+      },
+      {
+        "defence": "keys",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Passwords sat in the settings of the hacked system. Move them to a vault."
+      },
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "A basic app login could reach another company’s live database."
+      },
+      {
+        "defence": "approve",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Ask for approval before paying anyone new, and look out for tiny test payments."
+      }
+    ],
     "claims": [
       {
         "claim": "The agent reached 15.6 million financial records.",
@@ -1065,6 +1382,26 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "keys",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Treat any secret in a startup script as exposed, and move it to a vault."
+      },
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Only let the accounts that need them read startup scripts."
+      },
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "All 78 alerts looked minor alone. Grouping them by address showed one attack."
+      }
+    ],
     "claims": [
       {
         "claim": "An AI agent was in charge.",
@@ -1126,6 +1463,26 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "check",
+        "effect": "Keeps them out",
+        "from": "It worked here",
+        "why": "Perplexity’s checks on links and access blocked every probe."
+      },
+      {
+        "defence": "keys",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "One company was entered with a login left in deleted code. Deleting it from view didn’t switch it off."
+      },
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "The other had left a control panel open on a demo system."
+      }
+    ],
     "claims": [
       {
         "claim": "Perplexity was broken into.",
@@ -1184,6 +1541,26 @@
       ],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "check",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "Weak web apps let the attacker plant a backdoor."
+      },
+      {
+        "defence": "login",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Unit 42 says to put a second step on code platforms. The agent tried to guess its way into one."
+      },
+      {
+        "defence": "keys",
+        "effect": "Limits the damage",
+        "from": "Our reading",
+        "why": "The hacked server held a supplier’s logins, which gave the agent its next target."
+      }
+    ],
     "claims": [
       {
         "claim": "AI agents worked at machine speed.",
@@ -1241,6 +1618,20 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "Our reading",
+        "why": "Two stolen keys ran up an estimated $100,000 or more. A spending limit would have cut that short."
+      },
+      {
+        "defence": "keys",
+        "effect": "Limits the damage",
+        "from": "Our reading",
+        "why": "Customers’ AI keys were the prize. Keys that expire, or only work from known addresses, are worth less to a thief."
+      }
+    ],
     "claims": [
       {
         "claim": "One group hit all nine.",
@@ -1301,6 +1692,14 @@
       ],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "check",
+        "effect": "Keeps them out",
+        "from": "It worked here",
+        "why": "The face check’s verdict was made on the company’s own server, where the attacker couldn’t change it."
+      }
+    ],
     "claims": [
       {
         "claim": "AI deepfakes beat the live face check.",
@@ -1356,6 +1755,26 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "login",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Weak passwords with no second step were the way in."
+      },
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Amazon’s first advice is to take the admin page off the internet."
+      },
+      {
+        "defence": "update",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "Where systems inside were up to date, the attacker failed and moved on."
+      }
+    ],
     "claims": [
       {
         "claim": "The attacker used a FortiGate flaw.",
@@ -1412,6 +1831,20 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "The attacker used flaws that were already public, in hosting panels and old web software."
+      },
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "Many Redis databases answered anyone who asked, with no login."
+      }
+    ],
     "claims": [
       {
         "claim": "More than 650,000 systems were hacked.",
@@ -1471,6 +1904,14 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "login",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "The passwords were already stolen. Hudson Rock says to start with accounts that have no second step, and to check every way of signing in, not only the web page."
+      }
+    ],
     "claims": [
       {
         "claim": "Stolen passwords worked at 344 email domains.",
@@ -1531,6 +1972,32 @@
         "Gemma"
       ]
     },
+    "stops": [
+      {
+        "defence": "expose",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "Rapid7 says to take admin tools off the internet. How the attacker got into n8n isn’t known."
+      },
+      {
+        "defence": "keys",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "n8n stores keys to other systems. Use ones that expire."
+      },
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Restrict which apps can reach your admin systems."
+      },
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "Agree in advance how you would switch off a stolen login."
+      }
+    ],
     "claims": [
       {
         "claim": "174 n8n logins were taken.",
@@ -1589,6 +2056,26 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "keys",
+        "effect": "Keeps them out",
+        "from": "The report’s advice",
+        "why": "The keys were sitting in public storage and never expired."
+      },
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "The report’s advice",
+        "why": "A small program had full administrator rights. Rewriting it took eight minutes."
+      },
+      {
+        "defence": "watch",
+        "effect": "Limits the damage",
+        "from": "It worked here",
+        "why": "The attacker’s access was ended after an hour and 51 minutes."
+      }
+    ],
     "claims": [
       {
         "claim": "An AI wrote the attack code.",
@@ -1640,6 +2127,14 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "update",
+        "effect": "Limits the damage",
+        "from": "Our reading",
+        "why": "How they got in isn’t known. Once inside, they used a published Check Point flaw to run commands."
+      }
+    ],
     "claims": [
       {
         "claim": "AI agents ran the attack.",
@@ -1698,6 +2193,14 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "update",
+        "effect": "Keeps them out",
+        "from": "Our reading",
+        "why": "The system works from fixes that are already out. The sooner you install them, the less time it has."
+      }
+    ],
     "claims": [
       {
         "claim": "It works without a person.",
@@ -1756,6 +2259,20 @@
       "toolsUnsure": [],
       "models": []
     },
+    "stops": [
+      {
+        "defence": "limit",
+        "effect": "Limits the damage",
+        "from": "Our reading",
+        "why": "An app’s account could create machines with full control. New code branches could reach the cloud accounts."
+      },
+      {
+        "defence": "keys",
+        "effect": "Limits the damage",
+        "from": "Our reading",
+        "why": "It started with a stolen login session. Short sessions give a thief less time."
+      }
+    ],
     "claims": [
       {
         "claim": "It was an authorised security test.",
