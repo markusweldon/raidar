@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { check, checkFlaws, checkAlert, loadAll } from '../pipeline/validate.ts';
-import { caught, cveLink, flaws, verdicts } from '../site/src/flaws.ts';
+import { caught, cveLink, flaws, verdicts } from '../site/src/flaws.js';
 
 test('the reviewed data is valid', () => assert.deepEqual(check(...loadAll()), []));
 

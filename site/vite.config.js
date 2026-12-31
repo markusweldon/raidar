@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
+import { files } from '../api/_records.js';
 import { GET as alerts } from '../api/alerts.js';
+import * as mcp from '../api/mcp.js';
 import { image } from '../pipeline/og.ts';
-import { atom, imagePath, notFound, pages, render, robots, sitemap } from '../pipeline/pages.ts';
+import { atom, imagePath, llms, notFound, pages, render, robots, sitemap } from '../pipeline/pages.ts';
 import { loadAll } from '../pipeline/validate.ts';
 import { campaignCard, minutes, sceneCard } from './src/cards.ts';
-import { flaws } from './src/flaws.ts';
+import { flaws } from './src/flaws.js';
 import { schedule } from './src/timeline.ts';
 
 const text = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -17,9 +19,10 @@ const data = loadAll();
 /** The scene that plays live on the home page. The others get a picture. */
 const FIRST = 'us-government-servers', length = (id) => minutes(schedule(data[2].find((r) => r.id === id)).total);
 
-// On Vercel this address runs api/alerts.js. Here the local servers do.
-const serveAlerts = ({ middlewares }) => { middlewares.use('/alerts', async (req, res) => {
-  const out = await alerts(new Request(new URL(req.originalUrl, site)));
+// On Vercel these addresses run the functions in api/. Here the local servers do.
+const serve = ({ middlewares }) => { for (const [path, handlers] of Object.entries({ '/alerts': { GET: alerts }, '/mcp': mcp })) middlewares.use(path, async (req, res) => {
+  const body = req.method === 'POST' ? Buffer.concat(await Array.fromAsync(req)) : undefined;
+  const out = await (handlers[req.method] ?? (() => new Response(null, { status: 405 })))(new Request(new URL(req.originalUrl, site), { method: req.method, headers: req.headers, body }));
   res.writeHead(out.status, Object.fromEntries(out.headers)).end(await out.text());
 }); };
 
@@ -30,11 +33,13 @@ const raidar = {
     .replace('%LENGTH%', () => length(FIRST)).replace('%SCENES%', () => data[2].filter((r) => r.id !== FIRST).map((r) => sceneCard(r, data[0].find((c) => c.id === r.campaign), length(r.id))).join(''))
     .replace('%COUNT%', data[0].length).replace('%FLAWS%', flaws.length).replace('%CAMPAIGNS%', () => data[0].map((c) => campaignCard(c, data[2])).join('')),
   // Development: build the page that was asked for.
-  configurePreviewServer: serveAlerts,
+  configurePreviewServer: serve,
   configureServer(server) {
-    serveAlerts(server);
+    serve(server);
     server.middlewares.use(async (req, res, next) => {
       const template = await server.transformIndexHtml('/', text('index.html'));
+      const file = files[req.url.match(/^\/data\/v1\/([^?]+)/)?.[1]];
+      if (file) return res.end(file);
       const page = pages(data).find((p) => p.path === req.url.split('?')[0]);
       if (!page) return next();
       res.setHeader('Content-Type', 'text/html').end(render(template, page, site));
@@ -54,6 +59,8 @@ const raidar = {
       emit('sitemap.xml', sitemap(list, site));
       emit('robots.txt', robots(site));
       emit('feed.xml', atom(data, site));
+      emit('llms.txt', llms(site));
+      for (const [name, text] of Object.entries(files)) emit(`data/v1/${name}`, text);
     },
   },
 };

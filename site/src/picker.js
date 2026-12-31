@@ -1,6 +1,6 @@
 import { campaignCard, slug, softwareUrl } from './cards.ts';
 import { $ } from './dom.js';
-import { cveLink, flawsOfProduct } from './flaws.ts';
+import { cveLink, flawsOfProduct } from './flaws.js';
 
 const SHOWN = 16, KEY = 'raidar-picks', EXTRA = 'raidar-watch', TAG = { Impersonated: 'w', Tried: 'm' };
 

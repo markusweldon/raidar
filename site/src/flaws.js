@@ -1,24 +1,30 @@
 /** Links each CVE to CVErdict, and says what its public record shows. */
 import flaws from '../../data/flaws.json' with { type: 'json' };
 import verdicts from '../../data/verdicts.json' with { type: 'json' };
-import type { Json } from './cards.ts';
 
-const known: Record<string, Json> = verdicts.cves;
-const day = (iso: string, year = true) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(year && { year: 'numeric' }), timeZone: 'UTC' });
-const time = (iso: string) => `${iso.slice(11, 16)} UTC on ${day(iso)}`;
+/** @typedef {Record<string, any>} Json */
+
+/** @type {Record<string, Json>} */
+const known = verdicts.cves;
+const day = (/** @type {string} */ iso, year = true) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(year && { year: 'numeric' }), timeZone: 'UTC' });
+const time = (/** @type {string} */ iso) => `${iso.slice(11, 16)} UTC on ${day(iso)}`;
 
 export { flaws, verdicts };
 /** CVErdict's page if it has one, else the official record, so a link never leads to an empty page. */
-export const cveLink = (id: string) => `<a class="cve" href="${known[id]?.page ? `https://cverdict.dev/cve/${id}` : `https://www.cve.org/CVERecord?id=${id}`}">${id}</a>`;
+export const cveLink = (/** @type {string} */ id) => `<a class="cve" href="${known[id]?.page ? `https://cverdict.dev/cve/${id}` : `https://www.cve.org/CVERecord?id=${id}`}">${id}</a>`;
 /** Turns every CVE number in some text into a link. Not for text that is already inside a link. */
-export const linkCves = (text: string) => text.replace(/CVE-\d{4}-\d{4,}/g, cveLink);
-export const flawsOfProduct = (name: string) => flaws.filter((f) => f.product === name);
-export const flawsOfCampaign = (id: string) => flaws.filter((f) => f.campaigns.includes(id));
+export const linkCves = (/** @type {string} */ text) => text.replace(/CVE-\d{4}-\d{4,}/g, cveLink);
+export const flawsOfProduct = (/** @type {string} */ name) => flaws.filter((f) => f.product === name);
+export const flawsOfCampaign = (/** @type {string} */ id) => flaws.filter((f) => f.campaigns.includes(id));
 
-const TIER: Record<string, string> = { exploited: 'Exploited', likely: 'Likely next', watch: 'Watch', quiet: 'Quiet' };
+/** @type {Record<string, string>} */
+const TIER = { exploited: 'Exploited', likely: 'Likely next', watch: 'Watch', quiet: 'Quiet' };
 
-/** What CVErdict's record supports about one flaw, and no more than that. */
-export function caught(id: string): { tag: string; good: boolean; text: string } {
+/**
+ * What CVErdict's record supports about one flaw, and no more than that.
+ * @param {string} id @returns {{ tag: string, good: boolean, text: string }}
+ */
+export function caught(id) {
   const v = known[id];
   if (!v?.page) return { tag: 'No verdict', good: false, text: 'CVErdict has no page for this one yet, so this links to the official record.' };
   const listed = v.listed && day(v.listed);
@@ -31,4 +37,4 @@ export function caught(id: string): { tag: string; good: boolean; text: string }
   return { tag: `Rated ${TIER[v.tier]}`, good: v.tier === 'exploited', text: `CISA hasn’t listed it. CVErdict marks it “${TIER[v.tier]}”.` };
 }
 
-export const flawCard = (f: Json, seen = '') => { const c = caught(f.id); return `<article class="card row"><header><h3>${cveLink(f.id)}</h3><span class="tag ${c.good ? 'g' : 'm'}">${c.tag}</span></header><p class="s">${f.product} · ${f.status}${seen}</p><p>${c.text}</p></article>`; };
+export const flawCard = (/** @type {Json} */ f, seen = '') => { const c = caught(f.id); return `<article class="card row"><header><h3>${cveLink(f.id)}</h3><span class="tag ${c.good ? 'g' : 'm'}">${c.tag}</span></header><p class="s">${f.product} · ${f.status}${seen}</p><p>${c.text}</p></article>`; };
