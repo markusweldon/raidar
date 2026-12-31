@@ -61,7 +61,8 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     need(v?.key?.miss, `${at}: relive needs a key`);
     for (const l of v?.log ?? []) { text(l, ['text'], `${at}, log`); need(l.who in WHO && l.text.length <= 70, `${at}: log line "${l.text}" is too long or has no known "who"`); }
     for (const g of v?.groups ?? []) for (const e of g.events) need(e.count + (e.skip ?? 0) <= g.count && Date.parse(e.from) >= Date.parse(r.from) && Date.parse(e.to ?? e.from) <= Date.parse(r.to), `${at}: relive group "${g.name}" has a bad event`);
-    for (const g of v?.groups ?? []) for (const e of g.events) need(e.unsent ? !e.say : e.say?.length <= 18, `${at}: every event in "${g.name}" needs a short "say", or "unsent"`);
+    for (const g of v?.groups ?? []) for (const e of g.events) need(e.via === undefined || v.groups[e.via]?.count === 1, `${at}: "via" in "${g.name}" must name a group with one machine`);
+    text(r.brief ?? {}, ['hit', 'way', 'ai', 'outcome'], `${at}, brief`);
     for (const s of r.steps ?? []) need(!s.when || s.label, `${at}: an undated step needs a label that says so`);
     need(v?.tally === undefined || v.groups[v.tally], `${at}: tally names no group`);
     need(!v?.real || v.real.who && Date.parse(v.real.at) >= Date.parse(r.from) && Date.parse(v.real.at) <= Date.parse(r.to), `${at}: "real" needs who caught it and when`);

@@ -1,4 +1,4 @@
-/** Relive: the attack at full screen, as one of the people it happened to. */
+/** The attack at full screen, as one of the people it happened to. */
 import { claims, reliveUrl, replayUrl } from './cards.ts';
 import { $, calm, clock, day, ms } from './dom.js';
 import { WHO, at, done, events, falls, lost, refusing, schedule, span } from './timeline.ts';
@@ -26,7 +26,7 @@ export function relive(r, campaign, all) {
       .filter((b) => b.at > p.at && b.at <= p.next).sort((a, b) => a.at - b.at).map((b) => ({ ...b, step: i })),
   ]);
 
-  root.insertAdjacentHTML('beforeend', `<div id="marks" aria-hidden="true">${v.groups.map((g) => `<div class="mark"><b>${g.name}</b><span></span></div>`).join('')}${mine ? '<div class="mark me"><b>Yours</b></div>' : ''}</div>${scene ? '<div class="mark ai" aria-hidden="true"><b>The attacker’s AI</b><span></span></div>' : ''}<div id="says" aria-hidden="true">${'<b></b>'.repeat(7)}</div>
+  root.insertAdjacentHTML('beforeend', `<div id="marks" aria-hidden="true">${v.groups.map((g) => `<div class="mark"><b>${g.name}</b><span></span></div>`).join('')}${mine ? '<div class="mark me"><b>Yours</b></div>' : ''}</div>${scene ? '<div class="mark ai" aria-hidden="true"><b>The attacker’s AI</b><span></span></div>' : ''}
 <div id="hud" hidden>
   <div class="when"><div id="r-clock"></div><div id="r-date"></div></div>
   <div class="tale" aria-live="polite"><h2 id="r-title"></h2><p id="r-text"></p></div>
@@ -40,7 +40,7 @@ export function relive(r, campaign, all) {
 <div class="panel end" id="end" hidden></div>`);
   $('begin').innerHTML = '<button class="btn primary" id="start">Start</button>';
 
-  const marks = [...$('marks').children], ai = root.querySelector('.ai'), says = [...$('says').children], ticks = [...$('r-ticks').children];
+  const marks = [...$('marks').children], ai = root.querySelector('.ai'), ticks = [...$('r-ticks').children];
   $('marks').classList.toggle('flat', !scene);
   let s = 0, playing = false, started = false, over = false, step = -1, time = parts[0].at, look = null, typed = 0, letters = 0, due = 0, caught = null, line = null, hold = 0, before = performance.now();
 
@@ -50,7 +50,7 @@ export function relive(r, campaign, all) {
     if (list.some((e) => done(e, time) < e.n)) { scene?.clear(); for (const e of list) e.n = 0; live = false; }
     for (const e of list) {
       const n = done(e, time);
-      for (let k = e.n; k < n; k++) scene?.set(e.group, e.state === 'seen' ? k : order[e.group][e.skip + k], e.state, live, e.say);
+      for (let k = e.n; k < n; k++) scene?.set(e, e.state === 'seen' ? k : order[e.group][e.skip + k], live);
       e.n = n;
     }
     $('r-clock').textContent = r.steps[now.step].when ?? (daily ? day(time, 'short') : clock(time));
@@ -88,7 +88,7 @@ export function relive(r, campaign, all) {
     if (letters >= v.log[typed].text.length + 12) { typed++; letters = 0; } // a short pause after each line
     show();
   }
-  /** The eye follows the log: green once the AI has said no, red again if it gives in. */
+  /** The attacker's light follows the log: green once the AI has said no, red again if it gives in. */
   function mood() {
     const no = step >= 0 && line === lines.find((l) => l.step === step) && refusing(v.log.slice(0, typed), parts[step].at);
     scene?.refuse(no);
@@ -127,10 +127,10 @@ export function relive(r, campaign, all) {
     const [title, text] = verdict(), url = location.origin + reliveUrl(r);
     const others = all.filter((x) => x !== r).slice(0, 5), moves = [...new Map(r.steps.map((x) => [x.move.title, x.move])).values()].slice(0, 4);
     $('hud').hidden = true;
-    $('end').innerHTML = `<h2 tabindex="-1">${title}</h2><p class="you">${text}</p><div class="cta"><button class="btn primary" id="again">Relive it again</button><button class="btn" id="share">Share your result</button><a class="btn" href="/#affected">Check your own software</a></div>
+    $('end').innerHTML = `<h2 tabindex="-1">${title}</h2><p class="you">${text}</p><div class="cta"><button class="btn primary" id="again">Watch it again</button><button class="btn" id="share">Share your result</button><a class="btn" href="/#affected">Check your own software</a></div>
 <section><h3>Claimed vs proven</h3>${claims(campaign)}</section>
 <section><h3>What would have stopped it</h3><ul class="stops">${moves.map((m) => `<li><b>${m.title}.</b> ${m.text}</li>`).join('')}</ul></section>
-<section><h3>Relive another</h3><div class="others">${others.map((x) => `<a href="${reliveUrl(x)}">${x.title}</a>`).join('')}</div></section>
+<section><h3>Watch another</h3><div class="others">${others.map((x) => `<a href="${reliveUrl(x)}">${x.title}</a>`).join('')}</div></section>
 <p class="s">${v.note} Source: <a href="${r.source.url}">${r.source.name}</a>. <a href="${replayUrl(r)}">See every step</a></p>`;
     $('end').hidden = false; $('end').scrollTop = 0; root.classList.add('over');
     $('end').querySelector('h2').focus({ preventScroll: true });
@@ -168,10 +168,10 @@ export function relive(r, campaign, all) {
       scene.frame(dt);
       const tall = innerWidth <= 860;
       const e = scene.screen(scene.eye);
-      ai.classList.toggle('show', !over && !!e && (!started || look === 'eye' || look === 'all') && e[1] > (tall && started ? 215 : 40) && e[0] > innerWidth * (tall ? 0.2 : 0.45));
+      const seen = !over && !!e && (started || !tall) && (!started || look === 'eye' || look === 'all') && e[1] > (tall && started ? 215 : 40) && e[0] > innerWidth * (tall ? 0.2 : 0.45);
+      ai.classList.toggle('show', seen);
       if (e) ai.style.transform = `translate(${e[0].toFixed(1)}px,${e[1].toFixed(1)}px)`;
-      const taken = [], box = root.querySelector('.term').getBoundingClientRect(), floor = tall ? $('r-title').getBoundingClientRect().top - 12 : innerHeight * 0.8;
-      const flying = started && !over ? scene.words() : [], tale = $('r-title').parentElement.getBoundingClientRect();
+      const taken = seen ? [[e[0], e[1], 70]] : [], box = root.querySelector('.term').getBoundingClientRect(), floor = tall ? $('r-title').getBoundingClientRect().top - 12 : innerHeight * 0.8;
       marks.toReversed().forEach((m, back) => {
         const i = marks.length - 1 - back, secret = v.groups[i]?.hidden && !list.some((e) => e.group === i && e.n);
         const own = mine && i === marks.length - 1, p = scene.screen(own ? [mine.x, mine.h * 1.7, mine.z] : scene.label(i));
@@ -182,16 +182,6 @@ export function relive(r, campaign, all) {
         if (show && !clash) taken.push([p[0], p[1], half]);
         m.classList.toggle('show', !!show && !clash);
         if (p) m.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px)`;
-      });
-      says.forEach((b, i) => {
-        const f = flying[i], p = f && scene.screen(f.at), half = f ? f.say.length * 3.8 + 8 : 0;
-        const clear = p && p[0] > half && p[0] < innerWidth - half && !(p[0] + half > box.left && p[0] - half < box.right && p[1] < box.bottom + 14 && p[1] > box.top - 14) && !(p[0] - half < tale.right && p[1] > tale.top - 14) && !taken.some(([x, y, w]) => Math.abs(x - p[0]) < w + half && Math.abs(y - 8 - p[1]) < 30);
-        if (clear) taken.push([p[0], p[1] + 8, half]);
-        b.style.opacity = clear ? Math.max(0, Math.min(1, (f.t - 0.16) * 9, (1.08 - f.t) * 9)) : 0;
-        if (!p) return;
-        if (b.textContent !== f.say) b.textContent = f.say;
-        b.className = f.hot ? 'hot' : '';
-        b.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`;
       });
     }
     requestAnimationFrame(tick);

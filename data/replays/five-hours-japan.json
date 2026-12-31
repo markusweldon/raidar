@@ -3,8 +3,14 @@
   "added": "2026-12-30",
   "campaign": "jp",
   "tab": "Five hours in one network",
-  "title": "One web server at 16:04. Data pouring out by 17:32.",
+  "title": "One web server fell at 16:04. Its owner’s data was leaving by 17:32.",
   "subtitle": "An attacker running an AI hacking tool copied data from one organisation’s databases in less than five hours.",
+  "brief": {
+    "hit": "One organisation in Japan, not named",
+    "way": "NemesIIS, a flaw in Microsoft IIS web servers (CVE-2026-142748)",
+    "ai": "Strix",
+    "outcome": "Passwords stolen, backups opened and database tables copied out in under five hours"
+  },
   "from": "2026-12-10T14:50:00Z",
   "to": "2026-12-10T20:00:00Z",
   "startAt": "2026-12-10T14:50:00Z",
@@ -389,8 +395,7 @@
           {
             "state": "open",
             "count": 1,
-            "from": "2026-12-10T16:04:46Z",
-            "say": "use the exploit"
+            "from": "2026-12-10T16:04:46Z"
           }
         ],
         "verb": "Broken into"
@@ -403,7 +408,7 @@
             "state": "open",
             "count": 1,
             "from": "2026-12-10T16:06:15Z",
-            "say": "read passwords"
+            "via": 0
           }
         ],
         "verb": "Stolen"
@@ -416,7 +421,7 @@
             "state": "open",
             "count": 1,
             "from": "2026-12-10T17:02:58Z",
-            "say": "list storage"
+            "via": 0
           }
         ],
         "verb": "Searched"
@@ -429,7 +434,7 @@
             "state": "open",
             "count": 1,
             "from": "2026-12-10T17:03:36Z",
-            "say": "open backups"
+            "via": 0
           }
         ],
         "verb": "Opened"
@@ -442,7 +447,7 @@
             "state": "open",
             "count": 1,
             "from": "2026-12-10T17:32:30Z",
-            "say": "copy data out"
+            "via": 0
           }
         ],
         "verb": "Data copied out"
@@ -455,7 +460,7 @@
             "state": "tried",
             "count": 1,
             "from": "2026-12-10T18:22:58Z",
-            "say": "try to log in"
+            "via": 0
           }
         ],
         "verb": "Login attempts"

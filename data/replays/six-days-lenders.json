@@ -3,8 +3,14 @@
   "added": "2026-12-30",
   "campaign": "et",
   "tab": "Six days on lenders",
-  "title": "Six days, 41 tasks, one person giving orders",
+  "title": "One person, 41 AI tasks and six days of attacks on lenders and betting sites",
   "subtitle": "A Russian-speaking operator set AI agents on lenders and payment firms, then on betting sites.",
+  "brief": {
+    "hit": "About seven lenders, three payment firms, four betting sites and others",
+    "way": "Exposed test systems, and a gap in one site’s firewall",
+    "ai": "ARTEX",
+    "outcome": "Phone numbers, card and passport details exposed. No theft confirmed"
+  },
   "from": "2026-12-09T18:00:00Z",
   "to": "2026-12-15T09:34:00Z",
   "startAt": "2026-12-09T18:00:00Z",
@@ -134,8 +140,7 @@
             "state": "finding",
             "count": 11,
             "from": "2026-12-09T20:38:00Z",
-            "to": "2026-12-14T10:07:00Z",
-            "say": "look for a way in"
+            "to": "2026-12-14T10:07:00Z"
           }
         ],
         "verb": "attacked"
@@ -148,8 +153,7 @@
             "state": "finding",
             "count": 7,
             "from": "2026-12-14T07:35:00Z",
-            "to": "2026-12-15T09:34:00Z",
-            "say": "look for a way in"
+            "to": "2026-12-15T09:34:00Z"
           }
         ],
         "verb": "attacked"

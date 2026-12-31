@@ -5,6 +5,12 @@
   "tab": "81 government servers",
   "title": "AI agents broke into 81 US government servers in under 13 hours",
   "subtitle": "Microsoft had released the fix one day earlier. Press play to see how it unfolded.",
+  "brief": {
+    "hit": "65 US federal, state and local bodies",
+    "way": "NemesIIS, a flaw in Microsoft IIS web servers (CVE-2026-142748), fixed one day earlier",
+    "ai": "ARTEX, or a copy of it",
+    "outcome": "81 servers opened, 31 fully controlled"
+  },
   "from": "2026-12-09T07:00:00Z",
   "to": "2026-12-10T14:00:00Z",
   "startAt": "2026-12-09T13:00:00Z",
@@ -187,15 +193,13 @@
             "state": "open",
             "count": 11,
             "from": "2026-12-09T14:20:00Z",
-            "to": "2026-12-10T02:09:00Z",
-            "say": "plant backdoor"
+            "to": "2026-12-10T02:09:00Z"
           },
           {
             "state": "full",
             "count": 7,
             "from": "2026-12-09T15:30:00Z",
-            "to": "2026-12-10T02:09:00Z",
-            "say": "take full control"
+            "to": "2026-12-10T02:09:00Z"
           }
         ],
         "verb": "open"
@@ -208,15 +212,13 @@
             "state": "open",
             "count": 16,
             "from": "2026-12-09T13:52:00Z",
-            "to": "2026-12-10T02:09:00Z",
-            "say": "plant backdoor"
+            "to": "2026-12-10T02:09:00Z"
           },
           {
             "state": "full",
             "count": 5,
             "from": "2026-12-09T15:10:00Z",
-            "to": "2026-12-10T02:09:00Z",
-            "say": "take full control"
+            "to": "2026-12-10T02:09:00Z"
           }
         ],
         "verb": "open"
@@ -229,15 +231,13 @@
             "state": "open",
             "count": 54,
             "from": "2026-12-09T13:24:00Z",
-            "to": "2026-12-10T02:09:00Z",
-            "say": "plant backdoor"
+            "to": "2026-12-10T02:09:00Z"
           },
           {
             "state": "full",
             "count": 19,
             "from": "2026-12-09T14:40:00Z",
-            "to": "2026-12-10T02:09:00Z",
-            "say": "take full control"
+            "to": "2026-12-10T02:09:00Z"
           }
         ],
         "verb": "open"
@@ -250,8 +250,7 @@
             "state": "tried",
             "count": 1386,
             "from": "2026-12-09T13:24:00Z",
-            "to": "2026-12-10T02:09:00Z",
-            "say": "try the flaw"
+            "to": "2026-12-10T02:09:00Z"
           }
         ],
         "verb": "attacked, none open"

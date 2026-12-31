@@ -26,7 +26,7 @@ const raidar = {
   name: 'raidar-pages',
   transformIndexHtml: (html) => html.replaceAll('%SITE%', site)
     .replace('%LOGO%', () => text('src/logo.svg').trim().replace('<svg ', '<svg aria-hidden="true" '))
-    .replace('%LENGTH%', () => length(FIRST)).replace('%SCENES%', () => data[2].filter((r) => r.id !== FIRST).map((r) => sceneCard(r, length(r.id))).join(''))
+    .replace('%LENGTH%', () => length(FIRST)).replace('%SCENES%', () => data[2].filter((r) => r.id !== FIRST).map((r) => sceneCard(r, data[0].find((c) => c.id === r.campaign), length(r.id))).join(''))
     .replace('%CAMPAIGNS%', () => data[0].map((c) => campaignCard(c, data[2])).join('')),
   // Development: build the page that was asked for.
   configurePreviewServer: serveAlerts,

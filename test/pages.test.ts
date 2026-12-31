@@ -20,7 +20,7 @@ test('every replay has a picture for the home page', () => {
 
 test('links between pages all lead somewhere', () => {
   for (const [path, page] of html) {
-    for (const [, to] of page.matchAll(/href="(\/(?:attacks|replays|relive|software)\/[^"]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);
+    for (const [, to] of page.matchAll(/href="(\/(?:attacks|replays|watch|software)\/[^"]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);
   }
 });
 

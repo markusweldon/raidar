@@ -13,9 +13,7 @@ export function teaser(el, r) {
   if (!scene) return; // the picture behind it stays
   const own = scene.spot(group, cell), fell = falls(list, v.mine);
   const from = Math.min(...list.map((e) => e.from)), to = Math.max(...list.map((e) => e.to));
-  const [time, count] = el.querySelector('.ticker').children, layer = el.querySelector('.fly');
-  layer.innerHTML = `${'<b></b>'.repeat(5)}<b class="yours"></b>`;
-  const says = [...layer.children], yours = says.pop();
+  const [time, count] = el.querySelector('.ticker').children, yours = el.querySelector('.yours');
   let s = calm ? SHOW * 0.6 : 0, before = performance.now();
 
   function draw(now) {
@@ -26,26 +24,18 @@ export function teaser(el, r) {
     const t = from + (to - from) * Math.min(1, s / SHOW);
     for (const e of list) {
       const n = done(e, t);
-      for (let k = e.n; k < n; k++) scene.set(e.group, order[e.group][e.skip + k], e.state, !calm, e.say);
+      for (let k = e.n; k < n; k++) scene.set(e, order[e.group][e.skip + k], !calm);
       e.n = n;
     }
     scene.frame(dt);
     time.textContent = clock(t);
     count.textContent = `about ${lost(list, t)} of 81 servers open`;
-    const put = (b, p, show) => { b.style.opacity = show && p ? 1 : 0; if (p) b.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`; };
-    const wide = canvas.clientWidth > 860, inside = (p, half) => p && p[0] - half > (wide ? canvas.clientWidth * 0.4 : 0) && p[0] + half < canvas.clientWidth && p[1] > (wide ? 20 : 90) && p[1] < canvas.clientHeight * (wide ? 0.82 : 0.5);
-    const mine = scene.screen([own.x, own.h * 1.9, own.z]), flying = scene.words();
+    const wide = canvas.clientWidth > 860, inside = (p, half) => p && p[0] - half > (wide ? canvas.clientWidth * 0.4 : 0) && p[0] + half < canvas.clientWidth && p[1] > (wide ? 20 : 90) && p[1] < canvas.clientHeight * 0.82;
+    const mine = scene.screen([own.x, own.h * 1.9, own.z]);
     yours.textContent = t < fell ? 'Yours' : 'Yours fell';
     yours.classList.toggle('fell', t >= fell);
-    put(yours, mine, inside(mine, 60));
-    const taken = mine ? [[mine[0], mine[1], 60]] : []; // never draw one over another
-    says.forEach((b, i) => {
-      const f = flying[i], p = f && scene.screen(f.at), half = f ? f.say.length * 4 + 8 : 0;
-      if (f) { b.textContent = f.say; b.className = f.hot ? 'hot' : ''; }
-      const show = inside(p, half) && f.t > 0.2 && f.t < 1 && !taken.some(([x, y, w]) => Math.abs(p[0] - x) < half + w && Math.abs(p[1] - y) < 28);
-      if (show) taken.push([p[0], p[1], half]);
-      put(b, p, show);
-    });
+    yours.style.opacity = inside(mine, 60) ? 1 : 0;
+    if (mine) yours.style.transform = `translate(${mine[0].toFixed(1)}px,${mine[1].toFixed(1)}px) translate(-50%,-50%)`;
   }
   scene.look('all', null, true);
   el.classList.add('on');
