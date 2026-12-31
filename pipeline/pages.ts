@@ -4,6 +4,7 @@
  * Each page is the built index.html with a new head block and a new <main>.
  */
 import { attackUrl, campaignCard, claims, facts, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
+import { STAGE } from './stage.ts';
 
 export interface Page { path: string; title: string; description: string; main: string; card: { kicker: string; figure?: string; big: string; line: string } }
 export type Data = [campaigns: Json[], products: Json[], replays: Json[]];
@@ -13,20 +14,13 @@ export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 export const imagePath = (path: string) => `/og/${path.slice(1).replace('/', '-')}.png`;
 const TAG: Record<string, string> = { Impersonated: ' w', Tried: ' m' };
 
-function between(html: string, name: string): string {
-  const part = html.split(`<!--${name}-->`)[1]?.split(`<!--/${name}-->`)[0];
-  if (!part) throw new Error(`index.html has no ${name} markers`);
-  return part;
-}
-
 const main = (section: string, body: string) => `<main class="in page"><p class="crumb"><a href="/">Raidar</a> / ${section}</p>${body}</main>`;
 const list = (heading: string, items: string[]) => (items.length ? `<section><h2>${heading}</h2>${items.join('')}</section>` : '');
 const link = (url: string, title: string, text: string, tag = '') => `<article class="card row"><header><h3><a href="${url}">${title}</a></h3>${tag}</header><p>${text}</p></article>`;
 const status = (p: Json) => `<span class="tag${TAG[p.status] ?? ''}">${p.status}</span>`;
 const cve = (p: Json) => (p.cve ? ` See <a href="https://cverdict.dev/cve/${p.cve}">${p.cve}</a> on CVErdict.` : '');
 
-export function pages([campaigns, products, replays]: Data, template: string): Page[] {
-  const stage = between(template, 'stage');
+export function pages([campaigns, products, replays]: Data): Page[] {
   const attacks = campaigns.map((c): Page => ({
     path: attackUrl(c),
     title: `${c.title}: the AI-driven attack and the evidence`,
@@ -46,7 +40,7 @@ ${list('Software involved', products.filter((p) => p.campaigns.includes(c.id)).m
       description: r.subtitle,
       card: { kicker: 'Replay', big: r.title, line: `Source: ${r.source.name}` },
       // The player's own heading becomes the page heading, and the steps are readable without scripts.
-      main: main('Replays', `${stage.replace('id="stage"', `id="stage" data-only="${r.id}"`).replace(/<h2 id="title"><\/h2>/, `<h1 id="title">${r.title}</h1>`).replace(/<p class="s" id="subtitle"><\/p>/, `<p class="s" id="subtitle">${r.subtitle}</p>`).replace('id="note"></p>', () => `id="note">${r.note} Source: <a href="${r.source.url}">${r.source.name}</a>. All times are UTC.</p>`)}
+      main: main('Replays', `${STAGE.replace('id="stage"', `id="stage" data-only="${r.id}"`).replace(/<h2 id="title"><\/h2>/, `<h1 id="title">${r.title}</h1>`).replace(/<p class="s" id="subtitle"><\/p>/, `<p class="s" id="subtitle">${r.subtitle}</p>`).replace('id="note"></p>', () => `id="note">${r.note} Source: <a href="${r.source.url}">${r.source.name}</a>. All times are UTC.</p>`)}
 <p class="more"><a class="btn primary" href="${reliveUrl(r)}">Relive it full screen</a></p>
 <section><h2>What happened, and what stops it</h2><ol class="story">${r.steps.map((s: Json) => `<li class="card row"><h3>${s.title}</h3><p>${s.text}</p><p><b>Your move: ${s.move.title[0].toLowerCase()}${s.move.title.slice(1)}.</b> ${s.move.text}</p></li>`).join('')}</ol></section>
 ${list('The attack behind it', [link(attackUrl(c), c.title, c.summary)])}

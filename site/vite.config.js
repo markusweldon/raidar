@@ -4,7 +4,8 @@ import { GET as alerts } from '../api/alerts.js';
 import { image } from '../pipeline/og.ts';
 import { atom, imagePath, notFound, pages, render, robots, sitemap } from '../pipeline/pages.ts';
 import { loadAll } from '../pipeline/validate.ts';
-import { campaignCard } from './src/cards.ts';
+import { campaignCard, minutes, sceneCard } from './src/cards.ts';
+import { schedule } from './src/timeline.ts';
 
 const text = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const { headers } = JSON.parse(text('../vercel.json'));
@@ -12,6 +13,8 @@ const { headers } = JSON.parse(text('../vercel.json'));
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = (process.env.SITE_URL ?? (host ? `https://${host}` : 'http://localhost:4173')).replace(/\/$/, '');
 const data = loadAll();
+/** The scene that plays live on the home page. The others get a picture. */
+const FIRST = 'us-government-servers', length = (id) => minutes(schedule(data[2].find((r) => r.id === id)).total);
 
 // On Vercel this address runs api/alerts.js. Here the local servers do.
 const serveAlerts = ({ middlewares }) => { middlewares.use('/alerts', async (req, res) => {
@@ -23,6 +26,7 @@ const raidar = {
   name: 'raidar-pages',
   transformIndexHtml: (html) => html.replaceAll('%SITE%', site)
     .replace('%LOGO%', () => text('src/logo.svg').trim().replace('<svg ', '<svg aria-hidden="true" '))
+    .replace('%LENGTH%', () => length(FIRST)).replace('%SCENES%', () => data[2].filter((r) => r.id !== FIRST).map((r) => sceneCard(r, length(r.id))).join(''))
     .replace('%CAMPAIGNS%', () => data[0].map((c) => campaignCard(c, data[2])).join('')),
   // Development: build the page that was asked for.
   configurePreviewServer: serveAlerts,
@@ -30,7 +34,7 @@ const raidar = {
     serveAlerts(server);
     server.middlewares.use(async (req, res, next) => {
       const template = await server.transformIndexHtml('/', text('index.html'));
-      const page = pages(data, template).find((p) => p.path === req.url.split('?')[0]);
+      const page = pages(data).find((p) => p.path === req.url.split('?')[0]);
       if (!page) return next();
       res.setHeader('Content-Type', 'text/html').end(render(template, page, site));
     });
@@ -40,7 +44,7 @@ const raidar = {
     order: 'post',
     async handler(_, bundle) {
       const emit = (fileName, source) => this.emitFile({ type: 'asset', fileName, source });
-      const template = String(bundle['index.html'].source), list = pages(data, template);
+      const template = String(bundle['index.html'].source), list = pages(data);
       for (const p of list) {
         emit(`${p.path.slice(1)}.html`, render(template, p, site));
         emit(imagePath(p.path).slice(1), await image(p));

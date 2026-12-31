@@ -18,7 +18,7 @@ export function picker(products, campaigns, replays) {
   const known = (n) => products.some((p) => p.name === n);
   // "Get alerts for Jenkins" on a software page leads here.
   const asked = products.find((p) => slug(p.name) === new URLSearchParams(location.search).get('watch'));
-  const picks = new Set((read(KEY) ?? (asked ? [] : ['Microsoft IIS'])).filter(known)), extra = new Set((read(EXTRA) ?? []).map(tidy).filter((n) => n.length > 1));
+  const picks = new Set((read(KEY) ?? []).filter(known)), extra = new Set((read(EXTRA) ?? []).map(tidy).filter((n) => n.length > 1));
   // Something watched by name may have become a product here since.
   for (const n of extra) { const p = products.find((x) => [x.name, ...(x.names ?? [])].some((y) => ` ${tidy(y)} `.includes(` ${n} `))); if (p) { extra.delete(n); picks.add(p.name); } }
   const title = (id) => campaigns.find((c) => c.id === id).title;
