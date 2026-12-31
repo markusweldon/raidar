@@ -6,6 +6,7 @@
 import { attacks as records, files, software as listed } from '../api/_records.js';
 import { attackUrl, brief, campaignCard, claims, facts, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
 import { caught, flawCard, flaws, flawsOfCampaign, flawsOfProduct, linkCves, verdicts } from '../site/src/flaws.js';
+import { cover, defences, ranked, stops } from './defences.ts';
 import { findings, numbers, scores } from './findings.ts';
 import { STAGE } from './stage.ts';
 
@@ -47,6 +48,14 @@ const findingsPage = (campaigns: Json[]): Page => ({
   description: `How AI-driven attackers got in, how fast they moved, what stopped them, and how strong the evidence is. Counted from ${campaigns.length} original reports, with the scoring rules.`,
   card: { kicker: 'Findings', figure: `${numbers(campaigns).graded('Strong').length} of ${campaigns.length}`, big: 'AI attacks have strong evidence', line: 'What they have in common, and how we score them' },
   main: main('Findings', findings(campaigns)),
+});
+
+const defencesPage = (campaigns: Json[]): Page => ({
+  path: '/defences',
+  title: 'What would have stopped these AI attacks?',
+  description: `The defences that fit ${campaigns.length} documented AI attacks, ranked by how often they come up, with what to do first.`,
+  card: { kicker: 'Defences', figure: `${cover(campaigns).fits} of ${cover(campaigns).known}`, big: 'attacks where a basic defence would have helped', line: `Most common: ${ranked(campaigns)[0]!.name.toLowerCase()}` },
+  main: main('Defences', defences(campaigns)),
 });
 
 /** What the files and the assistant tool are, with an answer made from the real data. */
@@ -92,6 +101,7 @@ If something isn't listed, no report covered so far names it. That never means i
 - [Attacks as CSV](${site}/data/v1/attacks.csv)
 - [About the data and the MCP server](${site}/data): the server is at ${site}/mcp, with no sign-in
 - [What the attacks have in common, and how the evidence is scored](${site}/findings)
+- [What would have stopped them, ranked](${site}/defences)
 - [Flaws used, and what CVErdict said](${site}/flaws)
 - [New attacks and replays](${site}/feed.xml): Atom feed
 `;
@@ -104,6 +114,7 @@ export function pages([campaigns, products, replays]: Data): Page[] {
     card: { kicker: 'Attack', figure: c.figure, big: c.figureLabel, line: c.title },
     main: main('Attacks', `<h1>${c.title}</h1><p class="sub">${c.summary}</p>
 <div class="card pad fact"><div class="top"><span class="big">${c.figure}</span><span class="s">${c.figureLabel}</span></div>${facts(c)}</div>
+${stops(c)}
 ${scores(c)}
 <section><h2>Claimed vs proven</h2><p class="lead">Attackers and their AI agents get things wrong too. This is what the evidence supports.</p>${claims(c)}</section>
 ${list('Watch it', replays.filter((r) => r.campaign === c.id).map((r) => link(reliveUrl(r), r.title, r.subtitle)))}
@@ -145,7 +156,7 @@ ${used(flawsOfProduct(p.name))}
 <section><h2>Seen in</h2><div id="camps">${p.campaigns.map((id: string) => campaignCard(campaigns.find((c) => c.id === id)!, replays)).join('')}</div><p class="s note">This covers the reports we’ve read so far. There may be others.</p></section>
 <p class="more"><a class="btn primary" href="/?watch=${slug(p.name)}#alerts">Get alerts for ${p.name}</a><a class="btn" href="/#affected">Check your other software</a></p>`),
   }));
-  return [...attacks, ...players, ...relive, ...software, findingsPage(campaigns), flawsPage(campaigns), dataPage([campaigns, products, replays])];
+  return [...attacks, ...players, ...relive, ...software, findingsPage(campaigns), defencesPage(campaigns), flawsPage(campaigns), dataPage([campaigns, products, replays])];
 }
 
 export function render(template: string, page: Page, site: string): string {
@@ -183,6 +194,7 @@ export const robots = (site: string) => `User-agent: *\nAllow: /\nSitemap: ${sit
 /** Entry IDs use a fixed address, so moving the site never makes old entries look new. */
 export function atom([campaigns, , replays]: Data, site: string): string {
   const entries = [
+    { url: '/defences', added: '2026-12-31', title: 'What would have stopped them?', text: `The defences that fit ${campaigns.length} documented AI attacks, starting with what comes up most.` },
     { url: '/findings', added: '2026-12-31', title: `What ${campaigns.length} documented AI attacks have in common`, text: 'How they got in, how fast they moved, what stopped them, and how strong the evidence is.' },
     ...replays.map((r) => ({ url: replayUrl(r), added: r.added, title: `Replay: ${r.title}`, text: r.subtitle })),
     ...campaigns.map((c) => ({ url: attackUrl(c), added: c.added, title: c.title, text: c.summary })),

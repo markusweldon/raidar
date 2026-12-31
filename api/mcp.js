@@ -77,7 +77,7 @@ const TOOLS = [
   {
     name: 'get_attack',
     title: 'Get one attack',
-    description: 'Everything Raidar has on one attack: how strong the evidence is, what was claimed and what is proven, how the attacker got in, what is unknown, the software and flaws involved, and the step-by-step replay if there is one.',
+    description: 'Everything Raidar has on one attack: how strong the evidence is, what was claimed and what is proven, how the attacker got in, what would have stopped it, what is unknown, the software and flaws involved, and the step-by-step replay if there is one.',
     inputSchema: input({ id: { type: 'string', maxLength: 200, description: 'The attack’s id from search_attacks or check_software, such as "us-government-servers"' } }, ['id']),
     run({ id }) {
       const wanted = words(id, 'id').replace(/^https:\/\/raidar\.dev\/attacks\//, ''), a = attacks.find((x) => x.id === wanted);

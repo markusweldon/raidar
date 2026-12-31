@@ -19,6 +19,7 @@ import held from '../data/replays/the-one-that-held.json' with { type: 'json' };
 import government from '../data/replays/us-government-servers.json' with { type: 'json' };
 import { caught, flaws as cves, flawsOfCampaign, flawsOfProduct, verdicts } from '../site/src/flaws.js';
 import { grade } from '../site/src/proof.js';
+import { DEFENCES } from '../site/src/stops.js';
 import { slug } from './alerts.js';
 
 /** @typedef {Record<string, any>} Json */
@@ -42,6 +43,8 @@ export const attacks = /** @type {Json[]} */ (campaigns).map((c) => ({
   evidenceGrade: grade(c),
   proof: c.proof,
   pattern: c.pattern,
+  wouldHaveStoppedIt: c.stops.map((s) => ({ ...s, name: DEFENCES[s.defence]?.name })),
+  ...(c.stopsNote && { wouldHaveStoppedItNote: c.stopsNote }),
   claims: c.claims,
   sources: [c.source, c.also].filter(Boolean),
   software: products.filter((p) => p.campaigns.includes(c.id)).map((p) => slug(p.name)),
@@ -103,5 +106,5 @@ export const csv = (/** @type {Json[]} */ rows, /** @type {string[]} */ columns)
 export const files = {
   'raidar.json': `${JSON.stringify({ ...about, attacks, software, flaws, replays }, null, 1)}\n`,
   ...Object.fromEntries(Object.entries({ attacks, software, flaws, replays }).map(([name, items]) => [`${name}.json`, `${JSON.stringify({ ...about, [name]: items }, null, 1)}\n`])),
-  'attacks.csv': csv(attacks.map((a) => ({ ...a, proofOfAI: a.proof.ai, whoDidTheWork: a.proof.alone, secondSource: a.proof.others, waysIn: a.pattern.ways.join('; ') })), ['id', 'title', 'when', 'figure', 'figureLabel', 'summary', 'aiTool', 'evidence', 'unknown', 'software', 'flaws', 'sources', 'url', 'added', 'evidenceGrade', 'proofOfAI', 'whoDidTheWork', 'secondSource', 'waysIn']),
+  'attacks.csv': csv(attacks.map((a) => ({ ...a, proofOfAI: a.proof.ai, whoDidTheWork: a.proof.alone, secondSource: a.proof.others, waysIn: a.pattern.ways.join('; '), wouldHaveStoppedIt: a.wouldHaveStoppedIt.map((s) => s.name).join('; ') })), ['id', 'title', 'when', 'figure', 'figureLabel', 'summary', 'aiTool', 'evidence', 'unknown', 'software', 'flaws', 'sources', 'url', 'added', 'evidenceGrade', 'proofOfAI', 'whoDidTheWork', 'secondSource', 'waysIn', 'wouldHaveStoppedIt']),
 };
