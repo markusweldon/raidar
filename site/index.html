@@ -24,7 +24,7 @@
 <body>
 <header class="nav"><div class="in">
   <a class="logo" href="/" aria-label="Raidar home">%LOGO%</a>
-  <nav aria-label="Sections"><a href="/#watch">Watch an attack</a><a href="/#affected">Am I affected?</a><a href="/#campaigns">Campaigns</a><a href="/#latest">Latest</a><a href="/#how">How it works</a></nav>
+  <nav aria-label="Sections"><a href="/#watch">Watch an attack</a><a href="/#affected">Am I affected?</a><a href="/#campaigns">Campaigns</a><a href="/findings">Findings</a><a href="/#latest">Latest</a><a href="/#how">How it works</a></nav>
 </div></header>
 
 <main class="in" id="top">
@@ -47,6 +47,8 @@
     <div class="pick"><div class="card pad"><label for="q">Your software</label><input id="q" type="search" placeholder="Try Jenkins or Exchange" autocomplete="off"><div id="chips"></div></div><div id="hits" aria-live="polite"></div></div>
     <div class="card pad" id="alerts"><h3>Get told when an attack hits your software</h3><p id="watching"></p><div class="cta"><button class="btn primary" id="copy">Copy your alert link</button><button class="btn" id="slack">Copy for Slack</button></div><input id="link" readonly aria-label="Your alert link"><p class="s">Paste the link into any feed reader, or the Slack command into a channel that has Slack’s RSS app. No account and no email. The link contains the names you picked, so anyone you share it with can see them.</p></div>
   </section>
+
+  <section id="findings"><h2>What %COUNT% attacks have in common</h2><p class="lead">We scored the evidence behind every one by the same rules, and marked the weak ones as weak.</p><div class="how">%FINDINGS%</div><p class="more"><a class="btn primary" href="/findings">See all the findings</a></p></section>
 
   <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps">%CAMPAIGNS%</div><p class="more"><button class="btn" id="all" hidden>Show all %COUNT% attacks</button></p></section>
 
@@ -72,7 +74,7 @@
 </div></div></section>
 
 <footer><div class="in s">
-  <nav aria-label="Footer"><a href="/flaws">Flaws and catches</a><a href="/#alerts">Alerts</a><a href="/data">Data and AI tool</a><a href="/feed.xml">RSS</a><a href="https://github.com/markusweldon/raidar">Source</a><a href="https://github.com/markusweldon/raidar/issues">Report a mistake</a><a href="https://github.com/markusweldon/raidar/blob/main/LICENSE">MIT license</a><a rel="author" href="https://markusweldon.com">Built by Markus Weldon</a></nav>
+  <nav aria-label="Footer"><a href="/findings">Findings and scoring</a><a href="/flaws">Flaws and catches</a><a href="/#alerts">Alerts</a><a href="/data">Data and AI tool</a><a href="/feed.xml">RSS</a><a href="https://github.com/markusweldon/raidar">Source</a><a href="https://github.com/markusweldon/raidar/issues">Report a mistake</a><a href="https://github.com/markusweldon/raidar/blob/main/LICENSE">MIT license</a><a rel="author" href="https://markusweldon.com">Built by Markus Weldon</a></nav>
   <p>Campaigns and replays are written from the linked public reports, which belong to their publishers.</p>
   <p>This site counts page views with Vercel Web Analytics, without cookies. The software you pick stays in your browser, unless you use an alert link, which contains the names.</p>
 </div></footer>

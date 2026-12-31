@@ -15,6 +15,30 @@
       "name": "Infrawatch",
       "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "The attacker’s open folder held the AI’s task logs and scripts written by an AI model.",
+      "alone": "Mostly AI",
+      "aloneWhy": "The agent carried out at least 928 tasks in under 13 hours. A person had first tried the flaw by hand.",
+      "others": "No",
+      "othersWhy": "Only Infrawatch has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw"
+      ],
+      "wayWhy": "A Microsoft IIS flaw. The fix came out on 8 December, the day before.",
+      "hours": 13,
+      "speed": "81 servers in under 13 hours",
+      "held": [],
+      "heldWhy": "Every attempt on US military servers failed. The report doesn’t say why.",
+      "basis": "Attacker’s own files",
+      "tools": [],
+      "toolsUnsure": [
+        "ARTEX"
+      ],
+      "models": []
+    },
     "claims": [
       {
         "claim": "The attacker’s register lists 144 backdoors on 92 servers.",
@@ -48,6 +72,34 @@
     "source": {
       "name": "GreyNoise",
       "url": "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf"
+    },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "GreyNoise describes hundreds of agents working from the attacker’s own server. It doesn’t say how it got to see that server.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Agents built the attack and ran it. A person was asked to approve carrying on.",
+      "others": "No",
+      "othersWhy": "Only GreyNoise has published on this campaign."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw"
+      ],
+      "wayWhy": "Two PaperCut flaws, made public four days earlier.",
+      "hours": 0.12,
+      "speed": "From first access to full control of a US high school in seven minutes",
+      "held": [
+        "A check held"
+      ],
+      "heldWhy": "Cloudflare’s web firewall stopped at least one attempt.",
+      "basis": "Not stated",
+      "tools": [
+        "Codex"
+      ],
+      "toolsUnsure": [],
+      "models": [
+        "DeepSeek"
+      ]
     },
     "claims": [
       {
@@ -87,6 +139,33 @@
       "name": "The Korea Times",
       "url": "https://www.koreatimes.co.kr/business/banking-finance/20261007/explainer-how-ai-emerged-as-new-threat-in-koreas-bank-hacking-crisis"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "Open folders held the AI tool’s session histories, settings and memory files.",
+      "alone": "Not known",
+      "aloneWhy": "The report doesn’t say how the work was split between the AI and a person.",
+      "others": "Partly",
+      "othersWhy": "News reports confirm the bank breaches and name matching targets. The AI part is CrowdStrike’s."
+    },
+    "pattern": {
+      "ways": [
+        "Not stated"
+      ],
+      "wayWhy": "It came in through a loan enquiry service and a staff mobile system. The report doesn’t say how.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "ARTEX",
+        "Claude Code"
+      ],
+      "toolsUnsure": [],
+      "models": [
+        "DeepSeek"
+      ]
+    },
     "claims": [
       {
         "claim": "ARTEX was behind the bank attacks.",
@@ -120,6 +199,32 @@
     "source": {
       "name": "Railway",
       "url": "https://blog.railway.com/p/incident-report-october-security-incident"
+    },
+    "proof": {
+      "ai": "Indirect",
+      "aiWhy": "Railway points to the speed, and to models with no safeguards. Wiz likened the tool to ARTEX.",
+      "alone": "Not known",
+      "aloneWhy": "Railway doesn’t say how much a person did.",
+      "others": "Partly",
+      "othersWhy": "Railway was the victim and wrote the report. It cites Wiz on the tool."
+    },
+    "pattern": {
+      "ways": [
+        "New flaw"
+      ],
+      "wayWhy": "A flaw in Railway’s build system that nobody knew about.",
+      "hours": null,
+      "speed": "The first alert reached an engineer six and a half hours in",
+      "held": [
+        "Access cut off"
+      ],
+      "heldWhy": "An alert on odd activity caught it. Switching off every cloud login ended it.",
+      "basis": "Defender’s logs",
+      "tools": [],
+      "toolsUnsure": [
+        "ARTEX"
+      ],
+      "models": []
     },
     "claims": [
       {
@@ -155,6 +260,30 @@
       "name": "Microsoft",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
     },
+    "proof": {
+      "ai": "Indirect",
+      "aiWhy": "Task numbers in the file names, and seven script versions in under two hours. Microsoft is less sure which tool it was.",
+      "alone": "Not known",
+      "aloneWhy": "Microsoft says the attack was “fully or partially” automated.",
+      "others": "Partly",
+      "othersWhy": "Field Effect reported the campaign first. The AI part is Microsoft’s."
+    },
+    "pattern": {
+      "ways": [
+        "Supplier"
+      ],
+      "wayWhy": "The software’s own update system. How that was broken into isn’t known.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Defender’s logs",
+      "tools": [],
+      "toolsUnsure": [
+        "ARTEX"
+      ],
+      "models": []
+    },
     "claims": [
       {
         "claim": "More than a thousand devices were hit, at hundreds of companies.",
@@ -189,6 +318,32 @@
       "name": "JPCERT/CC",
       "url": "https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "The attacker’s servers held AI prompts, target lists and an AI hacking tool.",
+      "alone": "Not known",
+      "aloneWhy": "The report doesn’t say how much a person did.",
+      "others": "No",
+      "othersWhy": "Only Japan’s national response team has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw"
+      ],
+      "wayWhy": "The same Microsoft IIS flaw. The fix was two days old.",
+      "hours": 4.7,
+      "speed": "From first look to last step in under five hours",
+      "held": [],
+      "heldWhy": "Nothing did. The team says modern security software might have caught it early.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "Strix"
+      ],
+      "toolsUnsure": [],
+      "models": [
+        "DeepSeek"
+      ]
+    },
     "claims": [
       {
         "claim": "One AI agent was given a list of 10,000 servers.",
@@ -217,6 +372,32 @@
     "source": {
       "name": "Anthropic",
       "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+    },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "Anthropic runs the AI and could see the attacker’s sessions. It is reporting on its own product.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Anthropic puts the AI’s share at 80 to 90%, with four to six human decisions in each attack.",
+      "others": "No",
+      "othersWhy": "Only Anthropic can see those sessions."
+    },
+    "pattern": {
+      "ways": [
+        "Not stated"
+      ],
+      "wayWhy": "The AI looked for flaws and wrote the attacks itself. The flaws aren’t named.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [
+        "Access cut off"
+      ],
+      "heldWhy": "Anthropic spotted it and banned the accounts over ten days.",
+      "basis": "AI company’s logs",
+      "tools": [
+        "Claude Code"
+      ],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
@@ -252,6 +433,32 @@
       "name": "Amazon",
       "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "The agents sent their own notes to decoys that Amazon runs.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Amazon describes minimal human involvement, inside the orders the agents were given.",
+      "others": "No",
+      "othersWhy": "Only Amazon has published on it. It can’t verify what the agents said they did."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw",
+        "Stolen or weak login",
+        "Weak setup or custom code"
+      ],
+      "wayWhy": "Default logins, open control panels, leaked keys and known flaws in AI apps.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Decoys",
+      "tools": [],
+      "toolsUnsure": [
+        "ARTEX"
+      ],
+      "models": []
+    },
     "claims": [
       {
         "claim": "The operation paid for itself with stolen keys.",
@@ -286,6 +493,28 @@
       "name": "PaperCut",
       "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
     },
+    "proof": {
+      "ai": "Claimed",
+      "aiWhy": "PaperCut says so, from private briefings. It shows no detail.",
+      "alone": "Not known",
+      "aloneWhy": "The notice doesn’t say.",
+      "others": "No",
+      "othersWhy": "More than one group briefed PaperCut, but none of it can be checked in public."
+    },
+    "pattern": {
+      "ways": [
+        "New flaw"
+      ],
+      "wayWhy": "There was no fix when the attacks began.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "A fix came out on 29 December.",
+      "basis": "Statements only",
+      "tools": [],
+      "toolsUnsure": [],
+      "models": []
+    },
     "claims": [
       {
         "claim": "PaperCut servers are being broken into.",
@@ -314,6 +543,31 @@
     "source": {
       "name": "Symantec",
       "url": "https://www.security.com/threat-intelligence/cloverworm-crypto-north-korea-ai"
+    },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "Symantec recovered about 140 AI chat titles, and prompts inside the attackers’ own tool.",
+      "alone": "Helped a person",
+      "aloneWhy": "People ran it. The AI did research, wrote code and sorted through victims.",
+      "others": "Partly",
+      "othersWhy": "CISA helped warn victims, and the Wall Street Journal reported it. The AI part is Symantec’s."
+    },
+    "pattern": {
+      "ways": [
+        "Tricked a person"
+      ],
+      "wayWhy": "Fake Teams and Zoom invitations led people to run the attacker’s software.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "refused": "Some chat titles show the AI refusing. The attacks carried on.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "Chat assistants"
+      ],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
@@ -349,6 +603,35 @@
       "name": "Hunt.io",
       "url": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "Four open servers held the AI’s logs, its settings and the orders it was given.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Agents ranked targets, launched attacks and judged the results. A person chose the targets and overruled refusals.",
+      "others": "No",
+      "othersWhy": "Only Hunt.io has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw"
+      ],
+      "wayWhy": "The system watched for newly published flaws and built attacks from them.",
+      "hours": null,
+      "speed": "One survey of a company took 85 minutes. No time is given for a break-in",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "refused": "The AI turned down targets it had no right to. A person overruled it, then rewrote its orders to count a refusal as a fault.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "ARTEX",
+        "Hermes",
+        "Claude Code"
+      ],
+      "toolsUnsure": [],
+      "models": [
+        "DeepSeek"
+      ]
+    },
     "claims": [
       {
         "claim": "The attacker’s dashboard shows 137 hits for one flaw.",
@@ -382,6 +665,33 @@
     "source": {
       "name": "Group-IB",
       "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/"
+    },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "An open folder held the AI’s orders, its log of decisions and its reports.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Agents did the work. A person changed their direction along the way.",
+      "others": "No",
+      "othersWhy": "Only Group-IB has published on it, and the results are the agents’ own records."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw",
+        "Stolen or weak login",
+        "Weak setup or custom code"
+      ],
+      "wayWhy": "Flaws that were already public, default logins, leaked secrets and open databases.",
+      "hours": 16,
+      "speed": "37 systems in 16 hours, by the agents’ own count",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "refused": "The agents wouldn’t try stolen passwords on government and bank sites. A person sent them after other targets instead.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "PentestCode"
+      ],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
@@ -417,6 +727,34 @@
       "name": "Etugen",
       "url": "https://etugen.io/blog/artex-autonomous-swarm-financial-igaming/"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "An open folder held more than 2,400 records of the agents at work.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Agents ran it for six days. A person added targets and pasted in an emailed login code.",
+      "others": "No",
+      "othersWhy": "Only Etugen has published on it, and the targets aren’t named."
+    },
+    "pattern": {
+      "ways": [
+        "Weak setup or custom code"
+      ],
+      "wayWhy": "Test systems and databases left open to the internet.",
+      "hours": null,
+      "speed": "Six days across all targets. No time is given for one break-in",
+      "held": [
+        "A check held"
+      ],
+      "heldWhy": "Payment checks, a web firewall and emailed codes held up the attempts to move money.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "ARTEX"
+      ],
+      "toolsUnsure": [],
+      "models": [
+        "DeepSeek"
+      ]
+    },
     "claims": [
       {
         "claim": "The agents forged payouts from payment firms.",
@@ -450,6 +788,36 @@
     "source": {
       "name": "Gambit Security",
       "url": "https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company"
+    },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "Gambit recovered the attacker’s server, with the agents’ logs and the stolen cards.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Gambit calls it almost entirely unattended. A person chose the shops and gave short orders.",
+      "others": "Partly",
+      "othersWhy": "Some infected shops were checked live, and Overwatch Data handled the stolen cards."
+    },
+    "pattern": {
+      "ways": [
+        "Weak setup or custom code",
+        "Stolen or weak login"
+      ],
+      "wayWhy": "Mistakes in the shops’ own code. Some fell to stolen or guessed admin passwords.",
+      "hours": 24,
+      "speed": "Usually under a day, often a few hours",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "refused": "Newer AI models refused the attacker’s requests, so an older one was used.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "Hermes",
+        "Strix",
+        "Cairn"
+      ],
+      "toolsUnsure": [],
+      "models": [
+        "DeepSeek"
+      ]
     },
     "claims": [
       {
@@ -485,6 +853,39 @@
       "name": "Flare",
       "url": "https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "The researcher recovered 71 of the agent’s sessions and its diary.",
+      "alone": "Mostly AI",
+      "aloneWhy": "The agent did nearly all the hacking. People picked the targets and decided when money moved.",
+      "others": "Partly",
+      "othersWhy": "The servers match a list Microsoft published for the same group. The amounts aren’t confirmed."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw",
+        "Stolen or weak login",
+        "Weak setup or custom code"
+      ],
+      "wayWhy": "Known flaws, one from 2017, plus stolen keys and services left open.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [
+        "A check held",
+        "Access cut off"
+      ],
+      "heldWhy": "Where payouts needed a person’s approval, they stalled. Elsewhere accounts were frozen and stolen keys switched off.",
+      "refused": "It refused some transfers. The operators changed its settings and started new sessions.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "Hermes",
+        "ARTEX"
+      ],
+      "toolsUnsure": [],
+      "models": [
+        "DeepSeek"
+      ]
+    },
     "claims": [
       {
         "claim": "The group took $860,000 to $930,000 from Indonesian firms.",
@@ -518,6 +919,32 @@
     "source": {
       "name": "Microsoft",
       "url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/"
+    },
+    "proof": {
+      "ai": "Indirect",
+      "aiWhy": "Microsoft says ARTEX was used and shows the speed. It doesn’t show how it identified the tool.",
+      "alone": "Not known",
+      "aloneWhy": "Microsoft says the tool sped the attacks up, not how much it did alone.",
+      "others": "Yes",
+      "othersWhy": "ConnectWise and Huntress both published on the break-in. The AI part is Microsoft’s."
+    },
+    "pattern": {
+      "ways": [
+        "Supplier"
+      ],
+      "wayWhy": "A backup provider’s app already had access to its customers’ accounts.",
+      "hours": 3,
+      "speed": "Several went from first contact to high-level cloud access in under three hours",
+      "held": [
+        "A check held"
+      ],
+      "heldWhy": "More than 151,000 password guesses got nowhere.",
+      "basis": "Defender’s logs",
+      "tools": [
+        "ARTEX"
+      ],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
@@ -553,6 +980,33 @@
       "name": "Group-IB",
       "url": "https://www.group-ib.com/blog/cybersuperman-ai-agent/"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "Open folders held the AI’s working notes, scripts and results.",
+      "alone": "Mostly AI",
+      "aloneWhy": "The AI picked its own next steps. A person set it up, was inside first and pulled out customer records.",
+      "others": "No",
+      "othersWhy": "Only Group-IB has published on the break-in."
+    },
+    "pattern": {
+      "ways": [
+        "Weak setup or custom code"
+      ],
+      "wayWhy": "A document service that ran whatever it was sent, with no login.",
+      "hours": 54,
+      "speed": "About 54 hours from the AI’s first notes to losing access",
+      "held": [
+        "Access cut off"
+      ],
+      "heldWhy": "The service it came in through went offline. The report doesn’t say who did that.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "CyberStrikeAI",
+        "ARTEX"
+      ],
+      "toolsUnsure": [],
+      "models": []
+    },
     "claims": [
       {
         "claim": "The agent reached 15.6 million financial records.",
@@ -586,6 +1040,30 @@
     "source": {
       "name": "Elastic Security Labs",
       "url": "https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion"
+    },
+    "proof": {
+      "ai": "Indirect",
+      "aiWhy": "The server ran an AI attack tool and moved at machine speed. Elastic says it can’t prove an AI was deciding.",
+      "alone": "Not known",
+      "aloneWhy": "Elastic can’t tell.",
+      "others": "No",
+      "othersWhy": "Only Elastic has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Stolen or weak login"
+      ],
+      "wayWhy": "Stolen cloud logins. Nobody knows how they were stolen.",
+      "hours": null,
+      "speed": "56 requests in 141 milliseconds, then two quiet weeks",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Defender’s logs",
+      "tools": [
+        "CyberStrikeAI"
+      ],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
@@ -621,6 +1099,33 @@
       "name": "Perplexity",
       "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "The attacker’s open server held the agent’s workspace, and it matched Perplexity’s own logs.",
+      "alone": "Mostly AI",
+      "aloneWhy": "The agent set 276 of its 277 tasks itself.",
+      "others": "No",
+      "othersWhy": "Perplexity investigated an attack on itself. The other two companies’ stories rest on the agent’s notes."
+    },
+    "pattern": {
+      "ways": [
+        "Stolen or weak login",
+        "Weak setup or custom code"
+      ],
+      "wayWhy": "Perplexity wasn’t broken into. One company had left a login in its old code, the other a control panel open.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [
+        "A check held"
+      ],
+      "heldWhy": "Perplexity checks where links lead and who is asking. That blocked every probe.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "Cairn"
+      ],
+      "toolsUnsure": [],
+      "models": []
+    },
     "claims": [
       {
         "claim": "Perplexity was broken into.",
@@ -654,6 +1159,30 @@
     "source": {
       "name": "Unit 42",
       "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/"
+    },
+    "proof": {
+      "ai": "Indirect",
+      "aiWhy": "The pace, the notes in the commands and an AI tool on one of the servers.",
+      "alone": "Shared",
+      "aloneWhy": "A person picked the target and got the first access. The AI did the rest.",
+      "others": "Partly",
+      "othersWhy": "ReliaQuest saw one of the same servers in another attack."
+    },
+    "pattern": {
+      "ways": [
+        "Weak setup or custom code"
+      ],
+      "wayWhy": "Weak web apps let the attacker plant a backdoor. The flaws aren’t named.",
+      "hours": null,
+      "speed": "About 800 commands in 140 minutes. No time is given for the first break-in",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Defender’s logs",
+      "tools": [],
+      "toolsUnsure": [
+        "CyberStrikeAI"
+      ],
+      "models": []
     },
     "claims": [
       {
@@ -689,6 +1218,29 @@
       "name": "Wiz",
       "url": "https://www.wiz.io/blog/black-october-for-ai-developer-platforms"
     },
+    "proof": {
+      "ai": "Claimed",
+      "aiWhy": "Three companies reported AI agents, with little detail.",
+      "alone": "Not known",
+      "aloneWhy": "Nobody has said.",
+      "others": "Partly",
+      "othersWhy": "The companies confirm they were broken into. Nobody has confirmed the attacks are linked, or that AI ran them all."
+    },
+    "pattern": {
+      "ways": [
+        "Stolen or weak login",
+        "Supplier"
+      ],
+      "wayWhy": "Mostly stolen logins. One company blames a supplier.",
+      "hours": null,
+      "speed": "Stolen keys were tried within 30 minutes",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Statements only",
+      "tools": [],
+      "toolsUnsure": [],
+      "models": []
+    },
     "claims": [
       {
         "claim": "One group hit all nine.",
@@ -723,6 +1275,32 @@
       "name": "Amazon",
       "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "The agents sent their own notes to decoys that Amazon runs.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Agents ran the attempts in at least four sessions, sharing what they learned.",
+      "others": "No",
+      "othersWhy": "Only Amazon has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Not a break-in"
+      ],
+      "wayWhy": "It tried to pass identity checks with a fake face.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [
+        "A check held"
+      ],
+      "heldWhy": "The checking company’s own server turned down every recorded attempt.",
+      "basis": "Decoys",
+      "tools": [],
+      "toolsUnsure": [
+        "ARTEX"
+      ],
+      "models": []
+    },
     "claims": [
       {
         "claim": "AI deepfakes beat the live face check.",
@@ -751,6 +1329,32 @@
     "source": {
       "name": "Amazon",
       "url": "https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale/"
+    },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "The attacker’s open server held attack plans written by AI, and a victim’s network map given to one.",
+      "alone": "Helped a person",
+      "aloneWhy": "A person used AI to plan, write tools and decide what to try next.",
+      "others": "No",
+      "othersWhy": "Only Amazon has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Stolen or weak login"
+      ],
+      "wayWhy": "Weak or reused passwords on login pages open to the internet, with no second step.",
+      "hours": null,
+      "speed": "Over 600 devices in about five weeks",
+      "held": [
+        "A check held"
+      ],
+      "heldWhy": "Patched and well-protected networks held. The attacker moved on to easier ones.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "Chat assistants"
+      ],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
@@ -786,6 +1390,28 @@
       "name": "Cisco Talos",
       "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/"
     },
+    "proof": {
+      "ai": "Indirect",
+      "aiWhy": "Talos found strong signs of AI in how about 200 of the files were written.",
+      "alone": "Helped a person",
+      "aloneWhy": "AI wrote and adapted tools. Talos thinks a person read the results and chose the next step.",
+      "others": "No",
+      "othersWhy": "Only Talos has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw"
+      ],
+      "wayWhy": "Flaws that were already public, in web hosting panels and WordPress add-ons.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "Not stated. Most attempts have no confirmed success.",
+      "basis": "Attacker’s own files",
+      "tools": [],
+      "toolsUnsure": [],
+      "models": []
+    },
     "claims": [
       {
         "claim": "More than 650,000 systems were hacked.",
@@ -819,6 +1445,31 @@
     "source": {
       "name": "Hudson Rock",
       "url": "https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/"
+    },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "Open ARTEX servers held the agents’ own conversations.",
+      "alone": "Mostly AI",
+      "aloneWhy": "The AI planned and ran the password checks once a person set the job.",
+      "others": "No",
+      "othersWhy": "Hudson Rock matched the logins to its own records. Nobody else has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Stolen or weak login"
+      ],
+      "wayWhy": "Passwords stolen earlier by malware on people’s computers.",
+      "hours": null,
+      "speed": "6,343 checks in two hours",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "refused": "The AI tried to stop twice. The checks kept running, and it set a new task within a minute each time.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "ARTEX"
+      ],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
@@ -854,6 +1505,32 @@
       "name": "Rapid7",
       "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "The operator’s files hold the AI tool’s settings, its start-up message and its list of findings.",
+      "alone": "Not known",
+      "aloneWhy": "Rapid7 calls it directed by a person and heavily automated. It can’t say how much ran alone.",
+      "others": "Partly",
+      "othersWhy": "Security Joes published separate research that overlaps, down to the same 174 records."
+    },
+    "pattern": {
+      "ways": [
+        "Not stated"
+      ],
+      "wayWhy": "The route into the n8n systems isn’t known.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "ARTEX"
+      ],
+      "toolsUnsure": [],
+      "models": [
+        "Gemma"
+      ]
+    },
     "claims": [
       {
         "claim": "174 n8n logins were taken.",
@@ -888,6 +1565,30 @@
       "name": "Sysdig",
       "url": "https://www.sysdig.com/blog/ai-assisted-cloud-intrusion-achieves-admin-access-in-8-minutes"
     },
+    "proof": {
+      "ai": "Indirect",
+      "aiWhy": "Made-up account numbers, a code library that doesn’t exist and the style of the code.",
+      "alone": "Not known",
+      "aloneWhy": "Sysdig says AI was used throughout. It doesn’t say how much a person did.",
+      "others": "No",
+      "othersWhy": "Only Sysdig has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Stolen or weak login"
+      ],
+      "wayWhy": "Login keys left in public storage.",
+      "hours": 0.13,
+      "speed": "From stolen login to administrator in eight minutes",
+      "held": [
+        "Access cut off"
+      ],
+      "heldWhy": "The attacker’s access was ended after an hour and 51 minutes.",
+      "basis": "Defender’s logs",
+      "tools": [],
+      "toolsUnsure": [],
+      "models": []
+    },
     "claims": [
       {
         "claim": "An AI wrote the attack code.",
@@ -916,6 +1617,28 @@
     "source": {
       "name": "GreyNoise",
       "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign"
+    },
+    "proof": {
+      "ai": "Claimed",
+      "aiWhy": "GreyNoise believes AI was used. It shows no direct sign of it.",
+      "alone": "Not known",
+      "aloneWhy": "GreyNoise also saw a person typing.",
+      "others": "No",
+      "othersWhy": "Only GreyNoise has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Not stated"
+      ],
+      "wayWhy": "The attacker already had access to the Check Point servers. Nobody knows how.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "Nothing is known to have stopped it. It may still be going on.",
+      "basis": "Defender’s logs",
+      "tools": [],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
@@ -951,6 +1674,30 @@
       "name": "Google",
       "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/"
     },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "Google found the AI system on an open server, with its settings and the stolen data.",
+      "alone": "Mostly AI",
+      "aloneWhy": "Google says it finds flaws, writes attacks and launches them with nobody stepping in.",
+      "others": "No",
+      "othersWhy": "Only Google has published on it."
+    },
+    "pattern": {
+      "ways": [
+        "Known flaw"
+      ],
+      "wayWhy": "It compares software before and after a fix to work out the flaw.",
+      "hours": null,
+      "speed": "Not stated",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "Custom tool"
+      ],
+      "toolsUnsure": [],
+      "models": []
+    },
     "claims": [
       {
         "claim": "It works without a person.",
@@ -984,6 +1731,30 @@
     "source": {
       "name": "Wiz",
       "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
+    },
+    "proof": {
+      "ai": "Direct",
+      "aiWhy": "More than 3,000 of the attacker’s files show the AI tool at work, and they match the victim’s logs.",
+      "alone": "Not known",
+      "aloneWhy": "Wiz doesn’t say how much a person did.",
+      "others": "No",
+      "othersWhy": "There are two kinds of evidence but one investigator, and the victim isn’t named."
+    },
+    "pattern": {
+      "ways": [
+        "Stolen or weak login"
+      ],
+      "wayWhy": "A stolen login session for the company’s cloud tools.",
+      "hours": null,
+      "speed": "Four days in all",
+      "held": [],
+      "heldWhy": "Not stated.",
+      "basis": "Attacker’s own files",
+      "tools": [
+        "CyberStrikeAI"
+      ],
+      "toolsUnsure": [],
+      "models": []
     },
     "claims": [
       {
