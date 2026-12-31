@@ -445,3 +445,11 @@ body:has(.relive)>header,body:has(.relive)>footer,body:has(.relive)>.family,body
 #marks.flat .mark{position:static;opacity:1}
 #marks.flat .mark b,#marks.flat .mark span{transform:none;text-align:right;font-size:17px}
 @media(max-width:860px){#marks.flat{top:24%;gap:8px}#marks.flat .mark b,#marks.flat .mark span{font-size:14px}}
+
+pre{margin:8px 0 0;padding:14px 16px;overflow-x:auto;background:var(--bg);border:1px solid var(--border);border-radius:10px;font:500 14px/1.5 var(--mono);color:var(--text)}
+pre code{font:inherit;font-variant-ligatures:none;user-select:all;-webkit-user-select:all}
+.fact .s+pre{margin-top:-10px}
+.says{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.asks{margin-top:22px}
+.asks li{padding-left:16px;border-left:2px solid var(--border)}
+dd>code{font:500 14px var(--mono)}

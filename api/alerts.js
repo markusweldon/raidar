@@ -59,10 +59,11 @@ ${all.map((e) => `  <entry><id>${esc(e.id)}</id><title>${esc(e.title)}</title><l
 `;
 }
 
-async function latest() {
+/** The hourly list of new reports, or null if it can't be read. Nobody has reviewed these. */
+export async function latest() {
   try {
     const res = await fetch(FEED, { signal: AbortSignal.timeout(5000) });
-    const { items } = await res.json();
+    const { items } = /** @type {any} */ (await res.json());
     return Array.isArray(items) ? items : [];
   } catch {
     return null; // the reviewed attacks still go out

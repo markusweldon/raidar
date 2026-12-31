@@ -37,7 +37,25 @@ Real attacks run by AI agents, rebuilt minute by minute from what investigators 
 
 Nothing moves from the second row to the first by itself. If a report is unsure about something, Raidar says so too.
 
+## Ask it from your AI assistant
+
+Add `https://raidar.dev/mcp` as a remote MCP server. It only reads, and there is no sign-in. In Claude Code:
+
+```bash
+claude mcp add --transport http raidar https://raidar.dev/mcp
+```
+
+| Tool | What it answers |
+| --- | --- |
+| `check_software` | Do these attacks involve what I run, and what do I do first? |
+| `search_attacks` | Which attacks mention a country, industry, AI tool, product or CVE? |
+| `get_attack` | What was claimed, what is proven, what is unknown and how it unfolded |
+| `look_up_flaw` | Did an AI-driven attack use this CVE, and what did CVErdict say? |
+| `latest_reports` | What is new this hour? These are marked as not reviewed |
+
 ## Open data
+
+[Everything reviewed](https://raidar.dev/data) is free to download, with no key: [`raidar.json`](https://raidar.dev/data/v1/raidar.json) has it all, or take `attacks.json`, `software.json`, `flaws.json`, `replays.json` or `attacks.csv` from the same folder. Version 1 may gain fields, but none will be renamed or removed.
 
 The list of new reports is plain JSON, updated hourly, with no key needed:
 
@@ -83,4 +101,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-The code is [MIT](LICENSE). The linked reports belong to their publishers.
+The code and the data are [MIT](LICENSE). The linked reports belong to their publishers.

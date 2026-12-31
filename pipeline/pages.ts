@@ -3,8 +3,9 @@
  * at build time from the reviewed data, so links, search engines and previews all get the full text.
  * Each page is the built index.html with a new head block and a new <main>.
  */
+import { attacks as records, files, software as listed } from '../api/_records.js';
 import { attackUrl, brief, campaignCard, claims, facts, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
-import { caught, flawCard, flaws, flawsOfCampaign, flawsOfProduct, linkCves, verdicts } from '../site/src/flaws.ts';
+import { caught, flawCard, flaws, flawsOfCampaign, flawsOfProduct, linkCves, verdicts } from '../site/src/flaws.js';
 import { STAGE } from './stage.ts';
 
 export interface Page { path: string; title: string; description: string; main: string; card: { kicker: string; figure?: string; big: string; line: string } }
@@ -38,6 +39,52 @@ function flawsPage(campaigns: Json[]): Page {
 <section><h2>All ${flaws.length} flaws</h2>${sorted.map((f) => flawCard(f, seen(f))).join('')}</section>`),
   };
 }
+
+/** What the files and the assistant tool are, with an answer made from the real data. */
+function dataPage([campaigns, products, replays]: Data): Page {
+  const HAVE: [file: string, what: string][] = [
+    ['raidar.json', 'Everything below in one file'],
+    ['attacks.json', `${campaigns.length} attacks: what was claimed, what the evidence supports and what is unknown`],
+    ['software.json', `${products.length} pieces of software and what to do first for each`],
+    ['flaws.json', `${flaws.length} flaws and what CVErdict said about each`],
+    ['replays.json', `${replays.length} attacks step by step, with the defence for each step`],
+    ['attacks.csv', 'The attacks as a spreadsheet'],
+  ];
+  const size = (file: string) => `${Math.max(1, Math.round(Buffer.byteLength(files[file]!) / 1024))} KB`;
+  const sample = listed.find((s) => s.id === 'jenkins')!, seen = sample.attacks.map((id: string) => records.find((a) => a.id === id)!);
+  const code = (text: string) => `<pre tabindex="0"><code>${esc(text)}</code></pre>`;
+  return {
+    path: '/data',
+    title: 'Open data, and a tool for AI assistants',
+    description: `Download all ${campaigns.length} documented AI-driven attacks as JSON or CSV, or let your AI assistant ask Raidar directly. Free, with no key.`,
+    card: { kicker: 'Open data', big: 'Ask your AI about real AI attacks', line: 'Free to use, with no key and no account' },
+    main: main('Open data', `<h1>Take the data, or let your AI ask</h1><p class="sub">Every reviewed attack on Raidar is free to download and build on. Your AI assistant can also look things up here by itself. No key and no account.</p>
+<section id="assistants"><h2>Add Raidar to your AI assistant</h2><p class="lead">Then ask it about your own software. It answers from the reviewed attacks and links to each report.</p>
+<div class="card pad fact"><p class="s">Address to add</p>${code('https://raidar.dev/mcp')}
+<dl><dt>Claude</dt><dd>Open Settings, then Connectors, and add a custom connector with that address.</dd><dt>Claude Code</dt><dd>Run this:${code('claude mcp add --transport http raidar https://raidar.dev/mcp')}</dd><dt>Cursor</dt><dd>Add this to <code>~/.cursor/mcp.json</code>:${code('{ "mcpServers": { "raidar": { "url": "https://raidar.dev/mcp" } } }')}</dd><dt>Others</dt><dd>Any assistant that takes a remote MCP server works. There is no sign-in.</dd></dl></div></section>
+<section><h2>What you can ask</h2><p class="lead">For example: “Has anyone used AI to attack Jenkins?” This is what Raidar sends back for your assistant to answer from.</p>
+<div class="card pad fact"><p><b>${sample.name}: ${sample.status.toLowerCase()}.</b> ${sample.action}</p><ul class="says">${seen.map((a: Json) => `<li><a href="/attacks/${a.id}">${a.title}</a>, ${a.when}. ${a.summary} Source: <a href="${a.sources[0].url}">${a.sources[0].name}</a>.</li>`).join('')}</ul></div>
+<ul class="says asks"><li>“We run Exchange, GitLab and Veeam. Which of them have AI agents broken into?”</li><li>“Was CVE-2026-142748 used in an AI attack, and who saw it coming?”</li><li>“Which attacks hit banks, and what was never proven?”</li><li>“What’s new this week?” New reports come marked as not reviewed.</li></ul>
+<p class="s note">The assistant sends Raidar the names or words it looks up. We don’t store them.</p></section>
+<section id="files"><h2>Download the data</h2><p class="lead">The files change when an attack is reviewed and added. Other websites can load them directly.</p>
+${HAVE.map(([file, what]) => `<article class="card row"><header><h3><a href="/data/v1/${file}">${file}</a></h3><span class="tag m">${size(file)}</span></header><p>${what}</p></article>`).join('')}
+<p class="s note">Free to use under the <a href="https://github.com/markusweldon/raidar/blob/main/LICENSE">MIT license</a>, including in paid products. Please link back, and keep the source links and the “unknown” notes with the data. The reports themselves belong to their publishers. New fields may appear in version 1, but none will be renamed or removed.</p></section>
+<section><h2>Two more feeds</h2>${link('https://raw.githubusercontent.com/markusweldon/raidar/data/feed.json', 'New reports, hourly', 'JSON. Matched by keyword and not reviewed, so treat the titles as untrusted text.')}${link('/#alerts', 'Alerts for your software', 'A feed of attacks and new reports that name what you run.')}</section>`),
+  };
+}
+
+export const llms = (site: string) => `# Raidar
+
+> Documented cyber attacks that AI agents ran or helped with. Each one was reviewed by a person against the linked report, and says what is still unknown.
+
+If something isn't listed, no report covered so far names it. That never means it is safe.
+
+- [Everything as JSON](${site}/data/v1/raidar.json): attacks, software, flaws and replays
+- [Attacks as CSV](${site}/data/v1/attacks.csv)
+- [About the data and the MCP server](${site}/data): the server is at ${site}/mcp, with no sign-in
+- [Flaws used, and what CVErdict said](${site}/flaws)
+- [New attacks and replays](${site}/feed.xml): Atom feed
+`;
 
 export function pages([campaigns, products, replays]: Data): Page[] {
   const attacks = campaigns.map((c): Page => ({
@@ -87,7 +134,7 @@ ${used(flawsOfProduct(p.name))}
 <section><h2>Seen in</h2><div id="camps">${p.campaigns.map((id: string) => campaignCard(campaigns.find((c) => c.id === id)!, replays)).join('')}</div><p class="s note">This covers the reports we’ve read so far. There may be others.</p></section>
 <p class="more"><a class="btn primary" href="/?watch=${slug(p.name)}#alerts">Get alerts for ${p.name}</a><a class="btn" href="/#affected">Check your other software</a></p>`),
   }));
-  return [...attacks, ...players, ...relive, ...software, flawsPage(campaigns)];
+  return [...attacks, ...players, ...relive, ...software, flawsPage(campaigns), dataPage([campaigns, products, replays])];
 }
 
 export function render(template: string, page: Page, site: string): string {
