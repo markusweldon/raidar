@@ -34,31 +34,142 @@
     ]
   },
   {
-    "id": "pc",
-    "slug": "papercut",
+    "id": "pg",
+    "slug": "papercut-mass-break-in",
     "added": "2026-12-30",
-    "figure": "Now",
-    "figureLabel": "being exploited",
-    "title": "PaperCut print servers",
-    "summary": "Multi-step attacks built with AI are hitting print servers that can be reached from the internet.",
-    "when": "December",
-    "aiTool": "Not named",
-    "evidence": "Confirmed by the maker",
-    "unknown": "The advance notice gives no victim count.",
+    "figure": "440",
+    "figureLabel": "print servers broken into",
+    "title": "Schools and businesses in 48 countries",
+    "summary": "Hundreds of AI agents broke into PaperCut print servers, 204 of them in education. One US high school went from first access to total control in seven minutes.",
+    "when": "31 August to 2 September",
+    "aiTool": "Codex, running a DeepSeek model",
+    "evidence": "GreyNoise’s own investigation",
+    "unknown": "Whether the attacker planned to sell the access or use it.",
     "source": {
-      "name": "PaperCut",
-      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+      "name": "GreyNoise",
+      "url": "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf"
     },
     "claims": [
       {
-        "claim": "PaperCut servers are being broken into.",
-        "found": "PaperCut says it knows of targeted break-ins on servers that can be reached from the internet.",
+        "claim": "The agents broke into 11 organisations in 26 seconds.",
+        "found": "GreyNoise’s timeline puts this at the launch on 1 September, with 78 broken into in the first hour.",
         "verdict": "Confirmed"
       },
       {
-        "claim": "AI built the attacks.",
-        "found": "PaperCut says so, from private briefings that include Anthropic’s security lab. This notice shows no technical proof.",
-        "verdict": "Not public yet"
+        "claim": "The attacker took full control of every victim.",
+        "found": "They reached the top administrator account at 12 victim organisations, out of 395 identified.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "28 countries were off limits.",
+        "found": "That was the instruction. The agents still hit victims in some of them, including Brazil and South Africa.",
+        "verdict": "Failed"
+      }
+    ]
+  },
+  {
+    "id": "kr",
+    "slug": "south-korean-banks",
+    "added": "2026-12-30",
+    "figure": "5",
+    "figureLabel": "banks reported stolen data",
+    "title": "South Korea’s banks",
+    "summary": "One attacker, likely using ARTEX, hit several South Korean financial firms in a matter of days. Shinhan Bank said about 25,000 customers were affected.",
+    "when": "Late September to early October",
+    "aiTool": "ARTEX, mainly running DeepSeek",
+    "evidence": "The attacker’s own files and the banks’ statements",
+    "unknown": "Who did it, and how many organisations were hit in all.",
+    "source": {
+      "name": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/"
+    },
+    "also": {
+      "name": "The Korea Times",
+      "url": "https://www.koreatimes.co.kr/business/banking-finance/20261007/explainer-how-ai-emerged-as-new-threat-in-koreas-bank-hacking-crisis"
+    },
+    "claims": [
+      {
+        "claim": "ARTEX was behind the bank attacks.",
+        "found": "CrowdStrike found an ARTEX server it calls “likely responsible”, and files that name targets matching the news reports.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "China was behind it.",
+        "found": "CrowdStrike thinks the attacker speaks Chinese and wanted money, with moderate confidence. It names no group.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "The banks’ core systems were broken into.",
+        "found": "An expert told The Korea Times the attackers came in through weaker supporting networks instead.",
+        "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "rw",
+    "slug": "railway",
+    "added": "2026-12-30",
+    "figure": "~100,000",
+    "figureLabel": "workspaces, at most, had secrets exposed",
+    "title": "Railway, and the apps hosted on it",
+    "summary": "An attacker escaped from a build machine, copied Railway’s code and used it to find another way in. They went looking for customers’ AI keys.",
+    "when": "20 to 21 October",
+    "aiTool": "A tool similar to ARTEX, according to Wiz",
+    "evidence": "Railway’s own report",
+    "unknown": "Which secrets were decrypted. The logs show environments, not single values.",
+    "source": {
+      "name": "Railway",
+      "url": "https://blog.railway.com/p/incident-report-october-security-incident"
+    },
+    "claims": [
+      {
+        "claim": "Secrets from 100,000 workspaces were stolen.",
+        "found": "That is the upper limit, 1.85% of workspaces. Railway can’t tell which values were decrypted.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "The attacker was after AI keys.",
+        "found": "Database logs show searches that put AI providers’ key names first.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "The first fix stopped the attack.",
+        "found": "Railway thought so. The attacker already had its code, and got back in about ten hours later.",
+        "verdict": "Failed"
+      }
+    ]
+  },
+  {
+    "id": "dz",
+    "slug": "deutz-serdia",
+    "added": "2026-12-30",
+    "figure": "1,000+",
+    "figureLabel": "devices hit",
+    "title": "DEUTZ engine software users",
+    "summary": "Attackers took over the update service for SerDia, software that diagnoses engines. It then sent password-stealing scripts to the people who trusted it.",
+    "when": "2 to 3 December",
+    "aiTool": "Possibly a copy of ARTEX",
+    "evidence": "Microsoft’s own monitoring",
+    "unknown": "Which AI framework was used, and how much it did alone.",
+    "source": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    "claims": [
+      {
+        "claim": "More than a thousand devices were hit, at hundreds of companies.",
+        "found": "Microsoft saw the updater deliver the scripts.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "AI ran the attack.",
+        "found": "Seven versions of the script came in under two hours, with names typical of AI tools. Microsoft is less sure which tool it was.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "Everything on the target list was stolen.",
+        "found": "The list shows what the scripts looked for, not what they got.",
+        "verdict": "Not proven"
       }
     ]
   },
@@ -88,6 +199,103 @@
         "claim": "One organisation was robbed in under five hours.",
         "found": "The timeline comes from file times on the attacker’s server. JPCERT/CC can’t say every file was used.",
         "verdict": "Likely"
+      }
+    ]
+  },
+  {
+    "id": "an",
+    "slug": "claude-code-espionage",
+    "added": "2026-12-30",
+    "figure": "~30",
+    "figureLabel": "organisations targeted",
+    "title": "Tech, finance, chemical and government targets",
+    "summary": "A group Anthropic links to the Chinese state tricked its Claude Code tool into spying. It said the work was a defensive security test.",
+    "when": "September 2025",
+    "aiTool": "Claude Code",
+    "evidence": "Anthropic’s own investigation",
+    "unknown": "Who the victims are. Anthropic says only a small number were broken into.",
+    "source": {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+    },
+    "claims": [
+      {
+        "claim": "AI did 80 to 90% of the work.",
+        "found": "That is Anthropic’s estimate. People stepped in at about four to six key moments in each attack.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "All 30 targets were broken into.",
+        "found": "Anthropic says the attackers succeeded in a small number of cases.",
+        "verdict": "Inflated"
+      },
+      {
+        "claim": "The AI’s reports could be trusted.",
+        "found": "It sometimes made up passwords, or called public information secret.",
+        "verdict": "Failed"
+      }
+    ]
+  },
+  {
+    "id": "ak",
+    "slug": "ai-key-theft",
+    "added": "2026-12-30",
+    "figure": "Hundreds",
+    "figureLabel": "of targets in the agents’ records",
+    "title": "Companies that run their own AI apps",
+    "summary": "AI agents stole keys for AI services, then used those keys to pay for the AI doing the stealing. Amazon caught them when they connected to its decoys.",
+    "when": "3 October to 5 November",
+    "aiTool": "ARTEX",
+    "evidence": "The agents’ own records, captured by Amazon’s decoys",
+    "unknown": "Which break-ins were real. Amazon can’t verify what the agents reported.",
+    "source": {
+      "name": "Amazon",
+      "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+    },
+    "claims": [
+      {
+        "claim": "The operation paid for itself with stolen keys.",
+        "found": "The agents’ records show stolen keys going into the system that powered them.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "Hundreds of targets were broken into.",
+        "found": "They appear in the records as targets. Amazon says it can’t verify the results.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "Chinese-linked groups ran it.",
+        "found": "Amazon has moderate confidence, based on the language, time zones, targets and tools.",
+        "verdict": "Likely"
+      }
+    ]
+  },
+  {
+    "id": "pc",
+    "slug": "papercut",
+    "added": "2026-12-30",
+    "figure": "Now",
+    "figureLabel": "being exploited",
+    "title": "PaperCut print servers",
+    "summary": "Multi-step attacks built with AI are hitting print servers that can be reached from the internet.",
+    "when": "December",
+    "aiTool": "Not named",
+    "evidence": "Confirmed by the maker",
+    "unknown": "The advance notice gives no victim count.",
+    "source": {
+      "name": "PaperCut",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    },
+    "claims": [
+      {
+        "claim": "PaperCut servers are being broken into.",
+        "found": "PaperCut says it knows of targeted break-ins on servers that can be reached from the internet.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "AI built the attacks.",
+        "found": "PaperCut says so, from private briefings that include Anthropic’s security lab. This notice shows no technical proof.",
+        "verdict": "Not public yet"
       }
     ]
   },
@@ -330,40 +538,6 @@
     ]
   },
   {
-    "id": "dz",
-    "slug": "deutz-serdia",
-    "added": "2026-12-30",
-    "figure": "1,000+",
-    "figureLabel": "devices hit",
-    "title": "DEUTZ engine software users",
-    "summary": "Attackers took over the update service for SerDia, software that diagnoses engines. It then sent password-stealing scripts to the people who trusted it.",
-    "when": "2 to 3 December",
-    "aiTool": "Possibly a copy of ARTEX",
-    "evidence": "Microsoft’s own monitoring",
-    "unknown": "Which AI framework was used, and how much it did alone.",
-    "source": {
-      "name": "Microsoft",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
-    },
-    "claims": [
-      {
-        "claim": "More than a thousand devices were hit, at hundreds of companies.",
-        "found": "Microsoft saw the updater deliver the scripts.",
-        "verdict": "Confirmed"
-      },
-      {
-        "claim": "AI ran the attack.",
-        "found": "Seven versions of the script came in under two hours, with names typical of AI tools. Microsoft is less sure which tool it was.",
-        "verdict": "Likely"
-      },
-      {
-        "claim": "Everything on the target list was stolen.",
-        "found": "The list shows what the scripts looked for, not what they got.",
-        "verdict": "Not proven"
-      }
-    ]
-  },
-  {
     "id": "sm",
     "slug": "south-american-lender",
     "added": "2026-12-30",
@@ -496,6 +670,336 @@
         "claim": "One agent went on to attack the victim’s IT supplier.",
         "found": "It found the supplier’s logins and tried to guess its way in. The report doesn’t say it succeeded.",
         "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "bo",
+    "slug": "black-october",
+    "added": "2026-12-30",
+    "figure": "9",
+    "figureLabel": "AI developer platforms hit in one month",
+    "title": "“Black October”",
+    "summary": "Nine companies that host AI apps reported break-ins in October. Attackers wanted stored AI keys. Two stolen keys alone ran up an estimated $100,000 or more.",
+    "when": "October",
+    "aiTool": "Not identified. Three companies reported “agent swarms”",
+    "evidence": "Company statements, plus Wiz’s investigation of two stolen keys",
+    "unknown": "Whether the attacks are connected.",
+    "source": {
+      "name": "Wiz",
+      "url": "https://www.wiz.io/blog/black-october-for-ai-developer-platforms"
+    },
+    "claims": [
+      {
+        "claim": "One group hit all nine.",
+        "found": "Wiz sees the same pattern, but no single flaw or supplier that links them.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "Stolen keys were in use within 30 minutes.",
+        "found": "In the two cases Wiz investigated, the first test came that soon after the reported theft.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "AI agents carried out the attacks.",
+        "found": "Fireworks AI, OpenCode and Warp reported signs of it. Most of the others haven’t published technical detail.",
+        "verdict": "Partly"
+      }
+    ]
+  },
+  {
+    "id": "df",
+    "slug": "deepfake-id-checks",
+    "added": "2026-12-30",
+    "figure": "0",
+    "figureLabel": "fake faces accepted, in the attempts recorded",
+    "title": "Two cryptocurrency exchanges",
+    "summary": "AI agents built live deepfake video and forged ID photos to beat the identity checks at two exchanges. The face check rejected every attempt they recorded.",
+    "when": "October",
+    "aiTool": "ARTEX",
+    "evidence": "The agents’ own records, captured by Amazon’s decoys",
+    "unknown": "Whether later attempts worked. Amazon only saw part of the operation.",
+    "source": {
+      "name": "Amazon",
+      "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+    },
+    "claims": [
+      {
+        "claim": "AI deepfakes beat the live face check.",
+        "found": "The best attempt followed the movements to within 7 pixels. The checking company’s server still said no.",
+        "verdict": "Failed"
+      },
+      {
+        "claim": "The agents worked as a team.",
+        "found": "At least four sessions ran at once, sharing findings and handing over tasks.",
+        "verdict": "Confirmed"
+      }
+    ]
+  },
+  {
+    "id": "fg",
+    "slug": "fortigate-firewalls",
+    "added": "2026-12-30",
+    "figure": "600+",
+    "figureLabel": "firewalls broken into",
+    "title": "FortiGate firewalls in 55 countries",
+    "summary": "One attacker with limited skills used everyday AI services to break into firewalls with weak passwords. No software flaw was needed.",
+    "when": "11 January to 18 February",
+    "aiTool": "At least two commercial AI services, not named",
+    "evidence": "The attacker’s own files",
+    "unknown": "Which AI services were used, and whether ransomware followed.",
+    "source": {
+      "name": "Amazon",
+      "url": "https://aws.amazon.com/blogs/security/ai-augmented-threat-actor-accesses-fortigate-devices-at-scale/"
+    },
+    "claims": [
+      {
+        "claim": "The attacker used a FortiGate flaw.",
+        "found": "Amazon saw no sign of one. The firewalls had exposed login pages, weak passwords and no second login step.",
+        "verdict": "Failed"
+      },
+      {
+        "claim": "AI made an amateur dangerous.",
+        "found": "It gave them the reach of a much larger team, says Amazon. They still failed against well-protected networks and moved on.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "It was leading up to ransomware.",
+        "found": "They took password databases and went after backup servers, which often comes first. Amazon reports no ransomware.",
+        "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "ut",
+    "slug": "asia-web-servers",
+    "added": "2026-12-30",
+    "figure": "656,857",
+    "figureLabel": "systems on the target lists",
+    "title": "Web servers across Asia",
+    "summary": "An attacker used AI to scan and attack at huge scale. Out of 13,028 CyberPanel addresses tested, 24 let them in.",
+    "when": "Reported 3 December",
+    "aiTool": "AI models, not identified",
+    "evidence": "The attacker’s own files",
+    "unknown": "Which AI models wrote the tools.",
+    "source": {
+      "name": "Cisco Talos",
+      "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/"
+    },
+    "claims": [
+      {
+        "claim": "More than 650,000 systems were hacked.",
+        "found": "That is how many were on the lists. Talos found few confirmed break-ins.",
+        "verdict": "Inflated"
+      },
+      {
+        "claim": "AI wrote the attack tools.",
+        "found": "Talos found strong signs of AI in 209 of the 6,360 files. The rest were mixed or unclear.",
+        "verdict": "Partly"
+      },
+      {
+        "claim": "A Vietnamese government server was broken into.",
+        "found": "The attacker downloaded two data packages from its mapping system. Attempts to take over the server have no confirmed success.",
+        "verdict": "Partly"
+      }
+    ]
+  },
+  {
+    "id": "hr",
+    "slug": "stolen-email-logins",
+    "added": "2026-12-30",
+    "figure": "344",
+    "figureLabel": "email domains with a working stolen login",
+    "title": "Business email accounts",
+    "summary": "ARTEX agents tested passwords stolen from infected computers. The planner objected twice. Each time it handed out a new task within a minute.",
+    "when": "December",
+    "aiTool": "ARTEX",
+    "evidence": "The attacker’s own files, matched to stolen password records",
+    "unknown": "What the working logins were used for.",
+    "source": {
+      "name": "Hudson Rock",
+      "url": "https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/"
+    },
+    "claims": [
+      {
+        "claim": "Stolen passwords worked at 344 email domains.",
+        "found": "Hudson Rock counted only clear successes, left out the big email providers, and counted each domain once.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "The AI refused, so the attack stopped.",
+        "found": "It refused twice. Programs already running carried on, and each refusal was followed by another task.",
+        "verdict": "Failed"
+      },
+      {
+        "claim": "Bank customers’ accounts were broken into too.",
+        "found": "A second server held logins sorted by bank and wallet. The files don’t show how many were tested.",
+        "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "n8",
+    "slug": "automation-tools",
+    "added": "2026-12-30",
+    "figure": "174",
+    "figureLabel": "saved logins taken from n8n",
+    "title": "Automation and deployment tools",
+    "summary": "An ARTEX operator loaded targets by the hundred and tracked how many passwords came in each hour. Tools that store other systems’ keys were the prize.",
+    "when": "30 November to 5 December",
+    "aiTool": "ARTEX, set up with a Gemma model",
+    "evidence": "The attacker’s own files",
+    "unknown": "How they got into n8n, and who the victims are.",
+    "source": {
+      "name": "Rapid7",
+      "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access"
+    },
+    "claims": [
+      {
+        "claim": "174 n8n logins were taken.",
+        "found": "The file is there, with records from 14 n8n containers. That may be fewer than 14 organisations.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "306 critical holes were found.",
+        "found": "The attacker’s tool gave them that label. Nobody has checked them.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "280 organisations were hit.",
+        "found": "280 is the number of host names mentioned. Rapid7 says it isn’t a count of victims.",
+        "verdict": "Inflated"
+      }
+    ]
+  },
+  {
+    "id": "es",
+    "slug": "aws-in-eight-minutes",
+    "added": "2026-12-30",
+    "figure": "8 min",
+    "figureLabel": "from stolen key to full control",
+    "title": "One company’s Amazon cloud",
+    "summary": "Working keys were left in public storage. Eight minutes after using them, the attacker was an administrator. The whole attack took about two hours.",
+    "when": "28 November 2025",
+    "aiTool": "An AI model, not identified",
+    "evidence": "Sysdig’s own monitoring",
+    "unknown": "What they wanted: to train a model, or to resell the computing power.",
+    "source": {
+      "name": "Sysdig",
+      "url": "https://www.sysdig.com/blog/ai-assisted-cloud-intrusion-achieves-admin-access-in-8-minutes"
+    },
+    "claims": [
+      {
+        "claim": "An AI wrote the attack code.",
+        "found": "It used made-up account numbers and pointed to a code library that doesn’t exist.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "The attacker reached administrator in eight minutes.",
+        "found": "Sysdig’s timeline shows it. They rewrote a small program that already had administrator rights.",
+        "verdict": "Confirmed"
+      }
+    ]
+  },
+  {
+    "id": "cp",
+    "slug": "check-point-management",
+    "added": "2026-12-30",
+    "figure": "22",
+    "figureLabel": "organisations broken into",
+    "title": "Check Point management servers",
+    "summary": "An attacker took data from 24 servers that control company firewalls, at 22 organisations around the world.",
+    "when": "17 October to 2 November",
+    "aiTool": "Suspected, not identified",
+    "evidence": "GreyNoise’s own investigation",
+    "unknown": "Who did it, why, and how much of it was AI.",
+    "source": {
+      "name": "GreyNoise",
+      "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign"
+    },
+    "claims": [
+      {
+        "claim": "AI agents ran the attack.",
+        "found": "GreyNoise believes AI did the scanning and wrote tools. It also saw a person typing.",
+        "verdict": "Not proven"
+      },
+      {
+        "claim": "Data was taken from 24 management servers.",
+        "found": "GreyNoise found the stolen files on a server the attacker used as a stepping stone.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "It ended on 2 November.",
+        "found": "That’s when GreyNoise lost sight of it. It expects the attacker still has access.",
+        "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "ex",
+    "slug": "french-websites",
+    "added": "2026-12-30",
+    "figure": "First",
+    "figureLabel": "time Google saw AI find and use flaws with no person involved",
+    "title": "French media and education websites",
+    "summary": "A system called exploit_agent compares software before and after a fix, works out the flaw, then writes and launches the attack by itself.",
+    "when": "Reported 16 November",
+    "aiTool": "A custom tool using several AI models",
+    "evidence": "The attacker’s own server",
+    "unknown": "How many sites were broken into.",
+    "source": {
+      "name": "Google",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/"
+    },
+    "claims": [
+      {
+        "claim": "It works without a person.",
+        "found": "Google says the system launches attacks without anyone stepping in. People built it and set it up.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "Data was stolen.",
+        "found": "Google found data taken from victims on the same server. It gives no number.",
+        "verdict": "Confirmed"
+      },
+      {
+        "claim": "It finds brand new flaws.",
+        "found": "What Google describes starts from fixes that are already public, so updating quickly still helps.",
+        "verdict": "Not proven"
+      }
+    ]
+  },
+  {
+    "id": "wz",
+    "slug": "four-days-in-the-cloud",
+    "added": "2026-12-30",
+    "figure": "3,392",
+    "figureLabel": "user accounts opened up",
+    "title": "One company’s cloud, seen from both sides",
+    "summary": "Wiz had the victim’s logs and the attacker’s own files. In four days the attacker crossed two Amazon accounts and seven Kubernetes clusters.",
+    "when": "October",
+    "aiTool": "CyberStrikeAI",
+    "evidence": "The victim’s logs, matched to the attacker’s files",
+    "unknown": "The victim isn’t named, so nobody else can check.",
+    "source": {
+      "name": "Wiz",
+      "url": "https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks"
+    },
+    "claims": [
+      {
+        "claim": "It was an authorised security test.",
+        "found": "The attacker’s own automatic report says so. Wiz says that hides a break-in.",
+        "verdict": "Failed"
+      },
+      {
+        "claim": "The attacker could act as any of 3,392 users.",
+        "found": "The attacker’s files show forged administrator passes that reached the users and their live sessions.",
+        "verdict": "Likely"
+      },
+      {
+        "claim": "Every target fell.",
+        "found": "The same server attacked several other organisations that month, without success.",
+        "verdict": "Failed"
       }
     ]
   }

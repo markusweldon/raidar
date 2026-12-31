@@ -40,5 +40,9 @@ if ($('field')) {
   // Everything the beam reveals is a real time and file name from JPCERT/CC's evidence list.
   radar(campaigns, japan.evidence.items.map((e) => `${e.label} ${e.what.split(',')[0]}`));
   feed();
+  // Shortened only once scripts run, so everything is there without them.
+  $('camps').classList.add('few');
+  $('all').hidden = false;
+  $('all').onclick = () => { $('camps').classList.remove('few'); $('all').hidden = true; };
 }
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

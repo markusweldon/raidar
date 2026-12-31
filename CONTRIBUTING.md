@@ -12,7 +12,8 @@
 
 1. Add it to [`data/campaigns.json`](data/campaigns.json).
 2. If it involves software people can check for, add that to [`data/products.json`](data/products.json) with the first thing to do. List any other names headlines use for it under `names`, so alerts can match them.
-3. Run `npm run validate` and `npm test`.
+3. If the report names a CVE, add it to [`data/flaws.json`](data/flaws.json) and run `npm run verdicts`. That copies what CVErdict says into `data/verdicts.json`, so don't edit that file by hand.
+4. Run `npm run validate` and `npm test`.
 
 Its page, preview image, sitemap entry and feed entry are made for you. `slug` is its web address, so don't change it later. `added` is the date it goes on Raidar.
 

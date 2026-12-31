@@ -1,0 +1,203 @@
+[
+  {
+    "id": "CVE-2026-142748",
+    "product": "Microsoft IIS",
+    "campaigns": [
+      "us",
+      "jp"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2021-34473",
+    "product": "Microsoft Exchange",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2024-23897",
+    "product": "Jenkins",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2026-19478",
+    "product": "GitLab",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2024-24919",
+    "product": "Check Point gateways",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2025-68645",
+    "product": "Zimbra",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2026-109618",
+    "product": "PHP",
+    "campaigns": [
+      "cc"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2022-1388",
+    "product": "F5 BIG-IP",
+    "campaigns": [
+      "hu"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2026-12795",
+    "product": "LiteLLM",
+    "campaigns": [
+      "hu"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2026-81578",
+    "product": "PaperCut",
+    "campaigns": [
+      "pg"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2026-82078",
+    "product": "PaperCut",
+    "campaigns": [
+      "pg"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2024-4577",
+    "product": "PHP",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2024-28000",
+    "product": "LiteSpeed Cache",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2024-51567",
+    "product": "CyberPanel",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2026-41940",
+    "product": "cPanel and WHM",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2019-15107",
+    "product": "Webmin",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2023-27532",
+    "product": "Veeam Backup",
+    "campaigns": [
+      "fg"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2024-40711",
+    "product": "Veeam Backup",
+    "campaigns": [
+      "fg"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2021-42278",
+    "product": "Windows domain controllers",
+    "campaigns": [
+      "pg"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2026-16232",
+    "product": "Check Point management servers",
+    "campaigns": [
+      "cp"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2026-61500",
+    "product": "Rejetto HFS",
+    "campaigns": [
+      "cp"
+    ],
+    "status": "Exploited"
+  },
+  {
+    "id": "CVE-2025-5777",
+    "product": "Citrix NetScaler",
+    "campaigns": [
+      "cp"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2024-21893",
+    "product": "Ivanti Connect Secure",
+    "campaigns": [
+      "cp"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2025-3248",
+    "product": "Langflow",
+    "campaigns": [
+      "ak"
+    ],
+    "status": "Tried"
+  },
+  {
+    "id": "CVE-2026-28797",
+    "product": "RAGFlow",
+    "campaigns": [
+      "ak"
+    ],
+    "status": "Tried"
+  }
+]

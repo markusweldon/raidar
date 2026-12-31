@@ -28,7 +28,7 @@ test('every product and campaign pair gives one alert, and the link leads to its
 test('new reports match a product by its other names, and are marked as not reviewed', () => {
   const found = entries(['microsoft-iis'], [report('AI agents exploit IIS servers'), report('AI attacks on banks')]).filter((e) => e.title.startsWith('Not reviewed: '));
   assert.deepEqual(found.map((e) => e.title), ['Not reviewed: AI agents exploit IIS servers']);
-  assert.equal(entries(['fortinet'], [report('AI attack on Fortinet', 'javascript:alert(1)')]).length, 0);
+  assert.equal(entries(['made-up-app'], [report('AI attack on Made-up App', 'javascript:alert(1)')]).length, 0);
 });
 
 test('titles from other sites cannot break the feed', () => {
