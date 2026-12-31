@@ -7,7 +7,6 @@
     ],
     "status": "Exploited",
     "action": "Install the 8 December .NET Framework update. Then look for .aspx files you didn’t make and rotate your ASP.NET machine keys.",
-    "cve": "CVE-2026-142748",
     "searchTerms": [
       "iis",
       "asp.net",
@@ -24,7 +23,8 @@
   {
     "name": "PaperCut",
     "campaigns": [
-      "pc"
+      "pc",
+      "pg"
     ],
     "status": "Exploited",
     "action": "Update to 26.0.8 or 25.0.15. Until then, block access from the internet.",
@@ -39,7 +39,6 @@
     ],
     "status": "Exploited",
     "action": "Install the updates. The agents got in through a flaw fixed in 2021.",
-    "cve": "CVE-2021-34473",
     "searchTerms": [
       "email",
       "mail",
@@ -70,11 +69,11 @@
   {
     "name": "Jenkins",
     "campaigns": [
-      "cc"
+      "cc",
+      "wz"
     ],
     "status": "Exploited",
     "action": "Update it and put it behind a VPN. The agents used it to read private files.",
-    "cve": "CVE-2024-23897",
     "searchTerms": [
       "ci"
     ]
@@ -86,7 +85,6 @@
     ],
     "status": "Exploited",
     "action": "Update self-hosted servers, and remove passwords and keys from public projects.",
-    "cve": "CVE-2026-19478",
     "searchTerms": [
       "git"
     ]
@@ -98,7 +96,6 @@
     ],
     "status": "Exploited",
     "action": "Install the fix and change local passwords. The agents read password hashes.",
-    "cve": "CVE-2024-24919",
     "searchTerms": [
       "vpn",
       "firewall"
@@ -116,7 +113,6 @@
     ],
     "status": "Exploited",
     "action": "Update it. The agents used this flaw on four mail servers.",
-    "cve": "CVE-2025-68645",
     "searchTerms": [
       "email",
       "mail"
@@ -139,11 +135,11 @@
   {
     "name": "PHP",
     "campaigns": [
-      "cc"
+      "cc",
+      "ut"
     ],
-    "status": "Tried",
-    "action": "Update PHP. The same operator tried this flaw afterwards; nobody knows if it worked.",
-    "cve": "CVE-2026-109618",
+    "status": "Exploited",
+    "action": "Update PHP. One attacker ran code on 18 Windows servers through a flaw fixed in 2024.",
     "searchTerms": [
       "wordpress",
       "web"
@@ -156,7 +152,6 @@
     ],
     "status": "Tried",
     "action": "Check that you have the 2022 fix. An attack script was found, but no sign that it worked.",
-    "cve": "CVE-2022-1388",
     "searchTerms": [
       "load",
       "balancer"
@@ -168,11 +163,11 @@
   {
     "name": "LiteLLM",
     "campaigns": [
-      "hu"
+      "hu",
+      "ak"
     ],
     "status": "Tried",
-    "action": "Update it and turn off the SSO debug pages. A probe script was found, with no result saved.",
-    "cve": "CVE-2026-12795",
+    "action": "Update it, change the default master key and turn off the SSO debug pages. Agents have looked for all three.",
     "searchTerms": [
       "ai",
       "proxy",
@@ -210,6 +205,497 @@
     ],
     "names": [
       "ConnectWise"
+    ]
+  },
+  {
+    "name": "FortiGate",
+    "campaigns": [
+      "fg"
+    ],
+    "status": "Admin access gained",
+    "action": "Take the admin page off the internet, set strong passwords and turn on two-step login. No flaw was needed.",
+    "searchTerms": [
+      "fortinet",
+      "firewall",
+      "vpn"
+    ],
+    "names": [
+      "Fortinet"
+    ]
+  },
+  {
+    "name": "Amazon Web Services",
+    "campaigns": [
+      "es",
+      "aw",
+      "wz"
+    ],
+    "status": "Access gained",
+    "action": "Replace long-lived access keys with temporary ones, and check that no storage bucket is public.",
+    "searchTerms": [
+      "aws",
+      "cloud",
+      "bedrock",
+      "s3",
+      "lambda"
+    ],
+    "names": [
+      "AWS"
+    ]
+  },
+  {
+    "name": "WordPress",
+    "campaigns": [
+      "ut",
+      "ex"
+    ],
+    "status": "Tried",
+    "action": "Update WordPress and every plugin, and remove the ones you don’t use.",
+    "searchTerms": [
+      "web",
+      "php",
+      "plugin",
+      "blog"
+    ]
+  },
+  {
+    "name": "LiteSpeed Cache",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Tried",
+    "action": "Update the plugin. Versions up to 6.3.0.1 have the flaw the scripts try to use.",
+    "searchTerms": [
+      "wordpress",
+      "plugin"
+    ]
+  },
+  {
+    "name": "CyberPanel",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Exploited",
+    "action": "Update it and close port 8090 to the internet. Of 13,028 addresses tested, 24 ran the attacker’s commands.",
+    "searchTerms": [
+      "hosting",
+      "control",
+      "panel"
+    ]
+  },
+  {
+    "name": "cPanel and WHM",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Exploited",
+    "action": "Install the update, then check for password changes and sessions you don’t recognise.",
+    "searchTerms": [
+      "hosting",
+      "control",
+      "panel"
+    ],
+    "names": [
+      "cPanel",
+      "WHM"
+    ]
+  },
+  {
+    "name": "ThinkPHP",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Exploited",
+    "action": "Update it. Old flaws let the attacker run code on some sites.",
+    "searchTerms": [
+      "php",
+      "framework",
+      "web"
+    ]
+  },
+  {
+    "name": "Drupal",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Exploited",
+    "action": "Update it. Old flaws let the attacker run code on some sites.",
+    "searchTerms": [
+      "cms",
+      "web",
+      "php"
+    ]
+  },
+  {
+    "name": "Redis",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Access gained",
+    "action": "Set a password and keep it off the internet. The attacker found many with no login.",
+    "searchTerms": [
+      "database",
+      "cache"
+    ]
+  },
+  {
+    "name": "ArcGIS",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Tried",
+    "action": "Check what your portal shares publicly. Downloaded packages gave away user names and internal addresses.",
+    "searchTerms": [
+      "esri",
+      "maps",
+      "gis"
+    ]
+  },
+  {
+    "name": "Webmin",
+    "campaigns": [
+      "ut"
+    ],
+    "status": "Tried",
+    "action": "Update it and keep its login page off the internet.",
+    "searchTerms": [
+      "hosting",
+      "linux",
+      "admin"
+    ]
+  },
+  {
+    "name": "Veeam Backup",
+    "campaigns": [
+      "fg"
+    ],
+    "status": "Tried",
+    "action": "Update it, and keep backup servers away from everyday logins.",
+    "searchTerms": [
+      "backup",
+      "replication"
+    ],
+    "names": [
+      "Veeam"
+    ]
+  },
+  {
+    "name": "Windows domain controllers",
+    "campaigns": [
+      "pg"
+    ],
+    "status": "Exploited",
+    "action": "Install the November 2021 updates if any controller missed them, and don’t run other software there.",
+    "searchTerms": [
+      "active",
+      "directory",
+      "windows",
+      "server"
+    ],
+    "names": [
+      "Active Directory"
+    ]
+  },
+  {
+    "name": "Check Point management servers",
+    "campaigns": [
+      "cp"
+    ],
+    "status": "Exploited",
+    "action": "Install the fix, then look for logins, keys and scripts you didn’t add.",
+    "searchTerms": [
+      "firewall",
+      "smartconsole"
+    ],
+    "names": [
+      "Check Point Security Management",
+      "SmartConsole"
+    ]
+  },
+  {
+    "name": "Rejetto HFS",
+    "campaigns": [
+      "cp"
+    ],
+    "status": "Exploited",
+    "action": "Update to 3.2.1 or later. The attacker used one as a stepping stone.",
+    "searchTerms": [
+      "file",
+      "server"
+    ],
+    "names": [
+      "HFS"
+    ]
+  },
+  {
+    "name": "Citrix NetScaler",
+    "campaigns": [
+      "cp"
+    ],
+    "status": "Tried",
+    "action": "Check that you have the 2025 fix, then end every open session.",
+    "searchTerms": [
+      "vpn",
+      "gateway",
+      "citrix"
+    ],
+    "names": [
+      "NetScaler"
+    ]
+  },
+  {
+    "name": "Ivanti Connect Secure",
+    "campaigns": [
+      "cp"
+    ],
+    "status": "Tried",
+    "action": "Check that you have the 2024 fix.",
+    "searchTerms": [
+      "vpn",
+      "gateway"
+    ],
+    "names": [
+      "Ivanti"
+    ]
+  },
+  {
+    "name": "Kubernetes",
+    "campaigns": [
+      "wz"
+    ],
+    "status": "Access gained",
+    "action": "Stop apps from creating privileged pods, and check for cluster administrators you didn’t add.",
+    "searchTerms": [
+      "containers",
+      "eks",
+      "k8s"
+    ]
+  },
+  {
+    "name": "GitHub Actions",
+    "campaigns": [
+      "wz"
+    ],
+    "status": "Access gained",
+    "action": "Limit which branches can reach cloud accounts, and replace the secrets stored there.",
+    "searchTerms": [
+      "ci",
+      "github"
+    ]
+  },
+  {
+    "name": "Docker",
+    "campaigns": [
+      "n8"
+    ],
+    "status": "Tried",
+    "action": "Never expose the Docker API or socket to the internet or to apps that don’t need it.",
+    "searchTerms": [
+      "containers"
+    ]
+  },
+  {
+    "name": "n8n",
+    "campaigns": [
+      "n8"
+    ],
+    "status": "Access gained",
+    "action": "Replace every login saved in it, not just the n8n password. Then keep it off the internet.",
+    "searchTerms": [
+      "automation",
+      "workflow"
+    ]
+  },
+  {
+    "name": "Coolify",
+    "campaigns": [
+      "n8"
+    ],
+    "status": "Tried",
+    "action": "Turn off open registration and keep the dashboard off the internet.",
+    "searchTerms": [
+      "hosting",
+      "deployment"
+    ]
+  },
+  {
+    "name": "Railway",
+    "campaigns": [
+      "rw",
+      "bo"
+    ],
+    "status": "Breached",
+    "action": "Replace every key and password you kept there before 22 October 2026.",
+    "searchTerms": [
+      "hosting",
+      "cloud",
+      "platform"
+    ]
+  },
+  {
+    "name": "Fireworks AI",
+    "campaigns": [
+      "bo"
+    ],
+    "status": "Breached",
+    "action": "Replace any keys you kept there during October 2026, and check your AI bills.",
+    "searchTerms": [
+      "ai",
+      "platform"
+    ]
+  },
+  {
+    "name": "Zeabur",
+    "campaigns": [
+      "bo"
+    ],
+    "status": "Breached",
+    "action": "Replace any keys you kept there during October 2026, and check your AI bills.",
+    "searchTerms": [
+      "hosting",
+      "platform"
+    ]
+  },
+  {
+    "name": "Lightning AI",
+    "campaigns": [
+      "bo"
+    ],
+    "status": "Breached",
+    "action": "Replace any keys you kept there during October 2026, and check your AI bills.",
+    "searchTerms": [
+      "ai",
+      "platform"
+    ]
+  },
+  {
+    "name": "Northflank",
+    "campaigns": [
+      "bo"
+    ],
+    "status": "Breached",
+    "action": "Replace any keys you kept there during October 2026, and check your AI bills.",
+    "searchTerms": [
+      "hosting",
+      "platform"
+    ]
+  },
+  {
+    "name": "Warp",
+    "campaigns": [
+      "bo"
+    ],
+    "status": "Breached",
+    "action": "Replace any keys you kept there during October 2026, and check your AI bills.",
+    "searchTerms": [
+      "terminal"
+    ]
+  },
+  {
+    "name": "OpenCode",
+    "campaigns": [
+      "bo"
+    ],
+    "status": "Breached",
+    "action": "Replace any keys you kept there during October 2026, and check your AI bills.",
+    "searchTerms": [
+      "ai",
+      "coding"
+    ]
+  },
+  {
+    "name": "Langflow",
+    "campaigns": [
+      "ak"
+    ],
+    "status": "Tried",
+    "action": "Update to 1.3.0 or later and turn on logins.",
+    "searchTerms": [
+      "ai",
+      "workflow"
+    ]
+  },
+  {
+    "name": "RAGFlow",
+    "campaigns": [
+      "ak"
+    ],
+    "status": "Tried",
+    "action": "Update it and keep it off the internet.",
+    "searchTerms": [
+      "ai",
+      "search"
+    ]
+  },
+  {
+    "name": "Dify",
+    "campaigns": [
+      "ak"
+    ],
+    "status": "Tried",
+    "action": "Finish the setup so nobody else can claim it, and keep it off the internet.",
+    "searchTerms": [
+      "ai",
+      "apps"
+    ]
+  },
+  {
+    "name": "One API",
+    "campaigns": [
+      "ak"
+    ],
+    "status": "Tried",
+    "action": "Update it, change the default password and replace the AI keys it holds.",
+    "searchTerms": [
+      "ai",
+      "gateway",
+      "new-api",
+      "llm"
+    ],
+    "names": [
+      "New API"
+    ]
+  },
+  {
+    "name": "Open WebUI",
+    "campaigns": [
+      "ak",
+      "hu"
+    ],
+    "status": "Tried",
+    "action": "Turn on logins and keep it off the internet.",
+    "searchTerms": [
+      "ai",
+      "chat"
+    ]
+  },
+  {
+    "name": "Ollama",
+    "campaigns": [
+      "ak"
+    ],
+    "status": "Tried",
+    "action": "Don’t expose it to the internet. Attackers look for open ones and use them for free.",
+    "searchTerms": [
+      "ai",
+      "llm",
+      "local"
+    ]
+  },
+  {
+    "name": "Microsoft 365",
+    "campaigns": [
+      "cb"
+    ],
+    "status": "Access gained",
+    "action": "Look for app logins and administrator roles you didn’t add, and remove apps you no longer use.",
+    "searchTerms": [
+      "email",
+      "office",
+      "entra"
+    ],
+    "names": [
+      "Entra"
     ]
   }
 ]

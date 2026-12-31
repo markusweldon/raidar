@@ -1,7 +1,8 @@
 import { campaignCard, slug, softwareUrl } from './cards.ts';
 import { $ } from './dom.js';
+import { cveLink, flawsOfProduct } from './flaws.ts';
 
-const KEY = 'raidar-picks', EXTRA = 'raidar-watch', TAG = { Impersonated: 'w', Tried: 'm' };
+const SHOWN = 16, KEY = 'raidar-picks', EXTRA = 'raidar-watch', TAG = { Impersonated: 'w', Tried: 'm' };
 
 function read(key) {
   try {
@@ -21,6 +22,7 @@ export function picker(products, campaigns, replays) {
   const picks = new Set((read(KEY) ?? []).filter(known)), extra = new Set((read(EXTRA) ?? []).map(tidy).filter((n) => n.length > 1));
   // Something watched by name may have become a product here since.
   for (const n of extra) { const p = products.find((x) => [x.name, ...(x.names ?? [])].some((y) => ` ${tidy(y)} `.includes(` ${n} `))); if (p) { extra.delete(n); picks.add(p.name); } }
+  let every = false;
   const title = (id) => campaigns.find((c) => c.id === id).title;
   if (asked) { picks.add(asked.name); save(KEY, picks); history.replaceState(null, '', location.pathname + location.hash); }
 
@@ -30,10 +32,12 @@ export function picker(products, campaigns, replays) {
     const found = products.filter((p) => !q || [p.name, ...p.searchTerms].join(' ').toLowerCase().includes(q));
     const mine = products.filter((p) => picks.has(p.name)), involved = new Set(mine.flatMap((p) => p.campaigns));
 
-    $('chips').innerHTML = found.map((p) => chip(p.name, picks.has(p.name), 'name')).join('') + [...extra].map((n) => chip(n, true, 'extra')).join('');
+    // Fifty at once is a wall of buttons, so the rest wait behind one.
+    const shown = q || every ? found : found.filter((p, i) => i < SHOWN || picks.has(p.name));
+    $('chips').innerHTML = shown.map((p) => chip(p.name, picks.has(p.name), 'name')).join('') + [...extra].map((n) => chip(n, true, 'extra')).join('') + (shown.length < found.length ? `<button data-every="1">Show all ${products.length}</button>` : '');
     // Missing from the list never means safe, and the page has to say so.
     const none = q && !found.length && !extra.has(name) ? `<article><h3>No campaign here names that</h3><p>That doesn’t mean you’re safe. It means none of the reports we’ve covered so far mention it.</p>${name.length > 1 ? `<p><button class="btn" id="add">Watch “${name}”</button></p>` : ''}</article>` : '';
-    const cards = mine.map((p) => `<article><header><h3><a href="${softwareUrl(p)}">${p.name}</a></h3><span class="tag ${TAG[p.status] ?? ''}">${p.status}</span></header><p><b>Do this first:</b> ${p.action}</p><p class="s">Seen in: ${p.campaigns.map(title).join(', ')}${p.cve ? ` · <a href="https://cverdict.dev/cve/${p.cve}">${p.cve}</a>` : ''}</p></article>`).join('')
+    const cards = mine.map((p) => `<article><header><h3><a href="${softwareUrl(p)}">${p.name}</a></h3><span class="tag ${TAG[p.status] ?? ''}">${p.status}</span></header><p><b>Do this first:</b> ${p.action}</p><p class="s">Seen in: ${p.campaigns.map(title).join(', ')}${flawsOfProduct(p.name).map((f) => ` · ${cveLink(f.id)}`).join('')}</p></article>`).join('')
       + [...extra].map((n) => `<article><header><h3>${n}</h3><span class="tag m">Watching</span></header><p>No campaign here names it yet. Your alert link will tell you when a new report has it in the title.</p></article>`).join('');
     $('hits').innerHTML = none + (cards || '<article><h3>Nothing picked yet</h3><p>Choose the software you run to see which campaigns involve it and what to do first.</p></article>');
     if ($('add')) $('add').onclick = () => { extra.add(name); save(EXTRA, extra); $('q').value = ''; draw(); $('q').focus(); };
@@ -57,7 +61,8 @@ export function picker(products, campaigns, replays) {
   $('link').onfocus = () => $('link').select();
   $('q').oninput = draw;
   $('chips').onclick = (e) => {
-    const { name, extra: other } = e.target.closest('button')?.dataset ?? {};
+    const { name, extra: other, every: more } = e.target.closest('button')?.dataset ?? {};
+    if (more) { every = true; draw(); $('chips').children[SHOWN]?.focus(); return; }
     if (other) { extra.delete(other); save(EXTRA, extra); draw(); $('q').focus(); return; }
     if (!name) return;
     if (!picks.delete(name)) picks.add(name);

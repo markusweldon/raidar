@@ -1,3 +1,4 @@
+import { attackUrl } from './cards.ts';
 import { $, animate, calm, fit } from './dom.js';
 
 const TAU = Math.PI * 2, CELL_W = 9, CELL_H = 21, TURN_MS = 9000;
@@ -12,9 +13,9 @@ export function radar(campaigns, words) {
   const canvas = $('field'), ctx = canvas.getContext('2d'), box = canvas.parentElement;
   const spots = campaigns.filter((c) => PLACES[c.id]).map((c) => {
     const [figure, name, x, y] = PLACES[c.id];
-    const el = Object.assign(document.createElement('a'), { className: 'blip', href: `#c-${c.id}` });
+    const el = Object.assign(document.createElement('a'), { className: 'blip', href: attackUrl(c) });
     el.innerHTML = `<i></i><span><b>${figure}</b>${name}</span>`;
-    el.setAttribute('aria-label', `${name}: ${figure}. Go to campaign`);
+    el.setAttribute('aria-label', `${name}: ${figure}. Read about this attack`);
     box.append(el);
     return { el, x, y, px: 0, py: 0, angle: 0 };
   });

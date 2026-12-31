@@ -23,6 +23,7 @@ Real attacks run by AI agents, rebuilt minute by minute from what investigators 
 - **Replays an attack.** Play, pause or step through a real break-in, next to the files and log entries it left behind. Every step says what would have stopped it.
 - **Answers "am I affected?"** Pick the software you use to see which campaigns involve it and what to do first.
 - **Sends alerts.** Pick your software and follow one link, in a feed reader or Slack. It covers reviewed attacks, plus new reports that name your software, marked as not reviewed. No account, and no email address to give.
+- **Checks each flaw against CVErdict.** [The flaws page](https://raidar.dev/flaws) shows which CVEs the attackers used and whether CVErdict flagged them in time. Live catches and later tests are kept apart.
 - **Lists the campaigns.** Each one links to the original report and says what is still unknown.
 - **Watches for new reports.** Every hour it checks the feeds of security publishers for reports about AI-run attacks.
 - **Gives everything its own page.** Each attack, replay and piece of software has a link you can share. There is an [RSS feed](https://raidar.dev/feed.xml) of new attacks and replays.
@@ -65,6 +66,7 @@ npm run dev
 | --- | --- |
 | `npm test` | Runs the tests |
 | `npm run validate` | Checks that every campaign has a source and every replay is in order |
+| `npm run verdicts` | Copies CVErdict's record for each CVE in `data/flaws.json` into `data/verdicts.json` |
 | `npm run collect` | Checks the feeds and writes `out/feed.json` |
 | `npm run build` | Builds the site, with a page and a preview image for each entry, into `site/dist` |
 

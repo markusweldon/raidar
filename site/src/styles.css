@@ -188,7 +188,25 @@ main #watch{margin:0;padding-top:0;scroll-margin-top:84px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
 .how>div{padding:20px}
 .how h3{margin-bottom:6px}
-footer{margin-top:64px;border-top:1px solid var(--border);padding:26px 0 44px}
+footer{border-top:1px solid var(--border);padding:26px 0 44px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 6px}
+footer nav a{display:inline-block!important;padding:10px 0;min-height:44px;color:var(--text);text-decoration:none}
+footer nav a:hover{color:var(--lime)}
+.few .camp:nth-child(n+8){display:none}
+.btn[hidden]{display:none}
+.tag.g{background:#c6f4321f;border-color:#c6f43266;color:var(--lime)}
+.family{margin-top:72px;border-top:1px solid var(--border);padding:52px 0 48px;text-align:center}
+.family .kick{font:500 14px var(--mono);color:var(--muted);margin-bottom:10px}
+.family h2{font-size:clamp(26px,4vw,38px)}
+.family h2 span{color:var(--lime)}
+.fams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px;text-align:left}
+.fam{display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--strong);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .2s}
+a.fam:hover,.fam.here{border-color:#c6f43266}
+.fam b{font:700 20px var(--disp)}
+.fam p{flex:1;color:var(--muted);font-size:14px;margin:0}
+.fam small{font:500 13px var(--mono);color:var(--lime)}
+@media(max-width:980px){.fams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fams{grid-template-columns:minmax(0,1fr)}}
 footer .in{display:grid;gap:8px}
 @media(max-width:860px){.view,.now,.pick,#camps,.how{grid-template-columns:minmax(0,1fr)}
 #steps{columns:1}
@@ -322,7 +340,7 @@ h3 a:hover{text-decoration-color:var(--lime)}
 .v-failed{background:#c6f4321f;border-color:#c6f43266;color:var(--lime)}
 /* relive: one attack at full screen */
 body:has(.relive){overflow:hidden;background:#070a10}
-body:has(.relive)>header,body:has(.relive)>footer,body:has(.relive)::before{display:none}
+body:has(.relive)>header,body:has(.relive)>footer,body:has(.relive)>.family,body:has(.relive)::before{display:none}
 .relive{position:fixed;inset:0;overflow:hidden}
 .relive canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .relive .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070a10f2 0,#070a10a8 30%,transparent 56%),linear-gradient(0deg,#070a10e0 0,transparent 24%),radial-gradient(ellipse at 60% 45%,transparent 55%,#070a10b0)}

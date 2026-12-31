@@ -48,7 +48,9 @@
     <div class="card pad" id="alerts"><h3>Get told when an attack hits your software</h3><p id="watching"></p><div class="cta"><button class="btn primary" id="copy">Copy your alert link</button><button class="btn" id="slack">Copy for Slack</button></div><input id="link" readonly aria-label="Your alert link"><p class="s">Paste the link into any feed reader, or the Slack command into a channel that has Slack’s RSS app. No account and no email. The link contains the names you picked, so anyone you share it with can see them.</p></div>
   </section>
 
-  <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps">%CAMPAIGNS%</div></section>
+  <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps">%CAMPAIGNS%</div><p class="more"><button class="btn" id="all" hidden>Show all %COUNT% attacks</button></p></section>
+
+  <section id="flaws"><h2>Did we see it coming?</h2><p class="lead">CVErdict, our sister site, works out which software flaws matter. It flagged the Microsoft IIS flaw about five and a half hours before the first backdoor recorded in the US government attack.</p><p class="more"><a class="btn primary" href="/flaws">See all %FLAWS% flaws and what CVErdict said</a></p></section>
 
   <section id="latest"><h2>Just reported</h2><p class="lead">Not reviewed yet. These are links picked up from security publishers by keyword, not findings of ours.</p><ul class="feed card" id="feed"></ul><p class="s note" id="checked" role="status">Loading the latest reports…</p></section>
 
@@ -59,11 +61,18 @@
   </div></section>
 </main>
 
+<section class="family" aria-labelledby="family"><div class="in"><p class="kick">One family, one rule</p><h2 id="family">Models propose. <span>Code verifies.</span></h2><div class="fams">
+  <div class="fam here"><b>Raidar</b><p>Real AI-run attacks, rebuilt from the evidence.</p><small>you are here</small></div>
+  <a class="fam" href="https://cverdict.dev"><b>CVErdict</b><p>Every CVE gets a verdict, with receipts.</p><small>cverdict.dev →</small></a>
+  <a class="fam" href="https://openfix.dev"><b>OpenFix</b><p>Scanner findings in, verified fixes out.</p><small>openfix.dev →</small></a>
+  <a class="fam" href="https://pqcshift.dev"><b>PQCShift</b><p>Every key that breaks on Q-Day, found, planned and verified.</p><small>pqcshift.dev →</small></a>
+  <a class="fam" href="https://markusweldon.github.io/agentinel/"><b>Agentinel</b><p>Tests AI agents and MCP servers for security holes.</p><small>on GitHub →</small></a>
+</div></div></section>
+
 <footer><div class="in s">
-  <p>Campaigns and replays are written by hand from the linked public reports. Spotted a mistake? <a href="https://github.com/markusweldon/raidar/issues">Tell me</a>.</p>
+  <nav aria-label="Footer"><a href="/flaws">Flaws and catches</a><a href="/#alerts">Alerts</a><a href="/feed.xml">RSS</a><a href="https://github.com/markusweldon/raidar">Source</a><a href="https://github.com/markusweldon/raidar/issues">Report a mistake</a><a href="https://github.com/markusweldon/raidar/blob/main/LICENSE">MIT license</a><a rel="author" href="https://markusweldon.com">Built by Markus Weldon</a></nav>
+  <p>Campaigns and replays are written from the linked public reports, which belong to their publishers.</p>
   <p>This site counts page views with Vercel Web Analytics, without cookies. The software you pick stays in your browser, unless you use an alert link, which contains the names.</p>
-  <p>Get <a href="/#alerts">alerts for your software</a>, or follow every new attack with the <a href="/feed.xml">RSS feed</a>.</p>
-  <p>By Markus Weldon. See also <a href="https://cverdict.dev">CVErdict</a>, <a href="https://openfix.dev">OpenFix</a>, <a href="https://pqcshift.dev">PQCShift</a> and <a href="https://markusweldon.github.io/agentinel/">Agentinel</a>.</p>
 </div></footer>
 </body>
 </html>

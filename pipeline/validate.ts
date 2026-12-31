@@ -29,6 +29,7 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     ids.add(c.id);
     text(c, ['figure', 'figureLabel', 'title', 'summary', 'when', 'aiTool', 'evidence', 'unknown'], at);
     source(c, at);
+    if (c.also) source({ source: c.also }, `${at}, also`);
     need(c.claims?.length >= 2, `${at}: needs at least two claims`);
     for (const x of c.claims ?? []) {
       text(x, ['claim', 'found'], `${at}, claims`);
@@ -39,10 +40,9 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
   for (const p of products) {
     const at = `product ${p.name}`;
     text(p, ['name', 'action'], at);
-    need(['Exploited', 'Impersonated', 'Admin access gained', 'Tried'].includes(p.status), `${at}: unknown status "${p.status}"`);
+    need(['Exploited', 'Impersonated', 'Admin access gained', 'Access gained', 'Breached', 'Tried'].includes(p.status), `${at}: unknown status "${p.status}"`);
     need(p.campaigns?.length && p.campaigns.every((id: string) => ids.has(id)), `${at}: names a campaign that doesn't exist`);
     need(!p.names || p.names.every((n: unknown) => typeof n === 'string' && n.length > 2), `${at}: bad other names`);
-    need(!p.cve || /^CVE-\d{4}-\d{4,}$/.test(p.cve), `${at}: bad CVE`);
     noMarkup(p, at);
   }
   for (const r of replays) {
@@ -83,6 +83,21 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
   return errors;
 }
 
+/** Every flaw belongs to a product and an attack we list, and has a record copied from CVErdict. */
+export function checkFlaws(flaws: Json[], verdicts: Json, campaigns: Json[], products: Json[]): string[] {
+  const errors: string[] = [], seen = new Set<string>();
+  for (const f of flaws) {
+    const p = products.find((x) => x.name === f.product);
+    if (!/^CVE-\d{4}-\d{4,}$/.test(f.id) || seen.has(f.id)) errors.push(`flaw ${f.id}: bad or repeated CVE`);
+    seen.add(f.id);
+    if (!p) errors.push(`flaw ${f.id}: no product called "${f.product}"`);
+    if (!f.campaigns?.length || !f.campaigns.every((id: string) => campaigns.some((c) => c.id === id) && p?.campaigns.includes(id))) errors.push(`flaw ${f.id}: names an attack its product isn't in`);
+    if (!['Exploited', 'Tried'].includes(f.status)) errors.push(`flaw ${f.id}: unknown status "${f.status}"`);
+    if (!verdicts.cves[f.id]) errors.push(`flaw ${f.id}: no CVErdict record. Run npm run verdicts`);
+  }
+  return errors;
+}
+
 /** An alert must end within a month, so somebody has to decide to keep it. */
 export function checkAlert(a: Json, now: Date): string[] {
   const errors: string[] = [];
@@ -99,7 +114,7 @@ export function loadAll(): [Json[], Json[], Json[]] {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const all = loadAll();
-  const errors = [...check(...all), ...checkAlert(read('alert.json'), new Date())];
+  const errors = [...check(...all), ...checkFlaws(read('flaws.json'), read('verdicts.json'), all[0], all[1]), ...checkAlert(read('alert.json'), new Date())];
   for (const e of errors) console.error(e);
   if (errors.length) process.exit(1);
   console.log(`${all[0].length} campaigns, ${all[1].length} products and ${all[2].length} replays are valid.`);

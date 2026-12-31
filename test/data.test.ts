@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { check, checkAlert, loadAll } from '../pipeline/validate.ts';
+import { check, checkFlaws, checkAlert, loadAll } from '../pipeline/validate.ts';
+import { caught, cveLink, flaws, verdicts } from '../site/src/flaws.ts';
 
 test('the reviewed data is valid', () => assert.deepEqual(check(...loadAll()), []));
 
@@ -27,4 +28,22 @@ test('an alert must end within a month', () => {
   assert.deepEqual(checkAlert({ ...alert, until: '2027-01-12T00:00:00Z' }, now), []);
   assert.equal(checkAlert({ ...alert, until: '2027-06-01T00:00:00Z' }, now).length, 1);
   assert.equal(checkAlert(alert, now).length, 1);
+});
+
+test('a CVE only links to CVErdict when CVErdict has a page for it', () => {
+  for (const f of flaws) assert.equal(cveLink(f.id).includes('cverdict.dev'), (verdicts.cves as Record<string, { page: boolean }>)[f.id]!.page, f.id);
+  assert.ok(!cveLink('CVE-2099-0001').includes('cverdict.dev'));
+});
+
+test('a later test is never described as a live catch', () => {
+  for (const [id, v] of Object.entries(verdicts.cves as Record<string, { live?: object; hindsight?: boolean }>)) {
+    if (!v.live) assert.doesNotMatch(caught(id).text, /CVErdict flagged it/, id);
+    if (!v.live && v.hindsight) assert.match(caught(id).tag, /later test/, id);
+  }
+});
+
+test('a flaw without a CVErdict record is caught', () => {
+  const [campaigns, products] = loadAll();
+  assert.deepEqual(checkFlaws(flaws, verdicts, campaigns, products), []);
+  assert.match(checkFlaws(flaws, { cves: {} }, campaigns, products).join(), /no CVErdict record/);
 });

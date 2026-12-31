@@ -4,6 +4,7 @@
  * Each page is the built index.html with a new head block and a new <main>.
  */
 import { attackUrl, brief, campaignCard, claims, facts, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
+import { caught, flawCard, flaws, flawsOfCampaign, flawsOfProduct, linkCves, verdicts } from '../site/src/flaws.ts';
 import { STAGE } from './stage.ts';
 
 export interface Page { path: string; title: string; description: string; main: string; card: { kicker: string; figure?: string; big: string; line: string } }
@@ -18,7 +19,25 @@ const main = (section: string, body: string) => `<main class="in page"><p class=
 const list = (heading: string, items: string[]) => (items.length ? `<section><h2>${heading}</h2>${items.join('')}</section>` : '');
 const link = (url: string, title: string, text: string, tag = '') => `<article class="card row"><header><h3><a href="${url}">${title}</a></h3>${tag}</header><p>${text}</p></article>`;
 const status = (p: Json) => `<span class="tag${TAG[p.status] ?? ''}">${p.status}</span>`;
-const cve = (p: Json) => (p.cve ? ` See <a href="https://cverdict.dev/cve/${p.cve}">${p.cve}</a> on CVErdict.` : '');
+const RECEIPTS = '<a href="https://cverdict.dev/receipts">CVErdict’s full record</a>';
+const used = (list_: Json[]) => (list_.length ? `<section><h2>Flaws used, and what CVErdict said</h2><p class="lead">CVErdict is our sister site. It works out which flaws matter. <a href="/flaws">See every flaw on Raidar</a>.</p>${list_.map((f) => flawCard(f)).join('')}</section>` : '');
+
+/** Every flaw in one place, best evidence first, with misses and gaps shown too. */
+function flawsPage(campaigns: Json[]): Page {
+  const ORDER = ['Caught before CISA', 'Same day as CISA', 'Caught in a later test'], rank = (f: Json) => (ORDER.indexOf(caught(f.id).tag) + 1 || (caught(f.id).good ? 4 : 5));
+  const sorted = [...flaws].sort((a, b) => rank(a) - rank(b)), count = (tag: string) => flaws.filter((f) => caught(f.id).tag === tag).length;
+  const seen = (f: Json) => ` · ${f.campaigns.map((id: string) => { const c = campaigns.find((x) => x.id === id)!; return `<a href="${attackUrl(c)}">${c.title}</a>`; }).join(', ')}`;
+  return {
+    path: '/flaws',
+    title: 'The flaws AI attackers used, and when CVErdict caught them',
+    description: `${flaws.length} software flaws used or tried in documented AI-driven attacks, each checked against CVErdict’s public record.`,
+    card: { kicker: 'Flaws', figure: String(flaws.length), big: 'flaws AI attackers went for', line: 'Checked against CVErdict’s public record' },
+    main: main('Flaws', `<h1>The flaws they used, and when CVErdict caught them</h1><p class="sub">${flaws.length} software flaws from the attacks on Raidar, checked against the public record of CVErdict, our sister site.</p>
+<div class="card pad fact"><h2>The one it caught live</h2><p>CVErdict flagged the Microsoft IIS flaw at 07:47 UTC on 9 December. That was about five and a half hours before the first backdoor in the attacker’s own records from the <a href="/attacks/us-government-servers">attack on 81 US government servers</a>.</p>
+<dl><dt>Live</dt><dd>${count('Caught before CISA') + count('Same day as CISA')} flagged by the day CISA listed it as exploited</dd><dt>Later test</dt><dd>${count('Caught in a later test')} flagged when tested afterwards, using only evidence from before CISA’s listing. That is hindsight, not a live catch.</dd><dt>Too early</dt><dd>${count('Before its live record')} listed by CISA before CVErdict’s live record began on 3 November 2026</dd><dt>Not listed</dt><dd>${flaws.filter((f) => caught(f.id).tag.startsWith('Rated')).length} that CISA hasn’t listed, so there is no date to compare with</dd><dt>No verdict</dt><dd>${count('No verdict')} without a page on CVErdict yet</dd></dl><p class="s">CVErdict flags about ${Math.round(verdicts.volume.cverdict * 100)}% of all new flaws, so a flag isn’t given to everything. See ${RECEIPTS}, misses included.</p></div>
+<section><h2>All ${flaws.length} flaws</h2>${sorted.map((f) => flawCard(f, seen(f))).join('')}</section>`),
+  };
+}
 
 export function pages([campaigns, products, replays]: Data): Page[] {
   const attacks = campaigns.map((c): Page => ({
@@ -30,7 +49,8 @@ export function pages([campaigns, products, replays]: Data): Page[] {
 <div class="card pad fact"><div class="top"><span class="big">${c.figure}</span><span class="s">${c.figureLabel}</span></div>${facts(c)}</div>
 <section><h2>Claimed vs proven</h2><p class="lead">Attackers and their AI agents get things wrong too. This is what the evidence supports.</p>${claims(c)}</section>
 ${list('Watch it', replays.filter((r) => r.campaign === c.id).map((r) => link(reliveUrl(r), r.title, r.subtitle)))}
-${list('Software involved', products.filter((p) => p.campaigns.includes(c.id)).map((p) => link(softwareUrl(p), p.name, `<b>Do this first:</b> ${p.action}${cve(p)}`, status(p))))}`),
+${list('Software involved', products.filter((p) => p.campaigns.includes(c.id)).map((p) => link(softwareUrl(p), p.name, `<b>Do this first:</b> ${p.action}`, status(p))))}
+${used(flawsOfCampaign(c.id))}`),
   }));
   const players = replays.map((r): Page => {
     const c = campaigns.find((x) => x.id === r.campaign)!;
@@ -53,7 +73,7 @@ ${list('More replays', replays.filter((x) => x !== r).map((x) => link(replayUrl(
     description: `${r.relive.you} ${r.subtitle}`,
     card: { kicker: 'Would you have caught it?', big: r.title, line: `Source: ${r.source.name}` },
     main: `<main class="relive" id="relive" data-id="${r.id}"><canvas id="world" aria-hidden="true"></canvas><div class="shade"></div>
-<div class="panel" id="intro"><p class="kick">Would you have caught it?</p><h1>${r.title}</h1><p class="you">${r.relive.you}</p>${brief(r)}<div class="cta" id="begin"></div>
+<div class="panel" id="intro"><p class="kick">Would you have caught it?</p><h1>${r.title}</h1><p class="you">${r.relive.you}</p>${linkCves(brief(r))}<div class="cta" id="begin"></div>
 <p class="s">${r.relive.note} Source: <a href="${r.source.url}">${r.source.name}</a>. <a href="${replayUrl(r)}">Read it as a page instead</a></p></div></main>`,
   }));
   const software = products.map((p): Page => ({
@@ -62,11 +82,12 @@ ${list('More replays', replays.filter((x) => x !== r).map((x) => link(replayUrl(
     description: `${p.status}. ${p.action}`,
     card: { kicker: 'Software', big: p.name, line: `${p.status} in documented AI-driven attacks` },
     main: main('Software', `<h1>${p.name}</h1><p class="sub">AI-driven attacks that involve it, and what to do first.</p>
-<div class="card pad fact"><header>${status(p)}</header><p><b>Do this first:</b> ${p.action}${cve(p)}</p></div>
+<div class="card pad fact"><header>${status(p)}</header><p><b>Do this first:</b> ${p.action}</p></div>
+${used(flawsOfProduct(p.name))}
 <section><h2>Seen in</h2><div id="camps">${p.campaigns.map((id: string) => campaignCard(campaigns.find((c) => c.id === id)!, replays)).join('')}</div><p class="s note">This covers the reports we’ve read so far. There may be others.</p></section>
 <p class="more"><a class="btn primary" href="/?watch=${slug(p.name)}#alerts">Get alerts for ${p.name}</a><a class="btn" href="/#affected">Check your other software</a></p>`),
   }));
-  return [...attacks, ...players, ...relive, ...software];
+  return [...attacks, ...players, ...relive, ...software, flawsPage(campaigns)];
 }
 
 export function render(template: string, page: Page, site: string): string {

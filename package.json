@@ -15,7 +15,8 @@
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "validate": "node pipeline/validate.ts",
-    "collect": "node pipeline/collect.ts"
+    "collect": "node pipeline/collect.ts",
+    "verdicts": "node pipeline/verdicts.ts"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^6.0.2",
