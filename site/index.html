@@ -55,6 +55,7 @@
 
   <section id="affected"><h2>Do they attack what you use?</h2><p class="lead">Pick your software. You'll see which attacks involve it and what to do first.</p>
     <div class="pick"><div class="card pad"><label for="q">Your software</label><input id="q" type="search" placeholder="Try Jenkins or Exchange" autocomplete="off"><div id="chips"></div></div><div id="hits" aria-live="polite"></div></div>
+    <div class="card pad" id="alerts"><h3>Get told when an attack hits your software</h3><p id="watching"></p><div class="cta"><button class="btn primary" id="copy">Copy your alert link</button><button class="btn" id="slack">Copy for Slack</button></div><input id="link" readonly aria-label="Your alert link"><p class="s">Paste the link into any feed reader, or the Slack command into a channel that has Slack’s RSS app. No account and no email. The link contains the names you picked, so anyone you share it with can see them.</p></div>
   </section>
 
   <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps">%CAMPAIGNS%</div></section>
@@ -70,8 +71,8 @@
 
 <footer><div class="in s">
   <p>Campaigns and replays are written by hand from the linked public reports. Spotted a mistake? <a href="https://github.com/markusweldon/raidar/issues">Tell me</a>.</p>
-  <p>This site counts page views with Vercel Web Analytics, without cookies. The software you pick stays in your browser.</p>
-  <p>Follow new attacks and replays with the <a href="/feed.xml">RSS feed</a>.</p>
+  <p>This site counts page views with Vercel Web Analytics, without cookies. The software you pick stays in your browser, unless you use an alert link, which contains the names.</p>
+  <p>Get <a href="/#alerts">alerts for your software</a>, or follow every new attack with the <a href="/feed.xml">RSS feed</a>.</p>
   <p>By Markus Weldon. See also <a href="https://cverdict.dev">CVErdict</a>, <a href="https://openfix.dev">OpenFix</a>, <a href="https://pqcshift.dev">PQCShift</a> and <a href="https://markusweldon.github.io/agentinel/">Agentinel</a>.</p>
 </div></footer>
 </body>

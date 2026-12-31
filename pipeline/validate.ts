@@ -41,6 +41,7 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     text(p, ['name', 'action'], at);
     need(['Exploited', 'Impersonated', 'Admin access gained', 'Tried'].includes(p.status), `${at}: unknown status "${p.status}"`);
     need(p.campaigns?.length && p.campaigns.every((id: string) => ids.has(id)), `${at}: names a campaign that doesn't exist`);
+    need(!p.names || p.names.every((n: unknown) => typeof n === 'string' && n.length > 2), `${at}: bad other names`);
     need(!p.cve || /^CVE-\d{4}-\d{4,}$/.test(p.cve), `${at}: bad CVE`);
     noMarkup(p, at);
   }

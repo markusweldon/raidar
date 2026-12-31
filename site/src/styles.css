@@ -116,6 +116,12 @@ summary{cursor:pointer;font:700 15px var(--disp);padding:10px 0;width:fit-conten
 .tag{font:600 12px/1 var(--mono);padding:6px 9px;border-radius:6px;background:#ff4d4f1f;border:1px solid #ff4d4f61;color:#ff8283}
 .tag.w{background:#f5c5421a;border-color:#f5c54257;color:var(--watch)}
 .tag.m{background:#a9b3c417;border-color:#a9b3c44d;color:var(--muted)}
+#alerts{margin-top:16px;scroll-margin-top:90px;border-color:#c6f43252}
+#alerts p{color:var(--muted);margin-top:6px}
+#alerts .cta{margin-top:16px}
+#alerts .btn:disabled{opacity:.45;cursor:default}
+#link{width:100%;height:44px;border:1px solid var(--strong);border-radius:10px;background:var(--bg);padding:0 14px;margin:14px 0 4px;font:500 13px var(--mono);color:var(--muted);text-overflow:ellipsis}
+#link[hidden]{display:none}
 /* campaigns */
 #camps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
 .camp{padding:22px;display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;transition:border-color .2s}

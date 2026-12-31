@@ -14,6 +14,11 @@
       ".net",
       "windows",
       "server"
+    ],
+    "names": [
+      "IIS",
+      "ASP.NET",
+      ".NET Framework"
     ]
   },
   {
@@ -39,6 +44,10 @@
       "email",
       "mail",
       "proxyshell"
+    ],
+    "names": [
+      "Exchange Server",
+      "ProxyShell"
     ]
   },
   {
@@ -52,6 +61,10 @@
       "meeting",
       "mac",
       "windows"
+    ],
+    "names": [
+      "Microsoft Teams",
+      "Zoom"
     ]
   },
   {
@@ -89,6 +102,11 @@
     "searchTerms": [
       "vpn",
       "firewall"
+    ],
+    "names": [
+      "Check Point gateway",
+      "Check Point VPN",
+      "Check Point firewall"
     ]
   },
   {
@@ -113,6 +131,9 @@
     "action": "Check who has admin access and take the server off the open internet.",
     "searchTerms": [
       "jfrog"
+    ],
+    "names": [
+      "JFrog"
     ]
   },
   {
@@ -139,6 +160,9 @@
     "searchTerms": [
       "load",
       "balancer"
+    ],
+    "names": [
+      "BIG-IP"
     ]
   },
   {
@@ -166,6 +190,10 @@
       "engine",
       "diagnostic",
       "deutz"
+    ],
+    "names": [
+      "DEUTZ",
+      "SerDia"
     ]
   },
   {
@@ -179,6 +207,9 @@
       "microsoft 365",
       "backup",
       "msp"
+    ],
+    "names": [
+      "ConnectWise"
     ]
   }
 ]

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
+import { GET as alerts } from '../api/alerts.js';
 import { image } from '../pipeline/og.ts';
 import { atom, imagePath, notFound, pages, render, robots, sitemap } from '../pipeline/pages.ts';
 import { loadAll } from '../pipeline/validate.ts';
@@ -12,13 +13,21 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = (process.env.SITE_URL ?? (host ? `https://${host}` : 'http://localhost:4173')).replace(/\/$/, '');
 const data = loadAll();
 
+// On Vercel this address runs api/alerts.js. Here the local servers do.
+const serveAlerts = ({ middlewares }) => { middlewares.use('/alerts', async (req, res) => {
+  const out = await alerts(new Request(new URL(req.originalUrl, site)));
+  res.writeHead(out.status, Object.fromEntries(out.headers)).end(await out.text());
+}); };
+
 const raidar = {
   name: 'raidar-pages',
   transformIndexHtml: (html) => html.replaceAll('%SITE%', site)
     .replace('%LOGO%', () => text('src/logo.svg').trim().replace('<svg ', '<svg aria-hidden="true" '))
     .replace('%CAMPAIGNS%', () => data[0].map((c) => campaignCard(c, data[2])).join('')),
   // Development: build the page that was asked for.
+  configurePreviewServer: serveAlerts,
   configureServer(server) {
+    serveAlerts(server);
     server.middlewares.use(async (req, res, next) => {
       const template = await server.transformIndexHtml('/', text('index.html'));
       const page = pages(data, template).find((p) => p.path === req.url.split('?')[0]);
