@@ -2,7 +2,7 @@
 
 <img alt="Raidar" src="docs/brand/logo-dark.svg#gh-dark-mode-only" width="360"><img alt="Raidar" src="docs/brand/logo-light.svg#gh-light-mode-only" width="360">
 
-**The hacker was an AI. Watch what it did.**
+**Would you catch an AI hacker? Replay a real attack and find out.**
 
 Documented attacks, told from what investigators found. Each one is graded on how well the AI part is proven.
 
