@@ -3,7 +3,7 @@
  * at build time from the reviewed data, so links, search engines and previews all get the full text.
  * Each page is the built index.html with a new head block and a new <main>.
  */
-import { attackUrl, campaignCard, claims, facts, reliveUrl, replayUrl, softwareUrl, type Json } from '../site/src/cards.ts';
+import { attackUrl, campaignCard, claims, facts, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
 
 export interface Page { path: string; title: string; description: string; main: string; card: { kicker: string; figure?: string; big: string; line: string } }
 export type Data = [campaigns: Json[], products: Json[], replays: Json[]];
@@ -70,7 +70,7 @@ ${list('More replays', replays.filter((x) => x !== r).map((x) => link(replayUrl(
     main: main('Software', `<h1>${p.name}</h1><p class="sub">AI-driven attacks that involve it, and what to do first.</p>
 <div class="card pad fact"><header>${status(p)}</header><p><b>Do this first:</b> ${p.action}${cve(p)}</p></div>
 <section><h2>Seen in</h2><div id="camps">${p.campaigns.map((id: string) => campaignCard(campaigns.find((c) => c.id === id)!, replays)).join('')}</div><p class="s note">This covers the reports we’ve read so far. There may be others.</p></section>
-<p class="more"><a class="btn" href="/#affected">Check your other software</a></p>`),
+<p class="more"><a class="btn primary" href="/?watch=${slug(p.name)}#alerts">Get alerts for ${p.name}</a><a class="btn" href="/#affected">Check your other software</a></p>`),
   }));
   return [...attacks, ...players, ...relive, ...software];
 }

@@ -22,6 +22,7 @@ Real attacks run by AI agents, rebuilt minute by minute from what investigators 
 - **Separates claims from proof.** Each attack shows what was claimed and what the evidence supports.
 - **Replays an attack.** Play, pause or step through a real break-in, next to the files and log entries it left behind. Every step says what would have stopped it.
 - **Answers "am I affected?"** Pick the software you use to see which campaigns involve it and what to do first.
+- **Sends alerts.** Pick your software and follow one link, in a feed reader or Slack. It covers reviewed attacks, plus new reports that name your software, marked as not reviewed. No account, and no email address to give.
 - **Lists the campaigns.** Each one links to the original report and says what is still unknown.
 - **Watches for new reports.** Every hour it checks the feeds of security publishers for reports about AI-run attacks.
 - **Gives everything its own page.** Each attack, replay and piece of software has a link you can share. There is an [RSS feed](https://raidar.dev/feed.xml) of new attacks and replays.
@@ -43,7 +44,13 @@ The list of new reports is plain JSON, updated hourly, with no key needed:
 https://raw.githubusercontent.com/markusweldon/raidar/data/feed.json
 ```
 
-Titles in it belong to their publishers. Treat them as untrusted text.
+Alerts for any software are an Atom feed. Put the names in the address:
+
+```
+https://raidar.dev/alerts?for=jenkins,fortinet
+```
+
+Report titles in both belong to their publishers. Treat them as untrusted text.
 
 ## Run it
 
