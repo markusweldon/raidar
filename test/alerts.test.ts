@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { atom, entries, GET, mentions, names } from '../api/alerts.js';
+import { atom, entries, GET, HEAD, mentions, names } from '../api/alerts.js';
 import { loadAll } from '../pipeline/validate.ts';
 import { slug } from '../site/src/cards.ts';
 
@@ -40,4 +40,5 @@ test('titles from other sites cannot break the feed', () => {
 test('a link with no names explains itself', async () => {
   const res = await GET(new Request('https://raidar.dev/alerts'));
   assert.equal(res.status, 400);
+  assert.equal((await HEAD(new Request('https://raidar.dev/alerts'))).status, 400);
 });
