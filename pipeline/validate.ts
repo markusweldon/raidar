@@ -1,6 +1,7 @@
 /** Checks the reviewed data: every claim has a source, every reference resolves, every time is in order. */
 import { readdirSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { BASIS, HELD, QUESTIONS, WAYS } from '../site/src/proof.js';
 import { WHO } from '../site/src/timeline.ts';
 
 type Json = Record<string, any>;
@@ -35,6 +36,16 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
       text(x, ['claim', 'found'], `${at}, claims`);
       need(['Confirmed', 'Likely', 'Partly', 'Inflated', 'Not proven', 'Not public yet', 'Failed'].includes(x.verdict), `${at}: unknown verdict "${x.verdict}"`);
     }
+    // The answers behind the evidence grade. See the rules in site/src/proof.js.
+    for (const q of QUESTIONS) { need(Object.hasOwn(q.answers, c.proof?.[q.key]), `${at}: unknown answer to "${q.question}"`); text(c.proof ?? {}, [`${q.key}Why`], `${at}, proof`); }
+    const f = c.pattern ?? {};
+    text(f, ['wayWhy', 'speed', 'heldWhy'], `${at}, pattern`);
+    need(f.ways?.length && f.ways.every((w: string) => Object.hasOwn(WAYS, w)), `${at}: unknown way in`);
+    need(f.held?.every((h: string) => Object.hasOwn(HELD, h)), `${at}: unknown "held"`);
+    need(Object.hasOwn(BASIS, f.basis), `${at}: unknown basis`);
+    need(f.hours === null || f.hours > 0, `${at}: "hours" must be a number, or null if the report gives no time`);
+    need(f.refused === undefined || f.refused.trim?.(), `${at}: "refused" is empty`);
+    for (const k of ['tools', 'toolsUnsure', 'models']) need(Array.isArray(f[k]), `${at}: "${k}" must be a list`);
     noMarkup(c, at);
   }
   for (const p of products) {

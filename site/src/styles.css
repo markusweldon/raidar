@@ -453,3 +453,52 @@ pre code{font:inherit;font-variant-ligatures:none;user-select:all;-webkit-user-s
 .asks{margin-top:22px}
 .asks li{padding-left:16px;border-left:2px solid var(--border)}
 dd>code{font:500 14px var(--mono)}
+/* evidence grades and the findings page */
+.grade{display:inline-block;font:600 12px/1 var(--mono);padding:5px 8px;border-radius:6px;border:1px solid;text-decoration:none;margin-right:4px}
+a.grade:hover{text-decoration:underline}
+.g-strong{background:var(--lime);border-color:var(--lime);color:var(--bg)}
+.g-solid{background:#c6f4321f;border-color:#c6f43266;color:var(--lime)}
+.g-limited{background:#f5c5421a;border-color:#f5c54257;color:var(--watch)}
+.g-weak{background:#a9b3c417;border-color:#a9b3c44d;color:var(--muted)}
+.says.pad{margin-top:22px;padding:22px}
+.says.pad li{color:var(--muted)}
+.fact dl:first-child{border:0;padding-top:0}
+.fact header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.stat{font:500 15px var(--mono);color:var(--muted);margin-bottom:10px}
+.stat b{font-size:44px;line-height:1;letter-spacing:-.06em;color:var(--text)}
+.counts{margin-top:22px;padding:6px 22px}
+.count{margin:0;border-top:1px solid var(--border)}
+.count:first-child{border:0}
+.count summary{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 2ch;gap:8px 20px;align-items:center;width:100%;min-height:56px;font:400 15px/1.4 var(--sans);list-style:none}
+.count summary::-webkit-details-marker{display:none}
+.count summary b{font:700 16px var(--disp)}
+.count summary b::after{content:"+";margin-left:8px;color:var(--faint);font:500 14px var(--mono)}
+.count[open] summary b::after{content:"\2212"}
+.count summary:hover b{color:var(--lime)}
+.count small,.times small{display:block;font-size:14px;color:var(--muted)}
+.level{height:12px;border-radius:4px;background:var(--raised);overflow:hidden}
+.level i{display:block;height:100%;border-radius:4px;background:var(--lime)}
+.count .n{font:700 20px var(--mono);text-align:right}
+.count ul{padding:6px 0 20px;color:var(--muted);font-size:15px}
+.count ul a,.says li>a:first-child{color:var(--text)}
+.times{list-style:none;margin:22px 0 0;padding:6px 22px}
+.times li{display:grid;grid-template-columns:6.5ch 1fr;gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid var(--border)}
+.times li:first-child{border:0}
+.times b{font:700 20px var(--mono);letter-spacing:-.03em;text-align:right;color:var(--lime)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.rules dl{display:grid;grid-template-columns:8.4em 1fr;gap:10px 14px;margin:16px 0 0;font-size:15px}
+.rules dt{font-weight:600}
+.rules dd{margin:0;color:var(--muted)}
+.scored{margin-top:22px;font-size:15px}
+.scored>div{display:grid;grid-template-columns:minmax(0,3fr) 6em repeat(3,minmax(0,1.2fr));gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--border)}
+.scored .head{border:0;color:var(--faint);font-size:14px}
+.scored small{display:none;color:var(--faint)}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}
+.scored .head{display:none}
+.scored>div{grid-template-columns:minmax(0,1fr) auto;padding:14px 0}
+.scored span:nth-child(n+3){grid-column:1/-1;color:var(--muted)}
+.scored small{display:inline;font-size:inherit}}
+@media(max-width:600px){.count summary{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}
+.count .level{grid-column:1/-1;grid-row:2}
+.rules dl{grid-template-columns:minmax(0,1fr);gap:2px}
+.rules dd{margin-bottom:10px}}

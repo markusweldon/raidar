@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { check, checkFlaws, checkAlert, loadAll } from '../pipeline/validate.ts';
+import { numbers } from '../pipeline/findings.ts';
+import { grade, GRADES } from '../site/src/proof.js';
 import { caught, cveLink, flaws, verdicts } from '../site/src/flaws.js';
 
 test('the reviewed data is valid', () => assert.deepEqual(check(...loadAll()), []));
@@ -46,4 +48,25 @@ test('a flaw without a CVErdict record is caught', () => {
   const [campaigns, products] = loadAll();
   assert.deepEqual(checkFlaws(flaws, verdicts, campaigns, products), []);
   assert.match(checkFlaws(flaws, { cves: {} }, campaigns, products).join(), /no CVErdict record/);
+});
+
+test('an evidence grade never beats the answers behind it', () => {
+  const as = (ai: string, others: string) => grade({ proof: { ai, others } });
+  assert.deepEqual([as('Direct', 'Yes'), as('Direct', 'Partly'), as('Direct', 'No')], ['Strong', 'Strong', 'Solid']);
+  assert.deepEqual([as('Indirect', 'Yes'), as('Claimed', 'Yes')], ['Limited', 'Weak']);
+});
+
+test('an attack without a scored answer, or with a made-up one, is refused', () => {
+  const [campaigns, products, replays] = structuredClone(loadAll());
+  delete campaigns[0]!.proof;
+  campaigns[1]!.pattern.ways = ['Magic'];
+  const errors = check(campaigns, products, replays).join();
+  assert.match(errors, /campaign us: unknown answer/);
+  assert.match(errors, /campaign pg: unknown way in/);
+});
+
+test('every attack is counted once by grade, by who did the work and by source', () => {
+  const [campaigns] = loadAll(), n = numbers(campaigns), total = (key: string, group: 'alone' | 'basis') => [...new Set(campaigns.map((c) => c[key][group]))].reduce((sum, v) => sum + n[group](v).length, 0);
+  assert.equal(Object.keys(GRADES).reduce((sum, g) => sum + n.graded(g).length, 0), n.all);
+  assert.deepEqual([total('proof', 'alone'), total('pattern', 'basis')], [n.all, n.all]);
 });

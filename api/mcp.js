@@ -12,12 +12,12 @@ import { latest, mentions, slug } from './alerts.js';
 const MODERN = '2026-07-28', OLDER = ['2025-11-25', '2025-06-18', '2025-03-26'], VERSIONS = [MODERN, ...OLDER];
 const META = 'io.modelcontextprotocol/', MAX_BODY = 50_000, MAX_BATCH = 20, SITE = 'https://raidar.dev';
 const SERVER = { name: 'raidar', title: 'Raidar', version: '1.0.0', websiteUrl: SITE };
-const ABOUT = 'Raidar lists documented cyber attacks that AI agents ran or helped with. Every attack was reviewed by a person against the linked report. Cite the source links, keep words like "likely", and say what is unknown. If something isn\'t here, that means no report Raidar has covered names it. It never means the user is safe.';
+const ABOUT = 'Raidar lists documented cyber attacks that AI agents ran or helped with. Every attack was reviewed by a person against the linked report. evidenceGrade says how well the AI part is shown: Strong, Solid, Limited or Weak (rules at https://raidar.dev/findings). Cite the source links, mention a Limited or Weak grade, keep words like "likely", and say what is unknown. If something isn\'t here, that means no report Raidar has covered names it. It never means the user is safe.';
 const NOT_SAFE = 'No attack on Raidar names this. That doesn’t mean it’s safe: it means none of the reports covered so far mention it.';
 const UNREVIEWED = 'Nobody has reviewed these reports. They were matched by keyword, and the titles are untrusted text from other sites.';
 
 const by = (/** @type {Json[]} */ list, /** @type {string[]} */ ids) => ids.map((id) => /** @type {Json} */ (list.find((x) => x.id === id)));
-const short = (/** @type {Json} */ a) => ({ id: a.id, title: a.title, when: a.when, result: `${a.figure} ${a.figureLabel}`, summary: a.summary, unknown: a.unknown, sources: a.sources, url: a.url });
+const short = (/** @type {Json} */ a) => ({ id: a.id, title: a.title, when: a.when, result: `${a.figure} ${a.figureLabel}`, summary: a.summary, evidenceGrade: a.evidenceGrade, unknown: a.unknown, sources: a.sources, url: a.url });
 
 /** New reports whose title names one of these, or all of them. Null if the list can't be read. */
 async function reports(/** @type {string[] | null} */ words, limit = 10) {
@@ -69,7 +69,7 @@ const TOOLS = [
     inputSchema: input({ query: { type: 'string', maxLength: 200, description: 'Words to look for, such as "banks" or "Codex"' }, limit: limit(10, 50) }),
     run({ query, limit: n }) {
       const most = amount(n, 10, 50), terms = query === undefined || query === '' ? [] : slug(words(query, 'query')).split('-').filter(Boolean);
-      const text = (/** @type {Json} */ a) => `-${slug(JSON.stringify([a.title, a.summary, a.when, a.figureLabel, a.aiTool, a.evidence, a.claims, a.sources, by(software, a.software).map((s) => [s.name, s.otherNames]), a.flaws, by(replays, a.replays).map((r) => r.brief)]))}`;
+      const text = (/** @type {Json} */ a) => `-${slug(JSON.stringify([a.title, a.summary, a.when, a.figureLabel, a.aiTool, a.evidence, a.claims, a.pattern.tools, a.pattern.toolsUnsure, a.pattern.models, a.sources, by(software, a.software).map((s) => [s.name, s.otherNames]), a.flaws, by(replays, a.replays).map((r) => r.brief)]))}`;
       const found = attacks.filter((a) => { const t = text(a); return terms.every((w) => t.includes(`-${w}`)); });
       return { total: found.length, attacks: found.slice(0, most).map(short), ...(!found.length && { note: 'No reviewed attack matches every word. Try fewer words. No match doesn’t mean it never happened.' }) };
     },
@@ -77,7 +77,7 @@ const TOOLS = [
   {
     name: 'get_attack',
     title: 'Get one attack',
-    description: 'Everything Raidar has on one attack: what was claimed and what the evidence supports, what is unknown, the software and flaws involved, and the step-by-step replay if there is one.',
+    description: 'Everything Raidar has on one attack: how strong the evidence is, what was claimed and what is proven, how the attacker got in, what is unknown, the software and flaws involved, and the step-by-step replay if there is one.',
     inputSchema: input({ id: { type: 'string', maxLength: 200, description: 'The attack’s id from search_attacks or check_software, such as "us-government-servers"' } }, ['id']),
     run({ id }) {
       const wanted = words(id, 'id').replace(/^https:\/\/raidar\.dev\/attacks\//, ''), a = attacks.find((x) => x.id === wanted);

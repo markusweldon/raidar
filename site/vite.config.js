@@ -3,6 +3,7 @@ import { defineConfig } from 'vite';
 import { files } from '../api/_records.js';
 import { GET as alerts } from '../api/alerts.js';
 import * as mcp from '../api/mcp.js';
+import { highlights } from '../pipeline/findings.ts';
 import { image } from '../pipeline/og.ts';
 import { atom, imagePath, llms, notFound, pages, render, robots, sitemap } from '../pipeline/pages.ts';
 import { loadAll } from '../pipeline/validate.ts';
@@ -31,7 +32,7 @@ const raidar = {
   transformIndexHtml: (html) => html.replaceAll('%SITE%', site)
     .replace('%LOGO%', () => text('src/logo.svg').trim().replace('<svg ', '<svg aria-hidden="true" '))
     .replace('%LENGTH%', () => length(FIRST)).replace('%SCENES%', () => data[2].filter((r) => r.id !== FIRST).map((r) => sceneCard(r, data[0].find((c) => c.id === r.campaign), length(r.id))).join(''))
-    .replace('%COUNT%', data[0].length).replace('%FLAWS%', flaws.length).replace('%CAMPAIGNS%', () => data[0].map((c) => campaignCard(c, data[2])).join('')),
+    .replaceAll('%COUNT%', data[0].length).replace('%FINDINGS%', () => highlights(data[0])).replace('%FLAWS%', flaws.length).replace('%CAMPAIGNS%', () => data[0].map((c) => campaignCard(c, data[2])).join('')),
   // Development: build the page that was asked for.
   configurePreviewServer: serve,
   configureServer(server) {
