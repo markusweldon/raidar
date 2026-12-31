@@ -2,19 +2,12 @@
 import { claims, reliveUrl, replayUrl } from './cards.ts';
 import { $, calm, clock, day, ms } from './dom.js';
 import { WHO, at, done, events, lost, refusing, schedule, span, turns } from './timeline.ts';
-import { world } from './world.js';
+import { shuffle, world } from './world.js';
 
 const num = (n) => n.toLocaleString('en-US');
 const icon = { back: 'M15 5l-8 7 8 7', next: 'M9 5l8 7-8 7', pause: 'M8 5v14M16 5v14', play: 'M8 5l11 7-11 7z' };
 const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 
-/** A fixed scattered order. The reports give totals, not the order, and the page says so. */
-function shuffle(count) {
-  const order = [...Array(count).keys()];
-  let seed = 11;
-  for (let i = count - 1; i > 0; i--) { seed = (seed * 16807) % 2147483647; const j = seed % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
-  return order;
-}
 
 export function relive(r, campaign, all) {
   const root = $('relive'), v = r.relive, { parts, total } = schedule(r), list = events(r).map((e) => ({ ...e, n: 0 })), daily = r.precision === 'day';

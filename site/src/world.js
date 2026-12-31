@@ -102,6 +102,14 @@ function place(groups) {
 const sub = (a, b) => a.map((x, i) => x - b[i]), dot = (a, b) => a.reduce((n, x, i) => n + x * b[i], 0);
 const cross = ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a * e - b * d], norm = (a) => a.map((x) => x / Math.hypot(...a));
 
+/** A fixed scattered order. The reports give totals, not the order, and the page says so. */
+export function shuffle(count) {
+  const order = [...Array(count).keys()];
+  let seed = 11;
+  for (let i = count - 1; i > 0; i--) { seed = (seed * 16807) % 2147483647; const j = seed % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+  return order;
+}
+
 /** Returns null where WebGL2 isn't available; the story still works without it. */
 export function world(canvas, groups, calm, mark) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });

@@ -14,7 +14,7 @@ Real attacks run by AI agents, rebuilt minute by minute from what investigators 
 
 </div>
 
-![The Raidar home page, with a radar of documented campaigns](docs/screenshot.png)
+![The Raidar home page, with a real break-in playing in 3D](docs/screenshot.png)
 
 ## What it does
 

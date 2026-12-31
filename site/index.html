@@ -24,7 +24,7 @@
 <body>
 <header class="nav"><div class="in">
   <a class="logo" href="/" aria-label="Raidar home">%LOGO%</a>
-  <nav aria-label="Sections"><a href="/#affected">Am I affected?</a><a href="/#campaigns">Campaigns</a><a href="/#latest">Latest</a><a href="/#how">How it works</a></nav>
+  <nav aria-label="Sections"><a href="/#relives">Relive an attack</a><a href="/#affected">Am I affected?</a><a href="/#campaigns">Campaigns</a><a href="/#latest">Latest</a><a href="/#how">How it works</a></nav>
 </div></header>
 
 <main class="in" id="top">
@@ -36,22 +36,12 @@
     <div class="cta"><a class="btn primary" href="/relive/us-government-servers">Relive a break-in</a><a class="btn" href="#affected">Am I affected?</a></div>
   </div>
 
-  <!--stage--><div class="card" id="stage">
-    <canvas id="lines" aria-hidden="true"></canvas>
-    <div class="tabs" id="tabs" role="group" aria-label="Choose a replay"></div>
-    <div class="pad">
-      <h2 id="title"></h2><p class="s" id="subtitle"></p>
-      <div class="view"><div><div id="date"></div><div id="clock"></div><div class="nums" id="nums"></div></div><div id="picture"></div></div>
-      <div class="play">
-        <button id="toggle">Play</button><button id="back">Back</button><button id="next">Next</button>
-        <div class="track"><div class="rail"></div><div class="fill" id="fill"></div><div id="ticks"></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the replay"></div>
-        <button id="speed" aria-label="Playback speed">1x</button>
-      </div>
-      <div class="now"><div class="tell"><div id="what"></div><div id="move"></div></div><div id="evidence"></div></div>
-      <p class="s note" id="note"></p>
-      <details><summary>Every step in this replay</summary><ol id="steps"></ol></details>
-    </div>
-  </div><!--/stage-->
+  <section id="relives">
+    <a class="live" id="live" href="/relive/us-government-servers"><canvas aria-hidden="true"></canvas><span class="fly" aria-hidden="true"></span>
+      <div class="pitch"><p class="kick">Relive a real attack</p><h2>One of these servers is yours</h2><p>AI agents broke into 81 US government servers in under 13 hours. Watch it happen, and hit the button when you think you’d have caught them.</p><span class="btn primary">Relive it</span><small>%LENGTH% · full screen · 3D</small></div>
+      <div class="ticker" aria-hidden="true"><b></b><span></span></div></a>
+    <h3>More attacks to relive</h3><div class="scenes">%SCENES%</div>
+  </section>
 
   <section id="affected"><h2>Do they attack what you use?</h2><p class="lead">Pick your software. You'll see which attacks involve it and what to do first.</p>
     <div class="pick"><div class="card pad"><label for="q">Your software</label><input id="q" type="search" placeholder="Try Jenkins or Exchange" autocomplete="off"><div id="chips"></div></div><div id="hits" aria-live="polite"></div></div>

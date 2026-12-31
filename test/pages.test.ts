@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { image } from '../pipeline/og.ts';
 import { atom, pages, render, sitemap } from '../pipeline/pages.ts';
@@ -7,11 +7,15 @@ import { loadAll } from '../pipeline/validate.ts';
 
 const data = loadAll(), site = 'https://raidar.dev';
 const template = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
-const list = pages(data, template), html = new Map(list.map((p) => [p.path, render(template, p, site)]));
+const list = pages(data), html = new Map(list.map((p) => [p.path, render(template, p, site)]));
 
 test('every attack, replay and product has one page', () => {
   assert.equal(list.length, data[0].length + data[1].length + data[2].length * 2);
   assert.equal(html.size, list.length);
+});
+
+test('every replay has a picture for the home page', () => {
+  for (const r of data[2]) assert.ok(existsSync(new URL(`../site/public/scenes/${r.id}.webp`, import.meta.url)), r.id);
 });
 
 test('links between pages all lead somewhere', () => {

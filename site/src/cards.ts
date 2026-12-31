@@ -11,8 +11,12 @@ export const facts = (c: Json) => `<dl><dt>When</dt><dd>${c.when}</dd><dt>AI too
 
 export function campaignCard(c: Json, replays: Json[], mine = false): string {
   const replay = replays.find((r) => r.campaign === c.id);
-  return `<article id="c-${c.id}" class="camp${mine ? ' me' : ''}"><div class="top"><div class="big">${c.figure}</div><span class="s">${c.figureLabel}</span>${mine ? '<span class="tag">Involves your software</span>' : ''}</div><div><h3><a href="${attackUrl(c)}">${c.title}</a></h3><p>${c.summary}</p></div>${facts(c)}${replay ? `<a class="watch" href="${reliveUrl(replay)}">Relive it</a>` : ''}</article>`;
+  return `<article id="c-${c.id}" class="camp${mine ? ' me' : ''}"><div class="top"><div class="big">${c.figure}</div><span class="s">${c.figureLabel}</span>${mine ? '<span class="tag">Involves your software</span>' : ''}</div><div><h3><a href="${attackUrl(c)}">${c.title}</a></h3><p>${c.summary}</p></div>${facts(c)}${replay ? `<a class="watch btn" href="${reliveUrl(replay)}">Relive this attack</a>` : ''}</article>`;
 }
+
+export const minutes = (seconds: number) => { const n = Math.max(1, Math.round(seconds / 60)); return `${n} minute${n === 1 ? '' : 's'}`; };
+/** A picture of the scene itself, and the way into it. */
+export const sceneCard = (r: Json, length: string) => `<a class="scene" href="${reliveUrl(r)}"><img src="/scenes/${r.id}.webp" alt="" width="800" height="500" loading="lazy"><span class="go">Relive it</span><b>${r.title}</b><small>${length}</small></a>`;
 
 /** What was said, what the report could back up, and how well the two match. */
 export const claims = (c: Json) => `<div class="claims">${c.claims.map((x: Json) => `<article class="card"><span class="tag v-${slug(x.verdict)}">${x.verdict}</span><h3>${x.claim}</h3><p>${x.found}</p></article>`).join('')}</div>`;

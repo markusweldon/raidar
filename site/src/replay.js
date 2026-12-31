@@ -1,4 +1,4 @@
-import { reliveUrl, replayUrl } from './cards.ts';
+import { reliveUrl } from './cards.ts';
 import { $, calm, clock, day, fit, ms } from './dom.js';
 
 /**
@@ -98,7 +98,7 @@ function drawTraces(now) {
   tracing = traces.length ? requestAnimationFrame(drawTraces) : 0;
 }
 
-export function replays(all) {
+export function replays(only) {
   let r, t, step, shown, playing = false, speed = 1, last = 0, drawPicture;
 
   function load(next) {
@@ -106,10 +106,9 @@ export function replays(all) {
     step = shown = -1;
     $('title').textContent = r.title;
     $('subtitle').textContent = r.subtitle;
-    $('tabs').innerHTML = all.map((x, i) => `<button data-replay="${i}" aria-pressed="${x.id === r.id}">${x.tab}</button>`).join('');
     $('ticks').innerHTML = r.steps.map((s) => `<i class="tick" style="left:${((ms(s.at) - r.a) / (r.b - r.a)) * 100}%"></i>`).join('');
     $('steps').innerHTML = r.steps.map((s, i) => `<li><button data-step="${i}"><b>${s.label ?? (r.precision === 'day' ? day(ms(s.at)) : `${day(ms(s.at), 'short')}, ${clock(ms(s.at))}`)}</b><span>${s.title}</span></button></li>`).join('');
-    $('note').innerHTML = `${r.note} Source: <a href="${r.source.url}">${r.source.name}</a>. All times are UTC.${all.length > 1 ? ` <a href="${replayUrl(r)}">Link to this replay</a>` : ''} <a href="${reliveUrl(r)}">Relive it full screen</a>`;
+    $('note').innerHTML = `${r.note} Source: <a href="${r.source.url}">${r.source.name}</a>. All times are UTC. <a href="${reliveUrl(r)}">Relive it full screen</a>`;
     const dated = r.evidence.items[0].label.includes(' ');
     $('evidence').innerHTML = `<header>${r.evidence.title}<span></span></header><ol class="${dated ? 'r0' : ''}" tabindex="0" aria-label="${r.evidence.title}">${r.evidence.items.map((e) => `<li hidden><time datetime="${e.at}">${e.label}</time><code>${e.what}</code><span>${e.text}</span></li>`).join('')}<li class="none">Nothing yet.</li></ol>`;
     drawPicture = r.servers ? serversView(r.servers) : r.waves ? wavesView(r) : networkView(r);
@@ -180,16 +179,6 @@ export function replays(all) {
   $('speed').onclick = () => { speed = speed === 4 ? 1 : speed * 2; $('speed').textContent = `${speed}x`; };
   $('seek').oninput = (e) => { play(false); seek(r.a + (e.target.value / 1000) * (r.b - r.a)); };
   $('steps').onclick = (e) => { const b = e.target.closest('button'); if (b) jump(+b.dataset.step); };
-  const open = (next) => {
-    waiting.disconnect();
-    play(false);
-    load(next);
-    if (!calm) play(true);
-  };
-  $('tabs').onclick = (e) => {
-    const b = e.target.closest('button');
-    if (b) open(all[+b.dataset.replay]);
-  };
 
   // Start by itself the first time it is really on screen, unless motion is off.
   const waiting = new IntersectionObserver(([e]) => {
@@ -197,6 +186,6 @@ export function replays(all) {
     waiting.disconnect();
     if (!playing && t === ms(r.startAt)) play(true);
   }, { threshold: 0.45 });
-  load(all[0]);
+  load(only);
   if (!calm) waiting.observe($('picture'));
 }

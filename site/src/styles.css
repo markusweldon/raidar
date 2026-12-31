@@ -42,10 +42,6 @@ nav a:hover{color:var(--text)}
 .btn.primary:hover{box-shadow:0 8px 30px -6px #c6f43280}
 /* replay */
 #stage{margin-top:28px;overflow:hidden}
-.tabs{display:flex;border-bottom:1px solid var(--border);overflow-x:auto}
-.tabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;min-height:48px;padding:0 20px;font:500 13px var(--mono);color:var(--faint)}
-.tabs button[aria-pressed=true]{color:var(--text);border-color:var(--lime)}
-.tabs button:hover{color:var(--text)}
 .pad{padding:clamp(18px,2.2vw,28px)}
 #title{font-size:clamp(21px,2.1vw,27px)}
 #subtitle{margin-top:5px}
@@ -100,6 +96,45 @@ summary{cursor:pointer;font:700 15px var(--disp);padding:10px 0;width:fit-conten
 #steps button b{font:500 13px var(--mono)}
 #steps button:hover,#steps .on{color:var(--text)}
 #steps .on b{color:var(--lime)}
+/* relive, on the home page */
+main #relives{margin:0;padding-top:0;scroll-margin-top:84px}
+#relives h3{margin:34px 0 14px;font-size:20px}
+.live{position:relative;display:flex;align-items:center;min-height:min(600px,78vh);border:1px solid var(--strong);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--text);background:#070a10 url(/scenes/us-government-servers.webp) 70% 50%/cover;transition:border-color .2s}
+.live:hover{border-color:var(--lime)}
+.live canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+.live.on canvas{opacity:1}
+.live::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070a10f2,#070a10a6 34%,transparent 58%);pointer-events:none}
+.pitch{position:relative;z-index:2;max-width:430px;padding:clamp(22px,4vw,52px)}
+.pitch .kick{font:500 14px var(--mono);color:#ff8283;margin-bottom:14px}
+.pitch h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05}
+.pitch p:not(.kick){margin:14px 0 24px;color:var(--muted);font-size:17px}
+.pitch .btn{min-height:54px;padding:0 28px;font-size:18px}
+.live:hover .btn{box-shadow:0 8px 34px -4px #c6f43299}
+.live .btn::before,.go::before{content:"";width:0;height:0;border:solid transparent;border-width:.42em 0 .42em .7em;border-left-color:currentColor;margin-right:.6em}
+.pitch small,.scene small{display:block;margin-top:14px;font:500 13px var(--mono);color:var(--muted)}
+.fly{position:absolute;inset:0;z-index:1;overflow:hidden}
+.fly b{position:absolute;left:0;top:0;opacity:0;padding:1px 7px;border-radius:5px;background:#070a10d9;font:500 13px/1.5 var(--mono);color:#d6d2bd;white-space:nowrap}
+.fly .hot{color:#ff8283}
+.fly .yours{background:var(--lime);color:var(--bg);font:600 14px/1.35 var(--disp);padding:4px 10px;border-radius:7px}
+.fly .fell{background:var(--text);color:#c4161c}
+.ticker{position:absolute;right:26px;bottom:22px;z-index:2;text-align:right;opacity:0;transition:opacity .3s}
+.live.on .ticker{opacity:1}
+.ticker b{display:block;font:700 40px/1 var(--mono);letter-spacing:-.05em}
+.ticker span{font:500 14px var(--mono);color:#ff8283}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scene{position:relative;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);text-decoration:none;padding-bottom:16px;transition:border-color .2s}
+.scene:hover{border-color:var(--lime)}
+.scene img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;transition:transform .5s}
+.scene:hover img{transform:scale(1.04)}
+.scene b{position:relative;padding:14px 16px 0;font:700 17px/1.3 var(--disp);background:var(--surface);flex:1}
+.scene small{margin:8px 16px 0}
+.go{position:absolute;left:14px;top:14px;display:flex;align-items:center;padding:8px 13px;border-radius:99px;background:#070a10e0;color:var(--lime);font:700 13px var(--disp);z-index:1}
+.scene:hover .go{background:var(--lime);color:var(--bg)}
+@media(max-width:860px){.live{align-items:flex-end;min-height:640px}
+.live::after{background:linear-gradient(0deg,#070a10fa 38%,#070a1099 56%,transparent 72%)}
+.ticker{right:auto;left:22px;top:20px;bottom:auto;text-align:left}
+.scenes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.scenes{grid-template-columns:minmax(0,1fr)}}
 /* affected */
 .pick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;margin-top:26px;align-items:start}
 .pick label{font:700 16px var(--disp)}
@@ -166,7 +201,7 @@ footer .in{display:grid;gap:8px}
 .camp dd{margin-bottom:8px}
 .nums{gap:20px}}
 body::before{opacity:.45}
-.scan{position:relative;min-height:min(620px,calc(100vh - 150px));display:flex;flex-direction:column;justify-content:center;padding:44px 0 52px}
+.scan{position:relative;min-height:min(600px,calc(100vh - 230px));display:flex;flex-direction:column;justify-content:center;padding:44px 0 52px}
 #field{position:absolute;left:50%;top:0;width:100vw;height:100%;margin-left:-50vw;z-index:-1;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .scan h1{font-size:clamp(38px,5.4vw,70px);max-width:10ch}
 .scan .sub{font-size:18px;color:var(--muted);max-width:37ch;margin-top:20px}
@@ -240,7 +275,6 @@ body::before{opacity:.45}
 .wave span,.wave p{font-size:13px;color:var(--muted)}
 .wave .meter{height:6px;border-radius:3px;background:var(--border);margin:14px 0 9px;overflow:hidden}
 .wave i{display:block;height:100%;width:0;background:var(--red)}
-.watch{display:inline-block;margin-top:14px;padding:4px 0;font-weight:600;color:var(--lime)}
 /* pages for one attack, replay or piece of software */
 .page{padding-top:34px}
 .page section{padding-top:clamp(40px,5vw,60px)}
@@ -262,9 +296,8 @@ body::before{opacity:.45}
 .more{margin-top:28px}
 h3 a{text-decoration-color:var(--strong)}
 h3 a:hover{text-decoration-color:var(--lime)}
-#stage[data-only] .tabs{display:none}
 #stage[data-only] #title{max-width:none;letter-spacing:-.02em;line-height:1.15}
-.watch{padding:10px 0}
+.watch{align-self:flex-start;color:var(--lime);border-color:#c6f43266}
 .alert{min-height:44px}
 @media(max-width:600px){.fact dl{grid-template-columns:1fr;gap:0}.fact dd{margin-bottom:10px}}
 .page #camps{grid-template-columns:minmax(0,1fr)}

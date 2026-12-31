@@ -26,11 +26,12 @@ if ($('alert') && Date.now() < Date.parse(alert.until)) {
 const all = [government, diary, shops, refused, japan, suppliers, lenders];
 // pipeline/pages.ts writes the other pages. A replay page has the player with just its own replay.
 const only = $('stage')?.dataset.only;
-if ($('stage')) replays(only ? all.filter((r) => r.id === only) : all);
+if ($('stage')) replays(all.find((r) => r.id === only));
 if ($('relive')) {
   const r = all.find((x) => x.id === $('relive').dataset.id);
   import('./relive.js').then((m) => m.relive(r, campaigns.find((c) => c.id === r.campaign), all));
 }
+if ($('live')) import('./teaser.js').then((t) => t.teaser($('live'), government));
 if ($('field')) {
   picker(products, campaigns, all);
   // Everything the beam reveals is a real time and file name from JPCERT/CC's evidence list.
