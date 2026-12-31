@@ -17,7 +17,7 @@ test('the show visits every step, in order, and lasts between 30 seconds and 2 m
 
 test('totals at the end match the reports', () => {
   const end = Object.fromEntries(replays.map((r) => [r.id, lost(events(r), Date.parse(r.to))]));
-  assert.deepEqual(end, { 'ai-agents-diary': 700, 'ai-said-no': 36, 'defence-suppliers': 138, 'five-hours-japan': 5, 'fourteen-quiet-days': 68, 'online-shops': 226, 'poisoned-update': 1001, 'six-days-lenders': 0, 'the-one-that-held': 2, 'us-government-servers': 81 });
+  assert.deepEqual(end, { 'ai-agents-diary': 700, 'ai-said-no': 36, 'defence-suppliers': 138, 'five-hours-japan': 5, 'fourteen-quiet-days': 68, 'online-shops': 226, 'papercut-mass-break-in': 440, 'poisoned-update': 1001, 'six-days-lenders': 0, 'the-one-that-held': 2, 'us-government-servers': 81 });
 });
 
 test('an event starts at its first time and finishes at its last', () => {

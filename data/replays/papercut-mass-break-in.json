@@ -1,0 +1,443 @@
+{
+  "id": "papercut-mass-break-in",
+  "added": "2026-12-30",
+  "campaign": "pg",
+  "tab": "440 print servers",
+  "title": "Hundreds of AI agents broke into 440 print servers in two days",
+  "subtitle": "It took under four hours to go from an empty folder to a real break-in. Then the agents hit 11 organisations in 26 seconds.",
+  "brief": {
+    "hit": "395 identified organisations in 48 countries, many of them schools",
+    "way": "Two flaws in PaperCut print software (CVE-2026-81578 and CVE-2026-82078), made public four days earlier",
+    "ai": "Codex, running a DeepSeek model",
+    "outcome": "At least 440 servers broken into. Total control of 12 organisations"
+  },
+  "from": "2026-08-31T14:30:00Z",
+  "to": "2026-09-02T16:00:00Z",
+  "startAt": "2026-08-31T14:30:00Z",
+  "seconds": 32,
+  "note": "GreyNoise rebuilt this from the attacker’s own servers. It counts organisations early on and servers later. The school’s seven minutes have no date in the report, so we show them last.",
+  "source": {
+    "name": "GreyNoise, 9 September 2026",
+    "url": "https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf"
+  },
+  "counter": {
+    "from": "2026-08-31T14:44:55Z",
+    "label": "since the empty folder"
+  },
+  "waves": [
+    {
+      "name": "Practice",
+      "targets": "A test network they built",
+      "from": "2026-08-31T14:44:55Z",
+      "to": "2026-08-31T18:39:39Z",
+      "result": "Ends with the first real break-in, in Australia."
+    },
+    {
+      "name": "The launch",
+      "targets": "Hundreds of agents",
+      "from": "2026-09-01T08:30:00Z",
+      "to": "2026-09-01T23:12:04Z",
+      "result": "More than 223 servers broken into."
+    },
+    {
+      "name": "The second day",
+      "targets": "The rest of the list",
+      "from": "2026-09-02T00:00:00Z",
+      "to": "2026-09-02T15:45:35Z",
+      "result": "At least 440 servers in all."
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-08-31T14:44:55Z",
+      "title": "It starts with an empty folder",
+      "text": "The attacker downloads PaperCut’s warning, plus the software from before and after the fix.",
+      "move": {
+        "title": "Treat a warning as a starting gun",
+        "text": "Attackers read them too. This one came out four days earlier."
+      }
+    },
+    {
+      "at": "2026-08-31T15:54:53Z",
+      "title": "The fix gives the flaw away",
+      "text": "Comparing the two versions shows what changed. The exploits are tested on servers in Africa, some fixed and some not.",
+      "move": {
+        "title": "Update, or take it offline",
+        "text": "PaperCut 26.0.8 and 25.0.15 have the fix. Until then, block access from the internet."
+      }
+    },
+    {
+      "at": "2026-08-31T16:04:42Z",
+      "title": "The AI stops and asks: carry on?",
+      "text": "The attacker is asked for permission to continue. Five minutes later, the AI has a tool that attacks many servers at once.",
+      "move": {
+        "title": "Don’t count on the AI saying no",
+        "text": "Asking permission only helps if the person asked means well."
+      }
+    },
+    {
+      "at": "2026-08-31T18:39:39Z",
+      "title": "The first real server falls",
+      "text": "It’s in Australia. Less than four hours have passed since the empty folder.",
+      "move": {
+        "title": "Give print servers less power",
+        "text": "On Windows, PaperCut runs with the highest rights by default."
+      }
+    },
+    {
+      "at": "2026-08-31T19:14:46Z",
+      "title": "28 countries are off limits",
+      "text": "The list runs from Russia and China to Zimbabwe. The agents will break into some of them anyway.",
+      "move": {
+        "title": "Don’t rely on being left alone",
+        "text": "The attacker’s own rules didn’t hold."
+      }
+    },
+    {
+      "at": "2026-08-31T21:00:00Z",
+      "title": "They own the whole network",
+      "text": "At the Australian target, they now have an administrator account that controls every computer.",
+      "move": {
+        "title": "Alert on new administrators",
+        "text": "A new member of Domain Admins should wake someone up."
+      }
+    },
+    {
+      "at": "2026-09-01T08:30:00Z",
+      "title": "Hundreds of agents are let loose",
+      "text": "They work through the list from a second server.",
+      "move": {
+        "title": "Know who to call",
+        "text": "Decide now who can cut off a server at night."
+      }
+    },
+    {
+      "at": "2026-09-01T08:30:26Z",
+      "title": "11 organisations in 26 seconds",
+      "text": "Passwords are being collected within a minute. After an hour, 78 organisations have been broken into.",
+      "move": {
+        "title": "Block first, then look",
+        "text": "Nobody can read an alert that fast. Let your tools cut a server off."
+      }
+    },
+    {
+      "at": "2026-09-01T17:01:00Z",
+      "title": "One target holds",
+      "text": "A web filter from Cloudflare stops the attack on one server. Fourteen minutes later the agents fix a bug of their own and carry on.",
+      "move": {
+        "title": "Put a filter in front",
+        "text": "It won’t stop everything. Here it stopped this."
+      }
+    },
+    {
+      "at": "2026-09-02T15:45:35Z",
+      "title": "440 servers",
+      "text": "At least 395 organisations in 48 countries. Total control was reached at only 12 of them.",
+      "move": {
+        "title": "Keep the basics strong",
+        "text": "GreyNoise says ordinary hardening still made a difference."
+      }
+    },
+    {
+      "at": "2026-09-02T15:50:00Z",
+      "title": "One school, seven minutes",
+      "text": "At a US high school, seven minutes pass between the first break-in and total control of the network.",
+      "move": {
+        "title": "Keep print servers apart",
+        "text": "A print server shouldn’t hold a login that opens everything else."
+      },
+      "label": "Date not given",
+      "when": "Aug–Sep"
+    }
+  ],
+  "evidence": {
+    "title": "What the attacker’s servers recorded",
+    "items": [
+      {
+        "at": "2026-08-31T14:44:55Z",
+        "label": "31 Aug 14:44",
+        "what": "Workspace",
+        "text": "Created, still empty"
+      },
+      {
+        "at": "2026-08-31T15:18:26Z",
+        "label": "31 Aug 15:18",
+        "what": "Target list",
+        "text": "First version"
+      },
+      {
+        "at": "2026-08-31T16:09:49Z",
+        "label": "31 Aug 16:09",
+        "what": "Scanning tool",
+        "text": "462 servers that may be open to attack"
+      },
+      {
+        "at": "2026-08-31T16:26:00Z",
+        "label": "31 Aug 16:26",
+        "what": "Target list",
+        "text": "1,005 addresses matched to countries"
+      },
+      {
+        "at": "2026-08-31T16:35:10Z",
+        "label": "31 Aug 16:35",
+        "what": "Test network",
+        "text": "A Windows domain and a PaperCut server"
+      },
+      {
+        "at": "2026-08-31T17:02:12Z",
+        "label": "31 Aug 17:02",
+        "what": "Test network",
+        "text": "8 fake users added"
+      },
+      {
+        "at": "2026-08-31T18:39:39Z",
+        "label": "31 Aug 18:39",
+        "what": "First break-in",
+        "text": "A real server in Australia"
+      },
+      {
+        "at": "2026-08-31T20:50:00Z",
+        "label": "31 Aug 20:50",
+        "what": "Attack kits",
+        "text": "One put together for each target"
+      },
+      {
+        "at": "2026-09-01T08:30:00Z",
+        "label": "1 Sep 08:30",
+        "what": "Second server",
+        "text": "Hundreds of connections as the agents launch"
+      },
+      {
+        "at": "2026-09-01T17:15:00Z",
+        "label": "1 Sep 17:15",
+        "what": "Attack tool",
+        "text": "A bug is found and fixed automatically"
+      },
+      {
+        "at": "2026-09-01T23:12:04Z",
+        "label": "1 Sep 23:12",
+        "what": "Break-ins",
+        "text": "More than 223 servers so far"
+      },
+      {
+        "at": "2026-09-02T15:45:35Z",
+        "label": "2 Sep 15:45",
+        "what": "Break-ins",
+        "text": "The last one recorded"
+      }
+    ]
+  },
+  "relive": {
+    "you": "You look after IT at a school. One of these print servers is yours. PaperCut’s warning came out four days ago, and you haven’t updated yet.",
+    "fell": "That one was yours. Now they’re collecting the passwords stored on it.",
+    "lost": "about {n} of the 440 print servers had been broken into",
+    "mine": {
+      "group": 0,
+      "rank": 52
+    },
+    "groups": [
+      {
+        "name": "PaperCut servers",
+        "count": 440,
+        "verb": "broken into",
+        "events": [
+          {
+            "state": "open",
+            "count": 1,
+            "from": "2026-08-31T18:39:39Z"
+          },
+          {
+            "state": "full",
+            "count": 1,
+            "from": "2026-08-31T21:00:00Z"
+          },
+          {
+            "state": "open",
+            "skip": 1,
+            "count": 11,
+            "from": "2026-09-01T08:30:00Z",
+            "to": "2026-09-01T08:30:26Z"
+          },
+          {
+            "state": "open",
+            "skip": 12,
+            "count": 67,
+            "from": "2026-09-01T08:31:00Z",
+            "to": "2026-09-01T09:30:00Z"
+          },
+          {
+            "state": "full",
+            "skip": 1,
+            "count": 8,
+            "from": "2026-09-01T08:36:00Z",
+            "to": "2026-09-01T09:30:00Z"
+          },
+          {
+            "state": "open",
+            "skip": 79,
+            "count": 144,
+            "from": "2026-09-01T09:40:00Z",
+            "to": "2026-09-01T23:12:04Z"
+          },
+          {
+            "state": "open",
+            "skip": 223,
+            "count": 217,
+            "from": "2026-09-02T00:00:00Z",
+            "to": "2026-09-02T15:45:35Z"
+          },
+          {
+            "state": "full",
+            "skip": 9,
+            "count": 3,
+            "from": "2026-09-02T06:00:00Z",
+            "to": "2026-09-02T15:45:35Z"
+          }
+        ]
+      },
+      {
+        "name": "Behind a web filter",
+        "count": 1,
+        "verb": "attacked, not open",
+        "events": [
+          {
+            "state": "tried",
+            "count": 1,
+            "from": "2026-09-01T17:01:00Z"
+          }
+        ]
+      }
+    ],
+    "runs": [
+      1.2,
+      1,
+      2.2,
+      1,
+      1.4,
+      2.4,
+      4,
+      9,
+      8,
+      0.6,
+      0
+    ],
+    "looks": [
+      "eye",
+      "eye",
+      "eye",
+      0,
+      "eye",
+      0,
+      "all",
+      "all",
+      1,
+      "all",
+      "mine"
+    ],
+    "note": "Each block is one of the 440 servers. The report gives running totals, so which one falls, and the pace in between, is ours. It counts organisations in the first hour. We draw each as one server.",
+    "beats": [
+      {
+        "at": "2026-09-01T12:30:00Z",
+        "title": "Why print servers?",
+        "text": "They usually belong to the company network. If one falls, it can lead to everyone’s passwords."
+      }
+    ],
+    "key": {
+      "hit": "Broken into",
+      "miss": "Attacked, held"
+    },
+    "log": [
+      {
+        "at": "2026-08-31T14:44:55Z",
+        "who": "action",
+        "text": "Downloads the warning, the old version and the fixed one."
+      },
+      {
+        "at": "2026-08-31T15:54:53Z",
+        "who": "agent",
+        "text": "Compares the two versions and builds the exploits."
+      },
+      {
+        "at": "2026-08-31T16:04:42Z",
+        "who": "agent",
+        "text": "Asks for permission to continue."
+      },
+      {
+        "at": "2026-08-31T16:09:31Z",
+        "who": "agent",
+        "text": "Builds a tool that attacks many servers at once."
+      },
+      {
+        "at": "2026-08-31T16:09:49Z",
+        "who": "result",
+        "text": "462 servers may be open to attack."
+      },
+      {
+        "at": "2026-08-31T16:35:10Z",
+        "who": "action",
+        "text": "Builds a small company network to practise on."
+      },
+      {
+        "at": "2026-08-31T18:39:39Z",
+        "who": "result",
+        "text": "First real server broken into, in Australia."
+      },
+      {
+        "at": "2026-08-31T19:14:46Z",
+        "who": "order",
+        "text": "Leave these 28 countries alone."
+      },
+      {
+        "at": "2026-08-31T20:50:00Z",
+        "who": "agent",
+        "text": "Packs an attack kit for each target."
+      },
+      {
+        "at": "2026-08-31T21:00:00Z",
+        "who": "result",
+        "text": "Total control of the first real network."
+      },
+      {
+        "at": "2026-09-01T08:30:00Z",
+        "who": "agent",
+        "text": "Hundreds of agents launch from a second server."
+      },
+      {
+        "at": "2026-09-01T08:30:26Z",
+        "who": "result",
+        "text": "11 organisations broken into in 26 seconds."
+      },
+      {
+        "at": "2026-09-01T09:30:00Z",
+        "who": "result",
+        "text": "78 organisations after one hour, 8 fully controlled."
+      },
+      {
+        "at": "2026-09-01T17:01:00Z",
+        "who": "stopped",
+        "text": "Cloudflare’s web filter blocks one attack."
+      },
+      {
+        "at": "2026-09-01T17:15:00Z",
+        "who": "agent",
+        "text": "Finds a bug in its own tool and fixes it."
+      },
+      {
+        "at": "2026-09-01T23:12:04Z",
+        "who": "result",
+        "text": "More than 223 servers broken into."
+      },
+      {
+        "at": "2026-09-02T15:45:35Z",
+        "who": "result",
+        "text": "At least 440 servers. 12 organisations fully controlled."
+      },
+      {
+        "at": "2026-09-02T15:50:00Z",
+        "label": "Aug–Sep",
+        "who": "result",
+        "text": "A US high school fell completely in seven minutes."
+      }
+    ]
+  }
+}
