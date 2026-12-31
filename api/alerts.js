@@ -77,3 +77,9 @@ export async function GET(/** @type {Request} */ request) {
     headers: { 'Content-Type': 'application/atom+xml; charset=utf-8', 'Cache-Control': `public, max-age=0, s-maxage=${reports ? 900 : 60}` },
   });
 }
+
+/** Some feed apps check that the link works before they read it. */
+export async function HEAD(/** @type {Request} */ request) {
+  const { status, headers } = await GET(request);
+  return new Response(null, { status, headers });
+}
