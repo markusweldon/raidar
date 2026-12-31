@@ -41,7 +41,7 @@ test('time spans read naturally', () => {
   assert.equal(span(4 * 864e5), '4 days');
 });
 
-test('the eye is green only while the AI is still refusing', () => {
+test('the light is green only while the AI is still refusing', () => {
   const line = (who: string, day: number) => ({ at: `2026-08-0${day}T00:00:00Z`, who, text: 'x' });
   const from = Date.parse('2026-08-03T00:00:00Z');
   assert.equal(refusing([line('agent', 2), line('refused', 3)], from), true);

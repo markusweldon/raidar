@@ -20,6 +20,8 @@ A replay needs a report with real timestamps. If the report leaves gaps, the rep
 
 If the report says when the defenders noticed, add `real` (`who` and `at`) to `relive`. The ending then compares the visitor with them.
 
+Every replay needs a `brief`: who was hit (`hit`), the `way` in, the `ai` used and the `outcome`. Name the software and the CVE if the report does.
+
 ## Adding a publisher
 
 Add its feed to [`data/sources.json`](data/sources.json). `hosts` lists the only sites its links may point to. Then run `npm run collect` and read what it picks up.

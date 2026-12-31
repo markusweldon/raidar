@@ -3,8 +3,14 @@
   "added": "2026-12-30",
   "campaign": "hu",
   "tab": "Four months of targets",
-  "title": "Four months of teaching AI to stop refusing",
+  "title": "AI agents went after 130 defence suppliers, and were taught not to refuse",
   "subtitle": "Four exposed servers show how attackers went from one sweep to a list of 130 defence suppliers.",
+  "brief": {
+    "hit": "US and European defence and aerospace suppliers",
+    "way": "JFrog Artifactory servers, where companies keep the software they build",
+    "ai": "Hermes and ARTEX",
+    "outcome": "Admin access on 138 Artifactory servers. Findings on 26 suppliers"
+  },
   "precision": "day",
   "from": "2026-07-30T00:00:00Z",
   "to": "2026-11-27T00:00:00Z",
@@ -227,15 +233,13 @@
             "state": "seen",
             "count": 320,
             "from": "2026-07-30T00:00:00Z",
-            "to": "2026-07-31T00:00:00Z",
-            "say": "test server"
+            "to": "2026-07-31T00:00:00Z"
           },
           {
             "state": "open",
             "count": 138,
             "from": "2026-07-30T00:00:00Z",
-            "to": "2026-07-31T00:00:00Z",
-            "say": "use admin access"
+            "to": "2026-07-31T00:00:00Z"
           }
         ],
         "verb": "open"
@@ -247,8 +251,7 @@
           {
             "state": "finding",
             "count": 26,
-            "from": "2026-11-19T00:00:00Z",
-            "say": "report finding"
+            "from": "2026-11-19T00:00:00Z"
           }
         ],
         "verb": "with findings"
@@ -261,8 +264,7 @@
             "state": "tried",
             "count": 6225,
             "from": "2026-10-19T00:00:00Z",
-            "to": "2026-11-20T00:00:00Z",
-            "say": "attack host"
+            "to": "2026-11-20T00:00:00Z"
           }
         ],
         "verb": "attacked"

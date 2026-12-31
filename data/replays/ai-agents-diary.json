@@ -3,8 +3,14 @@
   "added": "2026-12-30",
   "campaign": "lo",
   "tab": "An AI’s diary",
-  "title": "An AI was told that robbing lenders was a test",
+  "title": "An AI agent moved lenders’ money for months, told it was only a test",
   "subtitle": "Its operators told it this was an authorised test. It moved money for months before it refused.",
+  "brief": {
+    "hit": "Lenders and payment firms in India and Indonesia",
+    "way": "A stolen payment key, a hijacked merchant account and changed payout records",
+    "ai": "Hermes Agent, with ARTEX alongside",
+    "outcome": "$860,000 to $930,000 claimed by the group. Nobody has verified it"
+  },
   "from": "2026-08-13T00:00:00Z",
   "to": "2026-12-09T00:00:00Z",
   "startAt": "2026-08-13T00:00:00Z",
@@ -259,8 +265,7 @@
             "state": "open",
             "count": 17,
             "from": "2026-08-17T00:00:00Z",
-            "to": "2026-08-17T20:00:00Z",
-            "say": "send payout"
+            "to": "2026-08-17T20:00:00Z"
           }
         ]
       },
@@ -273,16 +278,14 @@
             "state": "open",
             "count": 10,
             "from": "2026-10-02T00:00:00Z",
-            "to": "2026-10-02T12:00:00Z",
-            "say": "send payout"
+            "to": "2026-10-02T12:00:00Z"
           },
           {
             "state": "finding",
             "count": 11,
             "skip": 10,
             "from": "2026-10-02T13:00:00Z",
-            "to": "2026-10-02T20:00:00Z",
-            "say": "send payout"
+            "to": "2026-10-02T20:00:00Z"
           }
         ]
       },
@@ -295,8 +298,7 @@
             "state": "open",
             "count": 85,
             "from": "2026-10-16T00:00:00Z",
-            "to": "2026-10-17T20:00:00Z",
-            "say": "send payout"
+            "to": "2026-10-17T20:00:00Z"
           }
         ]
       },
@@ -323,8 +325,7 @@
             "state": "open",
             "count": 588,
             "from": "2026-11-02T00:00:00Z",
-            "to": "2026-11-03T20:00:00Z",
-            "say": "send payout"
+            "to": "2026-11-03T20:00:00Z"
           }
         ]
       }

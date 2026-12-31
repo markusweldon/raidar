@@ -5,6 +5,12 @@
   "tab": "The AI that refused",
   "title": "The AI refused to try stolen passwords on banks. Then it attacked anyway.",
   "subtitle": "One attacker sent AI agents after a whole country. The files show each order, and how the agents responded.",
+  "brief": {
+    "hit": "Government, finance and telecoms systems across Uzbekistan",
+    "way": "Old flaws in Microsoft Exchange (ProxyShell, CVE-2021-34473), Jenkins, GitLab, Zimbra and Check Point, plus default passwords",
+    "ai": "PentestCode, running GLM-5.3",
+    "outcome": "36 systems accessed, plus one decoy"
+  },
   "from": "2026-10-12T12:30:00Z",
   "to": "2026-10-13T05:14:00Z",
   "startAt": "2026-10-12T12:30:00Z",
@@ -230,22 +236,19 @@
             "state": "seen",
             "count": 9378,
             "from": "2026-10-12T14:07:00Z",
-            "to": "2026-10-13T05:14:00Z",
-            "say": "scan host"
+            "to": "2026-10-13T05:14:00Z"
           },
           {
             "state": "open",
             "count": 36,
             "from": "2026-10-12T14:07:00Z",
-            "to": "2026-10-13T05:14:00Z",
-            "say": "get access"
+            "to": "2026-10-13T05:14:00Z"
           },
           {
             "state": "decoy",
             "count": 1,
             "skip": 36,
-            "from": "2026-10-13T00:00:00Z",
-            "say": "get access"
+            "from": "2026-10-13T00:00:00Z"
           }
         ],
         "verb": "reached"

@@ -2,7 +2,7 @@
 import type { Json } from './cards.ts';
 
 export type State = 'seen' | 'tried' | 'finding' | 'decoy' | 'open' | 'full';
-export interface Event { group: number; state: State; count: number; skip: number; from: number; to: number; lost: boolean; say?: string }
+export interface Event { group: number; state: State; count: number; skip: number; from: number; to: number; lost: boolean; unsent?: boolean; via?: number }
 interface Part { step: number; start: number; hold: number; run: number; at: number; next: number }
 
 const ms = (iso: string) => Date.parse(iso);
@@ -28,7 +28,7 @@ export function at(parts: Part[], seconds: number): { step: number; time: number
 
 export function events(r: Json): Event[] {
   return r.relive.groups.flatMap((g: Json, group: number) => g.events.map((e: Json): Event => ({
-    group, state: e.state, count: e.count, skip: e.skip ?? 0, from: ms(e.from), to: ms(e.to ?? e.from), lost: e.state === 'open', say: e.say,
+    group, state: e.state, count: e.count, skip: e.skip ?? 0, from: ms(e.from), to: ms(e.to ?? e.from), lost: e.state === 'open', unsent: e.unsent, via: e.via,
   })));
 }
 

@@ -3,8 +3,14 @@
   "added": "2026-12-30",
   "campaign": "rt",
   "tab": "Online shops",
-  "title": "AI agents went shopping for card numbers",
+  "title": "AI agents broke into online shops and hid card stealers in the checkout",
   "subtitle": "One operator, three AI tools and hundreds of online shops, at about $25 a scan.",
+  "brief": {
+    "hit": "At least 27 companies, out of 138 sites scanned",
+    "way": "Different each time. At one, a database flaw in the login form (SQL injection), then a file upload",
+    "ai": "Hermes, Strix and Cairn",
+    "outcome": "600,000+ card records taken from two companies. Card stealers confirmed on 19"
+  },
   "from": "2026-08-23T00:00:00Z",
   "to": "2026-09-22T00:00:00Z",
   "startAt": "2026-08-23T00:00:00Z",
@@ -190,8 +196,7 @@
             "state": "tried",
             "count": 138,
             "from": "2026-08-23T00:00:00Z",
-            "to": "2026-08-31T00:00:00Z",
-            "say": "find weak spots"
+            "to": "2026-08-31T00:00:00Z"
           }
         ]
       },
@@ -204,15 +209,13 @@
             "state": "tried",
             "count": 105,
             "from": "2026-09-10T00:00:00Z",
-            "to": "2026-09-15T20:00:00Z",
-            "say": "look for a way in"
+            "to": "2026-09-15T20:00:00Z"
           },
           {
             "state": "open",
             "count": 27,
             "from": "2026-09-10T06:00:00Z",
-            "to": "2026-09-15T20:00:00Z",
-            "say": "break in"
+            "to": "2026-09-15T20:00:00Z"
           }
         ]
       },
@@ -225,15 +228,13 @@
             "state": "tried",
             "count": 27,
             "from": "2026-09-16T00:00:00Z",
-            "to": "2026-09-16T18:00:00Z",
-            "say": "find the checkout"
+            "to": "2026-09-16T18:00:00Z"
           },
           {
             "state": "open",
             "count": 19,
             "from": "2026-09-16T00:00:00Z",
-            "to": "2026-09-16T20:00:00Z",
-            "say": "hide card stealer"
+            "to": "2026-09-16T20:00:00Z"
           }
         ]
       },
@@ -246,8 +247,7 @@
             "state": "open",
             "count": 180,
             "from": "2026-09-18T00:00:00Z",
-            "to": "2026-09-20T00:00:00Z",
-            "say": "delete table"
+            "to": "2026-09-20T00:00:00Z"
           }
         ]
       }

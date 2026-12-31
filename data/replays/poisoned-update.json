@@ -3,8 +3,14 @@
   "added": "2026-12-30",
   "campaign": "dz",
   "tab": "Poisoned update",
-  "title": "The update you trusted was the attack",
+  "title": "Hackers used DEUTZ’s own updater to send out a password stealer",
   "subtitle": "Attackers took over the update service for engine software. Over a thousand devices installed what it sent.",
+  "brief": {
+    "hit": "Over 1,000 devices, at hundreds of companies using DEUTZ engine software",
+    "way": "The hacked update service for SerDia, the tool that diagnoses the engines",
+    "ai": "Possibly a copy of ARTEX",
+    "outcome": "Password-stealing scripts installed. What they took isn’t known"
+  },
   "from": "2026-12-02T19:00:00Z",
   "to": "2026-12-03T03:17:23Z",
   "startAt": "2026-12-02T19:00:00Z",
@@ -169,7 +175,7 @@
             "count": 20,
             "from": "2026-12-02T19:00:00Z",
             "to": "2026-12-03T00:50:00Z",
-            "say": "install update"
+            "via": 1
           },
           {
             "state": "open",
@@ -177,7 +183,7 @@
             "skip": 20,
             "from": "2026-12-03T01:00:00Z",
             "to": "2026-12-03T03:17:23Z",
-            "say": "install update"
+            "via": 1
           }
         ]
       },
@@ -189,8 +195,7 @@
           {
             "state": "open",
             "count": 1,
-            "from": "2026-12-02T19:00:00Z",
-            "say": "take over updates"
+            "from": "2026-12-02T19:00:00Z"
           }
         ]
       },
@@ -203,50 +208,43 @@
             "state": "finding",
             "count": 1,
             "skip": 0,
-            "from": "2026-12-03T01:34:06Z",
-            "say": "send version 8"
+            "from": "2026-12-03T01:34:06Z"
           },
           {
             "state": "finding",
             "count": 1,
             "skip": 1,
-            "from": "2026-12-03T01:47:26Z",
-            "say": "send version 9"
+            "from": "2026-12-03T01:47:26Z"
           },
           {
             "state": "finding",
             "count": 1,
             "skip": 2,
-            "from": "2026-12-03T02:14:10Z",
-            "say": "send version 10"
+            "from": "2026-12-03T02:14:10Z"
           },
           {
             "state": "finding",
             "count": 1,
             "skip": 3,
-            "from": "2026-12-03T02:26:25Z",
-            "say": "send version 11"
+            "from": "2026-12-03T02:26:25Z"
           },
           {
             "state": "finding",
             "count": 1,
             "skip": 4,
-            "from": "2026-12-03T03:00:23Z",
-            "say": "send version 12"
+            "from": "2026-12-03T03:00:23Z"
           },
           {
             "state": "finding",
             "count": 1,
             "skip": 5,
-            "from": "2026-12-03T03:08:29Z",
-            "say": "send version 13"
+            "from": "2026-12-03T03:08:29Z"
           },
           {
             "state": "finding",
             "count": 1,
             "skip": 6,
-            "from": "2026-12-03T03:17:23Z",
-            "say": "send version 14"
+            "from": "2026-12-03T03:17:23Z"
           }
         ]
       }

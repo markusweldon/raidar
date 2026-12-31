@@ -3,7 +3,7 @@
  * at build time from the reviewed data, so links, search engines and previews all get the full text.
  * Each page is the built index.html with a new head block and a new <main>.
  */
-import { attackUrl, campaignCard, claims, facts, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
+import { attackUrl, brief, campaignCard, claims, facts, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
 import { STAGE } from './stage.ts';
 
 export interface Page { path: string; title: string; description: string; main: string; card: { kicker: string; figure?: string; big: string; line: string } }
@@ -29,7 +29,7 @@ export function pages([campaigns, products, replays]: Data): Page[] {
     main: main('Attacks', `<h1>${c.title}</h1><p class="sub">${c.summary}</p>
 <div class="card pad fact"><div class="top"><span class="big">${c.figure}</span><span class="s">${c.figureLabel}</span></div>${facts(c)}</div>
 <section><h2>Claimed vs proven</h2><p class="lead">Attackers and their AI agents get things wrong too. This is what the evidence supports.</p>${claims(c)}</section>
-${list('Relive it', replays.filter((r) => r.campaign === c.id).map((r) => link(reliveUrl(r), r.title, r.subtitle)))}
+${list('Watch it', replays.filter((r) => r.campaign === c.id).map((r) => link(reliveUrl(r), r.title, r.subtitle)))}
 ${list('Software involved', products.filter((p) => p.campaigns.includes(c.id)).map((p) => link(softwareUrl(p), p.name, `<b>Do this first:</b> ${p.action}${cve(p)}`, status(p))))}`),
   }));
   const players = replays.map((r): Page => {
@@ -41,7 +41,7 @@ ${list('Software involved', products.filter((p) => p.campaigns.includes(c.id)).m
       card: { kicker: 'Replay', big: r.title, line: `Source: ${r.source.name}` },
       // The player's own heading becomes the page heading, and the steps are readable without scripts.
       main: main('Replays', `${STAGE.replace('id="stage"', `id="stage" data-only="${r.id}"`).replace(/<h2 id="title"><\/h2>/, `<h1 id="title">${r.title}</h1>`).replace(/<p class="s" id="subtitle"><\/p>/, `<p class="s" id="subtitle">${r.subtitle}</p>`).replace('id="note"></p>', () => `id="note">${r.note} Source: <a href="${r.source.url}">${r.source.name}</a>. All times are UTC.</p>`)}
-<p class="more"><a class="btn primary" href="${reliveUrl(r)}">Relive it full screen</a></p>
+<p class="more"><a class="btn primary" href="${reliveUrl(r)}">Watch it full screen</a></p>
 <section><h2>What happened, and what stops it</h2><ol class="story">${r.steps.map((s: Json) => `<li class="card row"><h3>${s.title}</h3><p>${s.text}</p><p><b>Your move: ${s.move.title[0].toLowerCase()}${s.move.title.slice(1)}.</b> ${s.move.text}</p></li>`).join('')}</ol></section>
 ${list('The attack behind it', [link(attackUrl(c), c.title, c.summary)])}
 ${list('More replays', replays.filter((x) => x !== r).map((x) => link(replayUrl(x), x.title, x.subtitle)))}`),
@@ -49,11 +49,11 @@ ${list('More replays', replays.filter((x) => x !== r).map((x) => link(replayUrl(
   });
   const relive = replays.map((r): Page => ({
     path: reliveUrl(r),
-    title: `Relive it: ${r.title}`,
+    title: `Watch: ${r.title}`,
     description: `${r.relive.you} ${r.subtitle}`,
-    card: { kicker: 'Relive it', big: r.title, line: `Source: ${r.source.name}` },
+    card: { kicker: 'Would you have caught it?', big: r.title, line: `Source: ${r.source.name}` },
     main: `<main class="relive" id="relive" data-id="${r.id}"><canvas id="world" aria-hidden="true"></canvas><div class="shade"></div>
-<div class="panel" id="intro"><p class="kick">Relive a real attack</p><h1>${r.title}</h1><p class="you">${r.relive.you}</p><div class="cta" id="begin"></div>
+<div class="panel" id="intro"><p class="kick">Would you have caught it?</p><h1>${r.title}</h1><p class="you">${r.relive.you}</p>${brief(r)}<div class="cta" id="begin"></div>
 <p class="s">${r.relive.note} Source: <a href="${r.source.url}">${r.source.name}</a>. <a href="${replayUrl(r)}">Read it as a page instead</a></p></div></main>`,
   }));
   const software = products.map((p): Page => ({

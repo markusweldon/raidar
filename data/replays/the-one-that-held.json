@@ -3,8 +3,14 @@
   "added": "2026-12-30",
   "campaign": "px",
   "tab": "The one that held",
-  "title": "48,000 requests in 13 minutes, and nothing opened",
+  "title": "An AI agent sent Perplexity 48,000 requests in 13 minutes, and got nothing",
   "subtitle": "An AI agent spent two weeks attacking Perplexity. Then the defenders found its server wide open.",
+  "brief": {
+    "hit": "Perplexity, which held, and two other companies, which didn’t",
+    "way": "Throwaway accounts, guessed addresses and disguised links (SSRF)",
+    "ai": "Cairn",
+    "outcome": "Nothing reached at Perplexity. Working access at the other two"
+  },
   "from": "2026-10-24T00:00:00Z",
   "to": "2026-11-08T00:00:00Z",
   "startAt": "2026-10-24T00:00:00Z",
@@ -186,8 +192,7 @@
             "state": "finding",
             "count": 40,
             "from": "2026-10-24T00:00:00Z",
-            "to": "2026-11-04T06:00:00Z",
-            "say": "sign up"
+            "to": "2026-11-04T06:00:00Z"
           }
         ]
       },
@@ -215,8 +220,7 @@
             "state": "tried",
             "count": 28000,
             "from": "2026-11-02T08:00:00Z",
-            "to": "2026-11-02T08:13:00Z",
-            "say": "is this open?"
+            "to": "2026-11-02T08:13:00Z"
           }
         ]
       }
@@ -233,7 +237,7 @@
     ],
     "looks": [
       0,
-      "all",
+      "eye",
       "eye",
       0,
       "eye",

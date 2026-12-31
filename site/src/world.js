@@ -1,15 +1,18 @@
 /**
- * The Relive scene, in plain WebGL2: a dark plain of servers under one red eye.
+ * The Relive scene, in plain WebGL2: a dark plain of servers round one black machine, the attacker's.
  * Each block is a machine counted in the report. Nothing here knows about dates or text.
  */
 const COLORS = { seen: 1, tried: 2, finding: 3, decoy: 3, open: 4, full: 5 };
-const FOV = 0.9, MAX_STREAKS = 220;
+const FOV = 0.9, TRAVEL = 0.8;
+/** Room for traces that fade, and for the ones that stay. */
+const FADE = 400, KEEP = 1600;
 
 const COMMON = `#version 300 es
 precision highp float;
 uniform mat4 view; uniform mat4 proj; uniform vec3 cam; uniform float now, beam, reach; uniform vec2 screen;
 const vec3 BG=vec3(.026,.036,.058), RED=vec3(1.,.22,.24), AMBER=vec3(1.,.74,.2), LIME=vec3(.78,.96,.2), STEEL=vec3(.36,.45,.6);
 float sweep(vec2 p){float r=length(p)/(reach*1.3),d=beam-r;return exp(-pow(d*(d>0.?5.:16.),2.))*smoothstep(1.,.45,r);}
+float tall(){return reach*.16+4.6;}
 float fog(vec3 p){return exp(-pow(distance(p,cam)/(reach*2.3+16.),2.));}`;
 
 const BLOCK_V = `${COMMON}
@@ -42,29 +45,40 @@ in vec2 G; out vec4 o; float line(float x,float w){float f=fwidth(x);return 1.-s
 void main(){float r=length(G),s=sweep(G); float ring=line(r/(reach*.25),.004)*step(r,reach*1.3), grid=max(line(G.x*.25,.006),line(G.y*.25,.006));
  vec3 c=BG+STEEL*(grid*.05+ring*.16+grid*s*.3)+RED*s*.07+RED*.2*exp(-r/(reach*.2));
  o=vec4(mix(BG,c,fog(vec3(G.x,0,G.y))),1);}`;
-/* soft lights: glows on lit blocks, and the eye itself */
+/* soft lights: glows on lit blocks, and round the attacker's machine */
 const GLOW_V = `${COMMON}
-layout(location=2) in vec4 at; layout(location=3) in vec2 state; uniform float eye,mood; out vec2 Q; flat out vec4 C; flat out float E;
+layout(location=2) in vec4 at; layout(location=3) in vec2 state; uniform float self,mood; out vec2 Q; flat out vec4 C; flat out float E;
 void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; float age=max(now-state.y,0.); vec3 p; float size;
- if(eye>.5){p=vec3(0,reach*.42+3.,0);size=reach*.2+1.6;C=vec4(mix(RED,LIME,mood),1);}
+ if(self>.5){p=vec3(0,tall()*.55,0);size=tall()*1.15;C=vec4(mix(RED,LIME,mood),1);}
  else{p=vec3(at.x,at.w*1.1,at.y);float f=exp(-age*2.2);size=at.z*(2.+2.2*f);C=vec4(state.x>3.5?RED:AMBER,state.x>2.5?.16+.5*f:0.);if(state.x>1.5&&state.x<2.5){C=vec4(AMBER,.4*exp(-age*3.2));size=at.z*2.6;};if(C.a<.01||now<state.y)size=0.;C.a*=fog(p);}
- vec4 v=view*vec4(p,1);v.xy+=q*size;Q=q;E=eye;gl_Position=proj*v;}`;
+ vec4 v=view*vec4(p,1);v.xy+=q*size;Q=q;E=self;gl_Position=proj*v;}`;
 const GLOW_F = `${COMMON}
 in vec2 Q; flat in vec4 C; flat in float E; uniform float fire,mood; out vec4 o;
-void main(){float r=length(Q); if(r>1.)discard; if(E<.5){o=vec4(C.rgb*C.a*pow(1.-r,2.4),0);return;}
- float a=atan(Q.y,Q.x), core=smoothstep(.15,.11,r), lens=smoothstep(.02,.0,abs(r-.2)), rim=smoothstep(.012,.0,abs(r-.4));
- float blades=smoothstep(.04,.12,abs(fract((a+now*.12)*.95493+r*1.6)-.5))*smoothstep(.22,.25,r)*smoothstep(.38,.35,r);
- vec3 c=C.rgb*(core*(1.1+.7*fire)+lens*.5+rim*.75+blades*(.1+.16*fire)+(.45+.4*fire)*pow(1.-r,3.)); c+=mix(vec3(1.,.8,.75),vec3(1.),mood)*smoothstep(.08,.0,r); o=vec4(c*(.94+.06*sin(now*2.)),0);}`;
-/* the agents: streaks that arc from the eye to a machine */
-const STREAK_V = `${COMMON}
-layout(location=2) in vec4 to; layout(location=3) in vec2 info; out float U,V; flat out float K;
-float b0(){return length(vec3(to.x,to.y-reach*.42-3.,to.z));}
-vec3 path(float t){vec3 a=vec3(0,reach*.42+3.,0),b=vec3(to.x,to.y,to.z),m=mix(a,b,.45)+vec3(0,reach*.18+1.,0);return mix(mix(a,m,t),mix(m,b,t),t);}
-void main(){float u=float(gl_VertexID>>1)/20.,side=float(gl_VertexID&1)*2.-1.,age=(now-to.w)/info.y,head=age*1.35,t=clamp(head-.35*(1.-u),0.,1.);
- vec4 p=proj*view*vec4(path(t),1),q=proj*view*vec4(path(min(t+.01,1.01)),1);vec2 d=normalize((q.xy/q.w-p.xy/p.w)*screen+vec2(1e-5));
- p.xy+=vec2(-d.y,d.x)/screen*side*(.5+.9*u)*p.w*1.3;V=t*b0()*1.6;U=(age<0.||age>1.)?0.:u*u*smoothstep(1.,.8,age);K=info.x;if(p.w<.2)U=0.;gl_Position=p;}`;
-const STREAK_F = `${COMMON}
-in float U,V; flat in float K; out vec4 o; void main(){o=vec4((K>.5?RED:mix(STEEL*1.4,AMBER,.35))*U*.8*smoothstep(.62,.45,abs(fract(V)-.5)*2.),0);}`;
+void main(){float r=length(Q); if(r>1.)discard; o=E<.5?vec4(C.rgb*C.a*pow(1.-r,2.4),0):vec4(C.rgb*(.13+.2*fire)*pow(1.-r,2.),0);}`;
+/* what the agents do: traces along the floor, each with one bend, like a circuit board. Failures fade; break-ins stay lit. */
+const TRACE_V = `${COMMON}
+layout(location=2) in vec4 ends; layout(location=3) in vec3 info; out float D,U; out vec3 P; flat out float L,T,K;
+void main(){vec2 a=ends.xy,b=ends.zw,d=b-a,turn=sign(d)*min(abs(d.x),abs(d.y)); bool early=fract(sin(dot(b,vec2(12.9898,78.233)))*43758.5453)>.5;
+ vec2 c=early?a+turn:b-turn; float before=length(c-a); bool one=gl_VertexID<6; int v=gl_VertexID%6; vec2 p=one?a:c,q=one?c:b; float len=length(q-p);
+ vec2 dir=len>1e-4?(q-p)/len:vec2(1,0); float x=(v==1||v==2||v==4)?1.:0., y=(v==2||v==4||v==5)?1.:-1., w=max(reach*.0018+.035,distance(cam,vec3(p.x,0,p.y))*.0014), run=mix(-w,len+w,x);
+ vec2 g=p+dir*run+vec2(-dir.y,dir.x)*y*w; P=vec3(g.x,.03,g.y); D=(one?0.:before)+run; U=y; L=before+length(b-c); K=info.z; gl_Position=info.y>0.&&now>=info.x?proj*view*vec4(P,1):vec4(2,2,2,1); T=now-info.x;}`;
+const TRACE_F = `${COMMON}
+in float D,U; in vec3 P; flat in float L,T,K; out vec4 o;
+void main(){float head=L*min(1.,T/${TRAVEL}), after=max(T-${TRAVEL},0.); if(D>head+.05)discard;
+ float tip=T<${TRAVEL}?exp(-(head-D)/(reach*.05+.4)):0., pulse=pow(.5+.5*sin(D*(9./(reach*.3+3.))-now*3.),12.);
+ float body=K>1.5?.6+.5*exp(-after*2.)+.22*pulse:K>.5?.2+.5*exp(-after*2.):.45*exp(-after*2.4);
+ vec3 c=K>1.5?RED:mix(STEEL*1.3,AMBER,.6); o=vec4(mix(c,vec3(1),tip*.35)*(body+tip*.9)*smoothstep(1.,.55,abs(U))*fog(P),0);}`;
+/* the attacker: one more computer, black, with a light down each side */
+const SLAB_V = `${COMMON}
+layout(location=0) in vec3 pos; layout(location=1) in vec3 normal; out vec3 P,N,L;
+void main(){float h=tall(); P=vec3(pos.x*h*.2,(pos.y+.5)*h,pos.z*h*.2); N=normal; L=pos; gl_Position=proj*view*vec4(P,1);}`;
+const SLAB_F = `${COMMON}
+in vec3 P,N,L; uniform float fire,mood; out vec4 o;
+void main(){float x=abs(abs(N.x)>.5?L.z:L.x), y=L.y+.5, side=1.-step(.5,abs(N.y)); vec3 lamp=mix(RED,LIME,mood);
+ vec3 c=vec3(.012,.015,.022)+STEEL*(.05*max(dot(N,normalize(cam-P)),0.)+.3*smoothstep(.46,.5,max(x,side*abs(L.y)))); 
+ float ends=smoothstep(.05,.09,y)*smoothstep(.95,.91,y), wave=exp(-pow((fract(now*.4)-1.+y)*7.,2.));
+ c+=side*ends*(mix(lamp,vec3(1),.25)*smoothstep(.05,.03,x)*(.8+.8*fire+.6*wave)+lamp*exp(-x*11.)*(.16+.2*fire));
+ o=vec4(mix(BG,c,fog(P)),1);}`;
 
 const CUBE = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0]].flatMap((n) => {
   const u = n[1] ? [1, 0, 0] : [n[2], 0, -n[0]], v = n[1] ? [0, 0, -n[1]] : [0, 1, 0];
@@ -75,7 +89,7 @@ const CUBE = [[0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0]].flatMap((
 function place(groups) {
   const small = groups.map((g, i) => [g, i]).filter(([g]) => g.count <= 400), size = (g) => (groups.every((x) => x.count === 1) ? 2.6 : g.count <= 12 ? 1.5 : 0.95);
   const side = (g) => Math.ceil(Math.sqrt(g.count)) * size(g) * 1.75, all = small.reduce((n, [g]) => n + side(g) + 3, 0);
-  const ring = small.length > 1 ? Math.max(all / (Math.PI * 2), Math.max(...small.map(([g]) => side(g))) * 0.62 + 1.5) : 0;
+  const widest = Math.max(0, ...small.map(([g]) => side(g))), ring = small.length ? Math.max(all / (Math.PI * 2), widest * 0.7 + 2.4) : 0; // the middle is the attacker's
   const spots = [], centers = [];
   let turn = -Math.PI / 2;
   for (const [g, i] of small) {
@@ -114,7 +128,7 @@ export function shuffle(count) {
 export function world(canvas, groups, calm, mark) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return null;
-  const { spots, centers, reach } = place(groups), eyeAt = [0, reach * 0.42 + 3, 0];
+  const { spots, centers, reach } = place(groups), tall = reach * 0.16 + 4.6;
   const program = (v, f) => {
     const p = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) {
@@ -124,60 +138,48 @@ export function world(canvas, groups, calm, mark) {
     }
     gl.linkProgram(p);
     const names = {};
-    for (const n of ['view', 'proj', 'cam', 'now', 'beam', 'reach', 'screen', 'eye', 'own', 'mood', 'fire']) names[n] = gl.getUniformLocation(p, n);
+    for (const n of ['view', 'proj', 'cam', 'now', 'beam', 'reach', 'screen', 'self', 'own', 'mood', 'fire']) names[n] = gl.getUniformLocation(p, n);
     return { p, names };
   };
-  const blocks = program(BLOCK_V, BLOCK_F), floor = program(FLOOR_V, FLOOR_F), glow = program(GLOW_V, GLOW_F), streak = program(STREAK_V, STREAK_F);
+  const blocks = program(BLOCK_V, BLOCK_F), floor = program(FLOOR_V, FLOOR_F), glow = program(GLOW_V, GLOW_F), trace = program(TRACE_V, TRACE_F), slab = program(SLAB_V, SLAB_F);
   const buffer = (data, usage = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage); return b; };
   const attribute = (b, i, n, stride, offset, each) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, offset * 4); gl.vertexAttribDivisor(i, each); };
   const vao = (set) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); set(); gl.bindVertexArray(null); return v; };
-  const state = new Float32Array(spots.length * 2).fill(0), runs = new Float32Array(MAX_STREAKS * 6).fill(-99);
+  const state = new Float32Array(spots.length * 2).fill(0), runs = new Float32Array((FADE + KEEP) * 7);
   const cubeB = buffer(new Float32Array(CUBE)), atB = buffer(new Float32Array(spots.flatMap((s) => [s.x, s.z, s.w, s.h]))), stateB = buffer(state, gl.DYNAMIC_DRAW), runB = buffer(runs, gl.DYNAMIC_DRAW);
   const blockV = vao(() => { attribute(cubeB, 0, 3, 6, 0, 0); attribute(cubeB, 1, 3, 6, 3, 0); attribute(atB, 2, 4, 4, 0, 1); attribute(stateB, 3, 2, 2, 0, 1); });
   const glowV = vao(() => { attribute(atB, 2, 4, 4, 0, 1); attribute(stateB, 3, 2, 2, 0, 1); });
-  const runV = vao(() => { attribute(runB, 2, 4, 6, 0, 1); attribute(runB, 3, 2, 6, 4, 1); }), empty = vao(() => {});
+  const runV = vao(() => { attribute(runB, 2, 4, 7, 0, 1); attribute(runB, 3, 3, 7, 4, 1); }), empty = vao(() => {});
 
   const index = groups.map(() => []);
   spots.forEach((s, i) => index[s.group].push(i));
   const own = mark ? index[mark[0]][mark[1]] : -1;
-  let now = 0, mood = 0, fire = 0, open = 0, opening = false, refusing = false, dirty = false, flights = [], spoke = -9, slot = 0, spare = 60, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
+  let now = 0, mood = 0, fire = 0, open = 0, opening = false, refusing = false, dirty = false, drawn = false, fading = 0, kept = 0, spare = 60, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
   const mouse = [0, 0];
   const shot = { target: [0, 0, 0], dist: reach * 2, pitch: 0.5, yaw: 0.4 }, goal = structuredClone(shot);
 
-  /** Machines change state. When it's live, the instruction that did it (`say`) flies there from the eye. */
-  function set(group, k, name, live, say) {
-    const i = index[group][k], value = COLORS[name];
+  /** Machine `k` changes state for event `e`. A trace runs to it first: from the attacker, or from the group named in `via`. */
+  function set(e, k, live) {
+    const i = index[e.group][k], value = COLORS[e.state], kind = value > 3 ? 2 : value > 2 ? 1 : 0, moving = live && !calm && !e.unsent;
     if (state[i * 2] >= value) return;
-    // Only a few carry their words at once, slowly enough to read.
-    const worded = live && say && flights.length < 7 && now - spoke > 0.28, time = worded ? 2 : 0.95;
     state[i * 2] = value;
-    state[i * 2 + 1] = live && !calm && say ? now + time * 0.74 : live ? now : -99;
+    state[i * 2 + 1] = moving ? now + TRAVEL * 0.92 : live ? now : -99;
     dirty = true;
-    if (!live || calm || !say) return;
-    fire = 1;
-    // In a flood, only as many lines as can finish their flight before their place is needed again.
-    if (!worded && spare < 1) return;
-    spare--;
-    const s = spots[i];
-    runs.set([s.x, s.h, s.z, now, value > 3 ? 1 : 0, time], (slot++ % MAX_STREAKS) * 6);
-    gl.bindBuffer(gl.ARRAY_BUFFER, runB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, runs);
-    if (worded) { flights.push({ say, hot: value > 3, to: [s.x, s.h, s.z], start: now, time }); spoke = now; }
-  }
-
-  /** Where each travelling instruction is now, at the head of its line. */
-  function words() {
-    flights = flights.filter((f) => (now - f.start) / f.time < 0.8);
-    return flights.map((f) => {
-      const t = Math.min(1, ((now - f.start) / f.time) * 1.35), mid = f.to.map((x, i) => eyeAt[i] * 0.55 + x * 0.45 + (i === 1 ? reach * 0.18 + 1 : 0));
-      return { ...f, t, at: f.to.map((x, i) => eyeAt[i] * (1 - t) ** 2 + 2 * mid[i] * t * (1 - t) + x * t * t) };
-    });
+    if (e.unsent || (!kind && !moving)) return;
+    if (moving) fire = 1;
+    // In a flood, only as many fading traces as can finish before their place is needed again.
+    if (!kind && spare < 1) return;
+    if (!kind) spare--;
+    const { x, z } = spots[i], from = e.via === undefined ? { x: 0, z: 0 } : spots[index[e.via][0]];
+    runs.set([from.x, from.z, x, z, moving ? now : -99, 1, kind], (kind ? FADE + (kept++ % KEEP) : fading++ % FADE) * 7);
+    drawn = true;
   }
 
   /** look: 'all', 'eye', 'mine' or a group number */
   function look(what, mine, cut) {
     const wide = canvas.clientWidth > 860, far = wide ? 1 : 1.35;
     if (what === 'mine' && mine) Object.assign(goal, { target: [mine.x, mine.h * 0.7, mine.z], dist: 7.5 * far, pitch: 0.16, yaw: Math.atan2(mine.z, mine.x) + 0.45 });
-    else if (what === 'eye') Object.assign(goal, { target: [0, eyeAt[1] * 0.72, 0], dist: (reach * 0.75 + 9) * far, pitch: 0.06 });
+    else if (what === 'eye') Object.assign(goal, { target: [0, tall * 0.5, 0], dist: (tall * 2.3 + 6) * far, pitch: 0.16 });
     else if (centers[what]) { const [x, z, r] = centers[what]; Object.assign(goal, { target: [x, 0.8, z], dist: (Math.min(r, 22) * 1.75 + (groups[what].count === 1 ? 14 : 7)) * far, pitch: 0.4, ...(groups[what].count === 1 && { yaw: Math.atan2(z, x) + 0.5 }) }); }
     else Object.assign(goal, { target: [0, reach * 0.06, 0], dist: (reach * 1.55 + 8) * far, pitch: 0.5 });
     if (cut) Object.assign(shot, structuredClone(goal));
@@ -207,6 +209,7 @@ export function world(canvas, groups, calm, mark) {
     fire *= Math.exp(-dt * 4);
     const beam = calm ? 0.45 : (now * 0.16) % 1.3;
     if (dirty) { gl.bindBuffer(gl.ARRAY_BUFFER, stateB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, state); dirty = false; }
+    if (drawn) { gl.bindBuffer(gl.ARRAY_BUFFER, runB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, runs); drawn = false; }
     const use = ({ p, names }) => {
       gl.useProgram(p);
       gl.uniformMatrix4fv(names.view, false, view); gl.uniformMatrix4fv(names.proj, false, proj); gl.uniform3fv(names.cam, cam);
@@ -214,12 +217,15 @@ export function world(canvas, groups, calm, mark) {
       return names;
     };
     gl.viewport(0, 0, W, H); gl.clearColor(0.026, 0.036, 0.058, 1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-    use(floor); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.depthMask(false); use(floor); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true);
     gl.uniform1i(use(blocks).own, own); gl.bindVertexArray(blockV); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, spots.length);
-    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
-    const n = use(glow); gl.uniform1f(n.eye, 0); gl.bindVertexArray(glowV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, spots.length);
-    use(streak); gl.bindVertexArray(runV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 42, MAX_STREAKS);
-    use(glow); gl.uniform1f(n.eye, 1); gl.uniform1f(n.mood, mood); gl.uniform1f(n.fire, fire); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    use(slab); gl.bindVertexArray(blockV); gl.drawArrays(gl.TRIANGLES, 0, 30);
+    // The brightest trace wins where they overlap, so a thousand of them don't turn white.
+    gl.enable(gl.BLEND); gl.depthMask(false); gl.blendEquation(gl.MAX);
+    use(trace); gl.bindVertexArray(runV); gl.drawArraysInstanced(gl.TRIANGLES, 0, 12, FADE + KEEP);
+    gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE);
+    const n = use(glow); gl.uniform1f(n.self, 0); gl.bindVertexArray(glowV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, spots.length);
+    use(glow); gl.uniform1f(n.self, 1); gl.uniform1f(n.mood, mood); gl.uniform1f(n.fire, fire); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindVertexArray(null);
   }
 
@@ -231,14 +237,14 @@ export function world(canvas, groups, calm, mark) {
     return [((proj[0] * v[0] + proj[8] * v[2]) / -v[2] / 2 + 0.5) * canvas.clientWidth, (0.5 - (proj[5] * v[1] + proj[9] * v[2]) / -v[2] / 2) * canvas.clientHeight];
   }
   return {
-    set, look, frame, screen, mouse, words,
+    set, look, frame, screen, mouse,
     /** make room for the log once the show starts */
     room() { opening = true; },
-    /** just above the attacker's eye */
-    eye: [0, eyeAt[1] + (reach * 0.2 + 1.6) * 0.55, 0],
-    /** the eye turns green while an agent is refusing */
+    /** just above the attacker's machine */
+    eye: [0, tall * 1.08, 0],
+    /** its light turns green while an agent is refusing */
     refuse(on) { refusing = on; },
-    clear() { flights = []; state.fill(0); runs.fill(-99); dirty = true; gl.bindBuffer(gl.ARRAY_BUFFER, runB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, runs); },
+    clear() { state.fill(0); runs.fill(0); fading = kept = 0; dirty = drawn = true; },
     spot: (group, k) => spots[index[group][k]],
     label: (group) => { const [x, z, r] = centers[group]; return groups[group].count > 400 ? [reach * 0.8, 1.5, reach * 0.55] : [x, groups[group].count === 1 ? 5.4 : 3 + r * 0.42, z]; },
   };
