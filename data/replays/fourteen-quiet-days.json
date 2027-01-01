@@ -187,6 +187,7 @@
     "lost": "{n} of the 8 stolen logins had been used",
     "tally": 0,
     "mine": {
+      "name": "Your Amazon account",
       "group": 1,
       "rank": 3
     },

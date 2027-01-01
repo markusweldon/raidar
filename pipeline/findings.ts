@@ -12,6 +12,9 @@ const row = (all: number) => ({ label, note, found, why }: Row) => `<details cla
 /** Where a time sits between 5 minutes and 4 days. Each step along is a multiple, not an amount, so minutes and days both fit. */
 export const along = (hours: number) => ((Math.log(hours * 12) / Math.log(96 * 12)) * 100).toFixed(1);
 export const TICKS: [hours: number, label: string][] = [[1 / 6, '10 min'], [1, '1 hour'], [6, '6 hours'], [24, '1 day']];
+/** The times as plain lines, for the share picture and for browsers without 3D. */
+export const lanes = (hours: number[]) => { const W = 560, H = 380, step = H / hours.length; return `<svg xmlns="http://www.w3.org/2000/svg" class="lanes-art" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="run"><stop stop-color="#ff4d4f" stop-opacity=".08"/><stop offset="1" stop-color="#ff4d4f"/></linearGradient></defs>${hours.map((h, i) => { const x = (Number(along(h)) / 100) * (W - 24) + 12, y = step * (i + 0.5); return `<rect y="${y - 7}" width="${W}" height="14" rx="7" fill="#151c2a"/><rect y="${y - 7}" width="${x}" height="14" rx="7" fill="url(#run)"/><circle cx="${x}" cy="${y}" r="13" fill="#ff4d4f"/>`; }).join('')}</svg>`; };
+const length = (h: number) => (h < 1 ? `${Math.round(h * 60)} min` : `${Math.ceil(h)} h`);
 const chart = (rows: Row[], all: number) => `<div class="card counts">${rows.filter((r) => r.found.length).map(row(all)).join('')}</div>`;
 const most = (rows: Row[]) => rows.toSorted((a, b) => b.found.length - a.found.length);
 
@@ -36,7 +39,7 @@ export function numbers(campaigns: Json[]) {
  * What a finding says as `big` `of` `heading`: "2" "of 30" "are known to have used a brand new flaw".
  * `title` is the same thing as a sentence that makes sense alone, in a link or a picture.
  */
-export interface Finding { id: string; tone: 'red' | 'lime'; big: string; of: string; heading: string; title: string; lead: string; shape?: Shape; groups?: Group[]; /** Times to draw as lanes instead. */ hours?: number[]; body: string }
+export interface Finding { id: string; tone: 'red' | 'lime'; big: string; of: string; heading: string; title: string; lead: string; shape?: Shape; groups?: Group[]; /** Or times, to race against each other. */ hours?: number[]; timed?: Json[]; body: string }
 
 /** Three of the findings, for the home page. */
 export function highlights(campaigns: Json[]): string {
@@ -74,8 +77,8 @@ export function shareable(campaigns: Json[]): Finding[] {
     {
       id: 'pace', tone: 'red', big: `${Math.round(n.timed[0]!.pattern.hours * 60)}`, of: 'minutes', heading: 'at the fastest. Others took days.', title: 'Some AI attacks took minutes, others took days',
       lead: `${count(n.timed.length, 'report')} time the attack. Each one starts and stops the clock at a different point, so compare them loosely.`,
-      hours: n.timed.map((c) => c.pattern.hours),
-      body: `<ol class="lanes"><li class="ticks-row" aria-hidden="true"><div>${TICKS.map(([h, label]) => `<i style="left:${along(h)}%">${label}</i>`).join('')}</div></li>${n.timed.map((c) => `<li><div class="run" aria-hidden="true"><i style="width:${along(c.pattern.hours)}%"></i></div><p><b>${c.pattern.hours < 1 ? `${Math.round(c.pattern.hours * 60)} min` : `${Math.ceil(c.pattern.hours)} h`}</b> ${c.pattern.speed}<small>${name(c)}</small></p></li>`).join('')}</ol><p class="s note">The scale is stretched so that minutes and days both fit.</p>`,
+      hours: n.timed.map((c) => c.pattern.hours), timed: n.timed,
+      body: `<ol class="lanes"><li class="ticks-row" aria-hidden="true"><div>${TICKS.map(([h, label]) => `<i style="left:${along(h)}%">${label}</i>`).join('')}</div></li>${n.timed.map((c) => `<li><div class="run" aria-hidden="true"><i style="width:${along(c.pattern.hours)}%"></i></div><p><b>${length(c.pattern.hours)}</b> ${c.pattern.speed}<small>${name(c)}</small></p></li>`).join('')}</ol><p class="s note">The scale is stretched so that minutes and days both fit.</p>`,
     },
     {
       id: 'defences', tone: 'lime', shape: 'barrier', big: `${stopped.length}`, of: `of ${all}`, heading: 'ran into something that stopped or slowed them', title: `Something stopped or slowed ${stopped.length} of ${all} documented AI attacks`,
@@ -102,22 +105,24 @@ const limits = (campaigns: Json[]) => `These are the attacks somebody caught and
 /** Without scripts the button is a plain link to the finding's own page. */
 const sharing = (f: Finding) => `<p class="cta sharing"><a class="btn share" href="${findingUrl(f)}" data-title="${f.title}">Share this finding</a><a class="btn" href="/og/findings-${f.id}.png" download="raidar-${f.id}.png">Get the picture</a></p>`;
 const headline = (f: Finding) => `<b class="giant">${f.big} <small>${f.of}</small></b> ${f.heading}`;
+const attribute = (data: unknown) => JSON.stringify(data).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 /** What the 3D scene needs: the same groups, as names and addresses. The drawing stays for browsers without 3D. */
-const scene = (f: Finding, more = '') => `<div class="art scene3" data-shape="${f.shape}" data-groups="${JSON.stringify(f.groups!.map((g) => ({ label: g.label, tone: g.tone, names: g.found.map((c) => [attackUrl(c), c.title]) }))).replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"><div class="view"><canvas aria-hidden="true"></canvas>${figure(f.shape!, f.groups!)}</div>${more}</div>`;
+const scene = (f: Finding, more = '') => `<div class="art scene3" data-shape="${f.shape}" data-groups="${attribute(f.groups!.map((g) => ({ label: g.label, tone: g.tone, names: g.found.map((c) => [attackUrl(c), c.title]) })))}"><div class="view"><canvas aria-hidden="true"></canvas>${figure(f.shape!, f.groups!)}</div>${more}</div>`;
 /** The drawing repeats what the key and the lists below it say, so screen readers and keyboards skip it. */
-const drawing = (f: Finding) => (f.groups ? scene(f, '<p class="s peek">Each server is one attack. Pick one to open it.</p>') : '');
+const drawing = (f: Finding) => (f.groups ? scene(f, '<p class="s peek">Each server is one attack. Pick one to open it.</p>')
+  : `<div class="art scene3" data-shape="race" data-groups="${attribute(f.timed!.map((c) => ({ label: length(c.pattern.hours), tone: 'red', share: Number(along(c.pattern.hours)) / 100, names: [[attackUrl(c), c.title]] })))}"><div class="view"><canvas aria-hidden="true"></canvas>${lanes(f.hours!)}<p class="elapsed" aria-hidden="true"><small>Time since the start</small><span></span></p></div><p class="s peek">Each row is one attack, racing to its finish. The clock speeds up as it goes.</p></div>`);
 const legend = (f: Finding) => (f.groups ? `<ul class="legend">${f.groups.filter((g) => g.found.length).map((g) => `<li><i style="background:${PAINT[g.tone][0]};border-color:${PAINT[g.tone][1]}"></i>${g.label} <b>${g.found.length}</b></li>`).join('')}</ul>` : '');
-const proof = (f: Finding, open = false) => (f.groups ? `<details class="behind"${open ? ' open' : ''}><summary>See the attacks behind it</summary>${f.body}</details>` : f.body);
+const proof = (f: Finding, open = false) => `<details class="behind"${open ? ' open' : ''}><summary>See the attacks behind it</summary>${f.body}</details>`;
 
 /** One finding by itself: what a shared link opens. */
-export const findingMain = (f: Finding, campaigns: Json[]) => `<div class="finding f-${f.tone}${f.groups ? '' : ' wide'}"><div class="words"><h1>${f.title}</h1><p class="sub">${f.lead}</p>${legend(f)}${sharing(f)}</div>${drawing(f)}</div>${proof(f, true)}
+export const findingMain = (f: Finding, campaigns: Json[]) => `<div class="finding f-${f.tone}"><div class="words"><h1>${f.title}</h1><p class="sub">${f.lead}</p>${legend(f)}${sharing(f)}</div>${drawing(f)}</div>${proof(f, true)}
 <div class="card pad fact"><h2>What this can’t tell you</h2><p>${limits(campaigns)}</p><p class="s">Every attack’s page links to the report we counted. <a href="https://github.com/markusweldon/raidar/issues">Tell us if we got one wrong</a>.</p></div>
 <section><h2>More findings</h2><ul class="says findlist">${shareable(campaigns).filter((x) => x.id !== f.id).map((x) => `<li><a href="${findingUrl(x)}">${x.title}</a></li>`).join('')}</ul><p class="more"><a class="btn primary" href="/findings">See them all together</a></p></section>`;
 
 export function findings(campaigns: Json[]): string {
   const n = numbers(campaigns), list = shareable(campaigns);
   const section = (id: string, heading: string, lead: string, body: string) => `<section id="${id}"><h2>${heading}</h2><p class="lead">${lead}</p>${body}</section>`;
-  const show = (...ids: string[]) => ids.map((id) => { const f = list.find((x) => x.id === id)!; return `<section id="${f.id}" class="f-${f.tone}"><div class="finding${f.groups ? '' : ' wide'}"><div class="words"><h2>${headline(f)}</h2><p class="lead">${f.lead}</p>${legend(f)}${sharing(f)}</div>${drawing(f)}</div>${proof(f)}</section>`; }).join('\n');
+  const show = (...ids: string[]) => ids.map((id) => { const f = list.find((x) => x.id === id)!; return `<section id="${f.id}" class="f-${f.tone}"><div class="finding"><div class="words"><h2>${headline(f)}</h2><p class="lead">${f.lead}</p>${legend(f)}${sharing(f)}</div>${drawing(f)}</div>${proof(f)}</section>`; }).join('\n');
   return `<h1>What ${n.all} documented AI attacks have in common</h1><p class="sub">We went back to every original report, asked the same questions of each, and counted the answers. Every server in these scenes is a real attack. Pick one to open it.</p>
 <div class="card pad fact"><h2>What this can’t tell you</h2><p>${limits(campaigns)}</p></div>
 ${show('grades', 'split', 'way-in', 'pace', 'defences')}

@@ -17,9 +17,9 @@ const dir = new URL('./scenes/', import.meta.url), browser = await chromium.laun
 // Motion off: every server is lit and the camera stands still.
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'reduce' });
 await page.goto('http://localhost:4391/findings');
-await page.addStyleTag({ content: '.scene3::before{display:none}.nav{display:none}' });
+await page.addStyleTag({ content: '.scene3::before{display:none}.nav,.elapsed{display:none!important}' });
 for (const file of readdirSync(dir)) rmSync(new URL(file, dir));
-for (const f of shareable(loadAll()[0]!).filter((x) => x.groups)) {
+for (const f of shareable(loadAll()[0]!)) {
   const view = page.locator(`#${f.id} .view`);
   await view.scrollIntoViewIfNeeded();
   await page.locator(`#${f.id} .scene3.on`).waitFor();

@@ -160,7 +160,7 @@ export function world(canvas, groups, calm, mark, stage) {
   const index = groups.map(() => []);
   spots.forEach((s, i) => index[s.group].push(i));
   const own = mark ? index[mark[0]][mark[1]] : -1;
-  let now = 0, mood = 0, fire = 0, open = 0, opening = false, refusing = false, dirty = false, drawn = false, fading = 0, kept = 0, spare = 60, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
+  let now = 0, mood = 0, fire = 0, high = 0.2, open = 0, opening = false, refusing = false, dirty = false, drawn = false, fading = 0, kept = 0, spare = 60, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
   const mouse = [0, 0];
   const shot = stage ? structuredClone(stage.view) : { target: [0, 0, 0], dist: reach * 2, pitch: 0.5, yaw: 0.4 }, goal = structuredClone(shot);
 
@@ -211,7 +211,7 @@ export function world(canvas, groups, calm, mark, stage) {
     view = new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, cam), -dot(y, cam), -dot(z, cam), 1]);
     // Shift the picture so the text and the log never cover its subject.
     open += ((opening ? 1 : 0) - open) * (calm ? 1 : ease);
-    proj = new Float32Array([f / (W / H), 0, 0, 0, 0, f, 0, 0, stage ? stage.shift ?? 0 : wide ? -0.3 + open * 0.17 : 0, stage || wide ? 0 : -0.2 + open * 0.16, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]);
+    proj = new Float32Array([f / (W / H), 0, 0, 0, 0, f, 0, 0, stage ? stage.shift ?? 0 : wide ? -0.3 + open * 0.17 : 0, stage || wide ? 0 : -high + open * (high - 0.04), (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]);
     mood += ((refusing ? 1 : 0) - mood) * (calm ? 1 : 1 - Math.exp(-dt * 5));
     fire *= Math.exp(-dt * 4);
     const beam = calm ? 0.45 : (now * 0.16) % 1.3;
@@ -253,6 +253,8 @@ export function world(canvas, groups, calm, mark, stage) {
     run(group, k) { const { x, z } = spots[index[group][k]]; runs.set([0, 0, x, z, now, 1, 0], (fading++ % FADE) * 7); drawn = true; },
     /** make room for the log once the show starts */
     room() { opening = true; },
+    /** how far up a phone's screen the scene sits until then: 0 is the middle, 1 the top */
+    lift(to) { high = to; },
     /** just above the attacker's machine */
     eye: [0, tall * 1.08, 0],
     /** its light turns green while an agent is refusing */

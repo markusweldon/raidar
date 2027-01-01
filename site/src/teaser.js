@@ -58,7 +58,7 @@ export function teaser(el, r) {
     count.textContent = `about ${lost(list, t)} of 81 servers open`;
     const wide = canvas.clientWidth > 860, inside = (p, half) => p && p[0] - half > (wide ? canvas.clientWidth * 0.4 : 0) && p[0] + half < canvas.clientWidth && p[1] > (wide ? 20 : 90) && p[1] < canvas.clientHeight * 0.82;
     const mine = scene.screen([own.x, own.h * 1.9, own.z]);
-    yours.textContent = t < fell ? 'Yours' : 'Yours fell';
+    yours.textContent = t < fell ? v.mine.name : `${v.mine.name}: hacked`;
     yours.classList.toggle('fell', t >= fell);
     yours.style.opacity = inside(mine, 60) ? 1 : 0;
     if (mine) yours.style.transform = `translate(${mine[0].toFixed(1)}px,${mine[1].toFixed(1)}px) translate(-50%,-50%)`;

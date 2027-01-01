@@ -161,6 +161,7 @@
     "lost": "about {n} devices had been hit",
     "tally": 0,
     "mine": {
+      "name": "Your laptop",
       "group": 0,
       "rank": 330
     },
