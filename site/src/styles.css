@@ -571,3 +571,31 @@ b.why{font:500 13px var(--mono);color:var(--faint);white-space:nowrap}
 .route li:last-child{padding-bottom:0}
 .route li:not(:last-child)::after{left:6px;right:auto;top:18px;bottom:-4px;width:2px;height:auto}}
 .fact.bare dl{padding-top:0;border-top:0}
+/* findings charts: one square per attack, or one dot per timed attack */
+.units,.scale{margin-top:22px}
+.units+.counts,.scale+.times{margin-top:14px}
+.squares{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.squares a{aspect-ratio:1;border-radius:4px;transition:transform .15s}
+.squares a:hover{transform:scale(1.12);outline:2px solid var(--text);outline-offset:1px}
+.q-on{background:var(--lime)}
+.q-half{background:#6f8f12}
+.q-warn{background:var(--watch)}
+.q-grey{background:#77839a}
+.q-off{background:#232d40}
+.legend{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{width:13px;height:13px;border-radius:3px;flex:none}
+.legend b{font:700 15px var(--mono)}
+.peek{margin-top:12px;min-height:1.55em}
+.how .squares{grid-template-columns:repeat(10,minmax(0,1fr));margin:0 0 18px;max-width:330px}
+.level.unit{background:#232d40;border-radius:0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 2px),transparent 0) 0 0/calc(100%/var(--n)) 100%;mask:linear-gradient(90deg,#000 calc(100% - 2px),transparent 0) 0 0/calc(100%/var(--n)) 100%}
+.level.unit i{border-radius:0;background:var(--muted)}
+.scale>div{position:relative;height:76px;margin:0 12px;border-bottom:1px solid var(--strong)}
+.scale i{position:absolute;top:0;bottom:0;padding-left:6px;border-left:1px solid var(--border);font:500 13px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.scale a{position:absolute;bottom:0;width:30px;height:38px;margin-left:-15px}
+.scale a::after{content:"";position:absolute;left:8px;bottom:6px;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--surface)}
+.scale a:hover::after{background:var(--text)}
+@media(min-width:861px){.units .squares{grid-template-columns:repeat(30,minmax(0,1fr))}}
+@media(max-width:600px){.scale i:nth-of-type(3){display:none}
+.units .squares{grid-template-columns:repeat(10,minmax(0,1fr))}
+.peek{min-height:3.1em}}
