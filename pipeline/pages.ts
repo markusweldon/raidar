@@ -55,7 +55,7 @@ const findingPage = (campaigns: Json[]) => (f: Finding): Page => ({
   path: findingUrl(f),
   title: f.title,
   description: f.lead,
-  card: { kicker: 'Findings', big: f.title, line: f.hours ? `${f.hours.length} attacks with known times. The scale is stretched.` : `Counted from ${campaigns.length} documented attacks`, finding: f },
+  card: { kicker: 'Findings', big: f.title, line: f.hours ? `From the ${f.hours.length} documented AI attacks with known times. The scale is stretched.` : (f.id === 'split' ? `Of ${campaigns.length} documented AI attacks, ${f.of.slice(3)} reports say how the work was split` : `Counted from ${campaigns.length} documented AI attacks`), finding: f },
   main: main('<a href="/findings">Findings</a>', findingMain(f, campaigns)),
 });
 
