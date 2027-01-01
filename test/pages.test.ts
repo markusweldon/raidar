@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { home, image } from '../pipeline/og.ts';
+import { image } from '../pipeline/og.ts';
 import { atom, pages, render, sitemap } from '../pipeline/pages.ts';
 import { loadAll } from '../pipeline/validate.ts';
 
@@ -41,9 +41,8 @@ test('the feed and sitemap list the pages', () => {
   for (const p of list) assert.ok(map.includes(`<loc>${site}${p.path}</loc>`));
 });
 
-test('the preview images are 1200 by 630 PNGs', async () => {
-  for (const png of [await image(list[0]!), await home(['16:11:45 Rubeus.exe'])]) {
-    assert.equal(png.toString('latin1', 1, 4), 'PNG');
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
-  }
+test('a preview image is a 1200 by 630 PNG', async () => {
+  const png = await image(list[0]!);
+  assert.equal(png.toString('latin1', 1, 4), 'PNG');
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });

@@ -4,7 +4,7 @@ import { files } from '../api/_records.js';
 import { GET as alerts } from '../api/alerts.js';
 import * as mcp from '../api/mcp.js';
 import { highlights } from '../pipeline/findings.ts';
-import { home, image } from '../pipeline/og.ts';
+import { image } from '../pipeline/og.ts';
 import { atom, imagePath, llms, notFound, pages, render, robots, sitemap } from '../pipeline/pages.ts';
 import { loadAll } from '../pipeline/validate.ts';
 import { campaignCard, minutes, sceneCard } from './src/cards.ts';
@@ -17,8 +17,6 @@ const { headers } = JSON.parse(text('../vercel.json'));
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = (process.env.SITE_URL ?? (host ? `https://${host}` : 'http://localhost:4173')).replace(/\/$/, '');
 const data = loadAll();
-/** What the radar's beam reveals: real times and file names from JPCERT/CC's evidence list. */
-const evidence = (replays) => replays.find((r) => r.id === 'five-hours-japan').evidence.items.map((e) => `${e.label} ${e.what.split(',')[0]}`);
 /** The scene that plays live on the home page. The others get a picture. */
 const FIRST = 'us-government-servers', length = (id) => minutes(schedule(data[2].find((r) => r.id === id)).total);
 
@@ -58,7 +56,6 @@ const raidar = {
         emit(`${p.path.slice(1)}.html`, render(template, p, site));
         emit(imagePath(p.path).slice(1), await image(p));
       }
-      emit('og.png', await home(evidence(data[2])));
       emit('404.html', notFound(template));
       emit('sitemap.xml', sitemap(list, site));
       emit('robots.txt', robots(site));

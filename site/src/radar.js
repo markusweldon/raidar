@@ -1,8 +1,12 @@
 import { attackUrl } from './cards.ts';
 import { $, animate, calm, fit } from './dom.js';
-import { PLACES } from './places.js';
 
 const TAU = Math.PI * 2, CELL_W = 9, CELL_H = 21, TURN_MS = 9000;
+/** Where each campaign sits on the scope. For looks only, not geography. */
+const PLACES = {
+  us: ['81 servers', 'US government', -0.52, -0.6], pc: ['Active now', 'PaperCut', 0.12, -0.74], jp: ['10,000 targets', 'Japan', 0.3, -0.34],
+  cw: ['1,900+ victims', 'Crypto workers', -0.84, -0.16], hu: ['130 targets', 'Defence suppliers', 0.12, 0.1], cc: ['37 systems', 'Uzbekistan', -0.5, 0.36], et: ['6 days nonstop', 'Finance and betting', 0.02, 0.62],
+};
 
 /** @param {string[]} words real times and file names; the only text the beam can reveal */
 export function radar(campaigns, words) {
