@@ -47,6 +47,14 @@ test('the defence switches agree with the numbers on the page', () => {
   assert.deepEqual(outcomes([{ 0: 'less' }, { 0: 'out', 1: 'less' }], [true, true], 3), ['out', 'less', 'none']);
 });
 
+test('the opening screen of each attack offers the show before the details', () => {
+  for (const r of data[2]) {
+    const page = html.get(`/watch/${r.id}`)!;
+    assert.ok(page.indexOf('id="begin"') < page.indexOf('class="brief"'), r.id);
+    if (r.relive.mine) assert.match(r.relive.mine.name, /^Your /);
+  }
+});
+
 test('every finding has its own page, and a picture that counts every attack once', async () => {
   for (const f of shareable(data[0])) {
     const page = list.find((p) => p.path === findingUrl(f))!;

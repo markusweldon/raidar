@@ -178,9 +178,10 @@
   },
   "relive": {
     "you": "One of these servers is yours. It runs a city’s website. Microsoft released the fix yesterday, and you haven’t installed it yet.",
-    "fell": "That one was yours. They now have a hidden page in your web folder that runs their commands.",
+    "fell": "They now have a hidden page in your web folder that runs their commands.",
     "lost": "about {n} of the 81 government servers were open",
     "mine": {
+      "name": "Your server",
       "group": 2,
       "rank": 33
     },

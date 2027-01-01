@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
 import { figure, PAINT } from './figures.ts';
-import { along, type Finding } from './findings.ts';
+import { along, lanes, type Finding } from './findings.ts';
 import type { Page } from './pages.ts';
 
 const require = createRequire(import.meta.url);
@@ -17,15 +17,14 @@ export const logo = `data:image/svg+xml;base64,${readFileSync(new URL('../site/s
 export const box = (style: object, children: unknown) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
 /** The 3D scene for a finding, saved by pipeline/scenes.ts. The counts are in the name, so a picture that is out of date is never used. */
-export const scenePath = (f: Finding) => new URL(`./scenes/${f.id}-${f.groups!.map((g) => g.found.length).join('-')}.jpg`, import.meta.url);
+export const scenePath = (f: Finding) => new URL(`./scenes/${f.id}-${f.groups ? f.groups.map((g) => g.found.length).join('-') : f.hours!.map((h) => Math.round(Number(along(h)))).join('-')}.jpg`, import.meta.url);
 
 /** A finding: its number and words on the left, its drawing on the right. */
 function finding(f: Finding, line: string) {
-  const color = PAINT[f.tone][1], W = 560, H = 380, step = H / (f.hours?.length ?? 1);
-  const lanes = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="run"><stop stop-color="#ff4d4f" stop-opacity=".08"/><stop offset="1" stop-color="#ff4d4f"/></linearGradient></defs>${f.hours!.map((h, i) => { const x = (Number(along(h)) / 100) * (W - 24) + 12, y = step * (i + 0.5); return `<rect y="${y - 7}" width="${W}" height="14" rx="7" fill="#151c2a"/><rect y="${y - 7}" width="${x}" height="14" rx="7" fill="url(#run)"/><circle cx="${x}" cy="${y}" r="13" fill="#ff4d4f"/>`; }).join('')}</svg>`;
-  const photo = f.groups && existsSync(scenePath(f)) && `data:image/jpeg;base64,${readFileSync(scenePath(f)).toString('base64')}`;
+  const color = PAINT[f.tone][1];
+  const photo = existsSync(scenePath(f)) && `data:image/jpeg;base64,${readFileSync(scenePath(f)).toString('base64')}`;
   // The moving dashes only make sense on the page.
-  const svg = f.groups ? figure(f.shape!, f.groups).replace(/<path class="pulse"[^>]*>/g, '') : lanes();
+  const svg = f.groups ? figure(f.shape!, f.groups).replace(/<path class="pulse"[^>]*>/g, '') : lanes(f.hours!);
   const words = box({ position: 'absolute', left: 0, top: 0, boxSizing: 'border-box', width: 1200, height: 630, flexDirection: 'column', justifyContent: 'space-between', padding: '48px 56px 44px', color: '#f2f5fa', fontFamily: 'space-grotesk', borderLeft: `14px solid ${color}` }, [
     box({ justifyContent: 'space-between', alignItems: 'center' }, [{ type: 'img', props: { src: logo, width: 213, height: 58 } }, box({ fontSize: 30, color: '#c6f432' }, 'raidar.dev')]),
     box({ justifyContent: 'space-between', alignItems: 'center' }, [

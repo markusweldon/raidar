@@ -218,9 +218,10 @@
   },
   "relive": {
     "you": "You keep your company’s software on an Artifactory server. Anyone on the internet can reach it.",
-    "fell": "That one was yours. The attacker’s sweep now counts admin access to all the software you store there.",
+    "fell": "The attacker’s sweep now counts admin access to all the software you store there.",
     "lost": "{n} software stores were open",
     "mine": {
+      "name": "Your Artifactory server",
       "group": 0,
       "rank": 70
     },

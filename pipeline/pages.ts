@@ -150,7 +150,7 @@ ${list('More replays', replays.filter((x) => x !== r).map((x) => link(replayUrl(
     description: `${r.relive.you} ${r.subtitle}`,
     card: { kicker: 'Would you have caught it?', big: r.title, line: `Source: ${r.source.name}` },
     main: `<main class="relive" id="relive" data-id="${r.id}"><canvas id="world" aria-hidden="true"></canvas><div class="shade"></div>
-<div class="panel" id="intro"><p class="kick">Would you have caught it?</p><h1>${r.title}</h1><p class="you">${r.relive.you}</p>${linkCves(brief(r))}<div class="cta" id="begin"></div>
+<div class="panel" id="intro"><p class="kick">Would you have caught it?</p><h1>${r.title}</h1><p class="you">${r.relive.you}</p><div class="cta" id="begin"></div>${linkCves(brief(r))}
 <p class="s">${r.relive.note} Source: <a href="${r.source.url}">${r.source.name}</a>. <a href="${replayUrl(r)}">Read it as a page instead</a></p></div></main>`,
   }));
   const software = products.map((p): Page => ({

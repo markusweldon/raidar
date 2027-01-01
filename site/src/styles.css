@@ -111,7 +111,7 @@ main #watch{margin:0;padding-top:0;scroll-margin-top:84px}
 .pitch p:not(.kick){margin:14px 0 24px;color:var(--muted);font-size:17px}
 .pitch .btn{min-height:54px;padding:0 28px;font-size:18px}
 .live:hover .btn{box-shadow:0 8px 34px -4px #c6f43299}
-.live .btn::before,.go::before{content:"";width:0;height:0;border:solid transparent;border-width:.42em 0 .42em .7em;border-left-color:currentColor;margin-right:.6em}
+.live .btn::before,#start::before,.go::before{content:"";width:0;height:0;border:solid transparent;border-width:.42em 0 .42em .7em;border-left-color:currentColor;margin-right:.6em}
 .pitch small,.scene small{display:block;margin-top:14px;font:500 13px var(--mono);color:var(--muted)}
 .yours{position:absolute;left:0;top:0;z-index:1;opacity:0;white-space:nowrap}
 .yours{background:var(--lime);color:var(--bg);font:600 14px/1.35 var(--disp);padding:4px 10px;border-radius:7px}
@@ -426,7 +426,8 @@ body:has(.relive)>header,body:has(.relive)>footer,body:has(.relive)>.family,body
 @media(max-width:860px){
 .relive .shade{background:linear-gradient(0deg,#070a10 0,#070a10e8 38%,transparent 62%),linear-gradient(180deg,#070a10c0 0,transparent 26%)}
 .panel{top:auto;bottom:0;transform:none;padding-bottom:28px;max-height:100dvh;overflow-y:auto}
-.relive:not(.on) .shade{background:#070a10d0}
+.relive:not(.on) .shade{background:linear-gradient(0deg,#070a10 0,transparent 60%)}
+#intro{top:0;bottom:0;left:0;width:100%;padding:34dvh 20px 32px;background:linear-gradient(transparent 18dvh,#070a10d9 34dvh,#070a10 46dvh) local}
 .end{bottom:auto;top:0}
 .tale{width:auto;right:20px;bottom:148px}
 .tale h2{font-size:27px}
@@ -696,3 +697,21 @@ header.nav{view-transition-name:top}
 .scene3.on .plot{visibility:hidden}
 .scene3 canvas{mix-blend-mode:lighten}
 .how .scene3 .view{margin:-12px -12px 14px}
+/* the opening screen of an attack: what you get, and which one is you */
+.panel .cta small{flex:1 0 100%;font:500 13px var(--mono);color:var(--muted)}
+.panel .kick{text-shadow:0 0 8px #070a10}
+#start{min-height:58px;padding:0 30px;font-size:19px;position:relative}
+#start::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--lime);animation:call 2.2s ease-out infinite;pointer-events:none}
+@keyframes call{from{opacity:.9}to{opacity:0;transform:scale(1.14,1.5)}}
+.whose{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;margin-top:18px;color:var(--muted);font-size:15px}
+.whose b{background:var(--lime);color:var(--bg);font:600 14px/1.35 var(--disp);padding:4px 10px;border-radius:7px}
+.mark.me b{position:relative}
+.mark.me b::after{content:"";position:absolute;left:calc(50% - 1px);top:100%;width:2px;height:15px;background:inherit}
+#intro .cta+*{margin-top:30px}
+@media(prefers-reduced-motion:reduce){#start::after{display:none}}
+@media(max-width:860px){#intro .kick{margin-bottom:10px}#intro .you{margin-top:13px;line-height:1.42}#intro .whose{margin-top:13px}#intro .cta{margin-top:20px}}
+.elapsed{position:absolute;left:4%;top:4%;font:700 clamp(30px,4vw,52px)/1 var(--mono);letter-spacing:-.05em;color:var(--text);opacity:0}
+.elapsed small{display:block;font:500 13px var(--mono);letter-spacing:0;color:var(--muted);margin-bottom:8px}
+.scene3.on .elapsed{opacity:1}
+.lanes-art{display:block;width:100%;height:auto}
+.scene3.on .lanes-art{visibility:hidden}

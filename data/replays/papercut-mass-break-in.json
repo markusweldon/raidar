@@ -229,9 +229,10 @@
   },
   "relive": {
     "you": "You look after IT at a school. One of these print servers is yours. PaperCut’s warning came out four days ago, and you haven’t updated yet.",
-    "fell": "That one was yours. Now they’re collecting the passwords stored on it.",
+    "fell": "Now they’re collecting the passwords stored on it.",
     "lost": "about {n} of the 440 print servers had been broken into",
     "mine": {
+      "name": "Your print server",
       "group": 0,
       "rank": 52
     },

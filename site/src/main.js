@@ -34,7 +34,13 @@ $('sections').onclick = (e) => { if (e.target.closest('a')) $('sections').hidePo
 // The findings charts name the attack under the pointer. Tapping one opens it either way.
 if (document.querySelector('.scene3')) import('./stages.js').then((m) => m.stages(document.querySelectorAll('.scene3')));
 const all = [government, papercut, update, held, diary, quiet, shops, refused, japan, suppliers, lenders];
-if ($('layers')) import('./layers.js').then((l) => l.layers($('layers')));
+if ($('layers')) {
+  // A click can come before the switches are ready. Keep it, and do it once they are.
+  let early = null;
+  const keep = (e) => { early = e.target.closest('button') ?? early; };
+  $('layers').addEventListener('click', keep);
+  import('./layers.js').then((l) => { $('layers').removeEventListener('click', keep); l.layers($('layers')); early?.click(); });
+}
 if ($('shot')) import('./teaser.js').then((t) => t.scenery($('shot'), all.find((r) => r.id === $('shot').dataset.id)));
 // pipeline/pages.ts writes the other pages. A replay page has the player with just its own replay.
 const only = $('stage')?.dataset.only;

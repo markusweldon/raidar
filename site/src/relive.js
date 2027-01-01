@@ -22,11 +22,11 @@ export function relive(r, campaign, all) {
   // Everything said during the show: the steps, extra facts for the long stretches, and the moment yours falls.
   const lines = parts.flatMap((p, i) => [
     { at: p.at, step: i, title: r.steps[i].title, text: r.steps[i].text, look: v.looks[i] },
-    ...[...(v.beats ?? []).map((b) => ({ ...b, at: ms(b.at), look: 'all' })), ...(fell ? [{ at: fell, title: 'Yours just fell', text: v.fell, look: 'mine', kind: 'fell' }] : [])]
+    ...[...(v.beats ?? []).map((b) => ({ ...b, at: ms(b.at), look: 'all' })), ...(fell ? [{ at: fell, title: `${v.mine.name} just got hacked`, text: v.fell, look: 'mine', kind: 'fell' }] : [])]
       .filter((b) => b.at > p.at && b.at <= p.next).sort((a, b) => a.at - b.at).map((b) => ({ ...b, step: i })),
   ]);
 
-  root.insertAdjacentHTML('beforeend', `<div id="marks" aria-hidden="true">${v.groups.map((g) => `<div class="mark"><b>${g.name}</b><span></span></div>`).join('')}${mine ? '<div class="mark me"><b>Yours</b></div>' : ''}</div>${scene ? '<div class="mark ai" aria-hidden="true"><b>The attacker’s AI</b><span></span></div>' : ''}
+  root.insertAdjacentHTML('beforeend', `<div id="marks" aria-hidden="true">${v.groups.map((g) => `<div class="mark"><b>${g.name}</b><span></span></div>`).join('')}${mine ? `<div class="mark me"><b>${v.mine.name}</b></div>` : ''}</div>${scene ? '<div class="mark ai" aria-hidden="true"><b>The attacker’s AI</b><span></span></div>' : ''}
 <div id="hud" hidden>
   <div class="when"><div id="r-clock"></div><div id="r-date"></div></div>
   <div class="tale" aria-live="polite"><h2 id="r-title"></h2><p id="r-text"></p></div>
@@ -38,16 +38,42 @@ export function relive(r, campaign, all) {
     <a href="${replayUrl(r)}" id="r-exit">Exit</a></div>
 </div>
 <div class="panel end" id="end" hidden></div>`);
-  $('begin').innerHTML = '<button class="btn primary" id="start">Start</button>';
+  const long = Math.max(1, Math.round(total / 60));
+  $('begin').innerHTML = `<button class="btn primary" id="start">Watch the attack</button><small>About ${long} minute${long === 1 ? '' : 's'}. You can pause or skip.</small>`;
+  if (mine) $('begin').insertAdjacentHTML('beforebegin', `<p class="whose"><b>${v.mine.name}</b> This label marks you.</p>`);
+  scene?.lift(0.52);
 
   const marks = [...$('marks').children], ai = root.querySelector('.ai'), ticks = [...$('r-ticks').children];
   $('marks').classList.toggle('flat', !scene);
   let s = 0, playing = false, started = false, over = false, step = -1, time = parts[0].at, look = null, typed = 0, letters = 0, due = 0, caught = null, line = null, hold = 0, before = performance.now();
 
+  /** The label on the visitor's own machine says what it is, and then what happened to it. */
+  function own(time) {
+    if (!mine) return;
+    const gone = time >= fell, me = marks.at(-1);
+    me.classList.toggle('fell', gone);
+    me.firstChild.textContent = gone ? `${v.mine.name}: hacked` : v.mine.name;
+  }
+  /** Behind the opening words, the attack plays fast and on repeat, so people see what they are about to watch. */
+  let ahead = total * (calm ? 0.6 : 0.4);
+  function preview(dt) {
+    if (!calm) ahead += dt * (total / 32);
+    if (ahead > total * 1.08) { ahead = 0; rewind(); }
+    const now = at(parts, Math.min(ahead, total));
+    for (const e of list) {
+      const n = Math.max(e.n, done(e, now.time));
+      for (let k = e.n; k < n; k++) scene.set(e, e.state === 'seen' ? k : order[e.group][e.skip + k], !calm);
+      e.n = n;
+    }
+    own(now.time);
+    aim(calm ? 'all' : v.looks[now.step]);
+  }
+  function rewind() { scene?.clear(); for (const e of list) e.n = 0; }
+
   function paint(live) {
     const now = at(parts, s);
     time = now.time;
-    if (list.some((e) => done(e, time) < e.n)) { scene?.clear(); for (const e of list) e.n = 0; live = false; }
+    if (list.some((e) => done(e, time) < e.n)) { rewind(); live = false; }
     for (const e of list) {
       const n = done(e, time);
       for (let k = e.n; k < n; k++) scene?.set(e, e.state === 'seen' ? k : order[e.group][e.skip + k], live);
@@ -71,7 +97,7 @@ export function relive(r, campaign, all) {
     }
     // While the clock runs through a long stretch, pull back to see all of it.
     if (now.running && parts[step].run > 5 && !line.kind) aim('all');
-    if (mine) marks.at(-1).classList.toggle('fell', time >= fell);
+    own(time);
     due = v.log.filter((l) => ms(l.at) <= time).length;
     if (!live || calm || due < typed) { typed = due; letters = 0; show(); }
     ticks.forEach((b, i) => { const p = parts[i]; b.firstChild.style.width = `${Math.min(1, Math.max(0, (s - p.start) / (p.hold + p.run))) * 100}%`; b.toggleAttribute('aria-current', i === step); });
@@ -106,6 +132,7 @@ export function relive(r, campaign, all) {
   function start() {
     if (started) return;
     started = true;
+    rewind();
     $('intro').hidden = true; $('hud').hidden = false; root.classList.add('on'); scene?.room();
     go(0); play(!calm);
     $('r-play').focus({ preventScroll: true });
@@ -114,10 +141,10 @@ export function relive(r, campaign, all) {
   function verdict() {
     // Where the report says when the real defenders noticed, compare with them.
     const real = v.real && `${v.real.who} caught it ${caught && day(caught) === day(ms(v.real.at)) ? 'the same day' : `on ${day(ms(v.real.at))}`}.`;
-    if (!caught) return ['You let it run to the end.', real ? `${real} Press the button next time you think you’d have noticed.` : v.mine ? `Yours fell at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.'];
+    if (!caught) return ['You let it run to the end.', real ? `${real} Press the button next time you think you’d have noticed.` : v.mine ? `${v.mine.name} was hacked at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.'];
     if (caught < first) return ['You caught it before it had begun.', 'Most of the people in this story didn’t get the chance.'];
     const n = lost(v.tally === undefined ? list : list.filter((e) => e.group === v.tally), caught), what = v.lost && n ? ` By then, ${v.lost.replace('{n}', num(n))}.` : '';
-    const own = fell && !undated(caught) ? (caught >= fell && caught - fell < 6e4 ? ' Yours had just fallen.' : caught >= fell ? ` Yours had been open for ${span(caught - fell)}.` : ' Yours was still standing.') : '';
+    const own = fell && !undated(caught) ? (caught >= fell && caught - fell < 6e4 ? ` ${v.mine.name} had just been hacked.` : caught >= fell ? ` They had been in ${v.mine.name.replace('Your', 'your')} for ${span(caught - fell)}.` : ` ${v.mine.name} was still safe.`) : '';
     return [`You caught it ${undated(caught) ? 'after the break-ins' : caught - first < 6e4 ? 'as it began' : `${span(caught - first)} in`}.`, `${undated(caught) ? 'The report gives no date for that part' : `That was ${moment(caught)}`}.${what}${own}${real ? ` ${real}` : ''}`];
   }
   function finish() {
@@ -165,18 +192,22 @@ export function relive(r, campaign, all) {
     else if (playing && !over) { s += dt; if (s >= total) finish(); else paint(true); }
     if (started && !over) type(dt);
     if (scene) {
+      if (!started) preview(dt);
       scene.frame(dt);
       const tall = innerWidth <= 860;
       const e = scene.screen(scene.eye);
-      const seen = !over && !!e && (started || !tall) && (!started || look === 'eye' || look === 'all') && e[1] > (tall && started ? 215 : 40) && e[0] > innerWidth * (tall ? 0.2 : 0.45);
+      // Before the start, labels keep to the part of the picture the words leave free.
+      const words = started ? null : $('intro').getBoundingClientRect(), roof = tall && words ? $('intro').querySelector('.kick').getBoundingClientRect().top - 10 : 0;
+      const free = (p) => p && (tall ? p[1] > 44 && p[1] < roof && p[0] > 76 && p[0] < innerWidth - 76 : p[0] > words.right + 80 && p[0] < innerWidth - 80 && p[1] > 50 && p[1] < innerHeight - 30);
+      const seen = !over && !!e && (started || free(e)) && (!started || look === 'eye' || look === 'all') && e[1] > (tall && started ? 215 : 40) && e[0] > innerWidth * (tall ? 0.2 : 0.45);
       ai.classList.toggle('show', seen);
       if (e) ai.style.transform = `translate(${e[0].toFixed(1)}px,${e[1].toFixed(1)}px)`;
       const taken = seen ? [[e[0], e[1], 70]] : [], box = root.querySelector('.term').getBoundingClientRect(), floor = tall ? $('r-title').getBoundingClientRect().top - 12 : innerHeight * 0.8;
       marks.toReversed().forEach((m, back) => {
         const i = marks.length - 1 - back, secret = v.groups[i]?.hidden && !list.some((e) => e.group === i && e.n);
-        const own = mine && i === marks.length - 1, p = scene.screen(own ? [mine.x, mine.h * 1.7, mine.z] : scene.label(i));
+        const me = mine && i === marks.length - 1, p = scene.screen(me ? [mine.x, mine.h * 1.7, mine.z] : scene.label(i));
         const log = !tall && p && p[0] + m.firstChild.textContent.length * 4.2 > box.left && p[1] < box.bottom + 40;
-        const show = !secret && (own || !log) && started && !over && p && p[0] > (tall ? 95 : innerWidth * 0.36) && p[0] < innerWidth - (tall ? 60 : 20) && p[1] > (tall ? 185 : 70) && p[1] < floor && (own || look !== 'mine') && (own || look !== 'eye');
+        const show = !started ? me && free(p) : !secret && (me || !log) && !over && p && p[0] > (tall ? 95 : innerWidth * 0.36) && p[0] < innerWidth - (tall ? 60 : 20) && p[1] > (tall ? 185 : 70) && p[1] < floor && (me || look !== 'mine') && (me || look !== 'eye');
         // Never draw one name over another; yours goes first.
         const half = m.firstChild.textContent.length * 4.2, clash = show && taken.some(([x, y, w]) => Math.abs(x - p[0]) < w + half && Math.abs(y - p[1]) < 38);
         if (show && !clash) taken.push([p[0], p[1], half]);

@@ -11,7 +11,17 @@ const LIGHT = { red: 'full', lime: 'good', white: 'plain', yellow: 'finding', li
 const loud = (g) => g.tone === 'red' || g.tone === 'lime';
 const flat = (groups) => groups.flatMap((g, group) => g.names.map((_, k) => ({ g, group, k }))).map((m, i) => ({ ...m, i }));
 
+/** Servers in each lane of the race, and how long the whole race runs, in seconds. */
+const LANE = 24, RACE = 11;
+/** A stretched clock, the same one as the lines in pipeline/findings.ts: 5 minutes at 0, 4 days at 1. */
+const elapsed = (k) => { const m = 5 * 1152 ** k, h = Math.ceil(m / 60 - 0.01); return m < 59.5 ? `${Math.round(m)} min` : h <= 24 ? `${h} h` : `${Math.floor(h / 24)} d ${h % 24} h`; };
+
 const STAGES = {
+  /** A lane for each attack, lighting up as its time passes. The last server lit stands tall. */
+  race(groups) {
+    return { reach: 13, race: true, sway: 0.1, view: { target: [-0.7, 0.9, -0.2], dist: 31, pitch: 0.72, yaw: 1.36 },
+      spots: flat(groups).map(({ g, group, k }) => ({ group, x: -11 + k * 0.95, z: 8.4 - group * 2.4, w: 0.78, h: k === g.fill - 1 ? 2.9 : 0.34 })) };
+  },
   /** A block for each grade. The better the evidence, the taller it stands. */
   columns(groups) {
     const tall = [5, 3.1, 1.9, 0.9], x0 = [-6.6, -1.9, 2.9, 7.1];
@@ -52,7 +62,7 @@ const STAGES = {
 
 const LIVE = []; // phones allow only a few 3D scenes at once, so the ones left behind make room
 function start(box) {
-  const groups = JSON.parse(box.dataset.groups), line = box.querySelector('.peek'), rest = line?.textContent, old = box.querySelector('canvas'), canvas = old.cloneNode();
+  const groups = JSON.parse(box.dataset.groups).map((g) => (g.share ? { ...g, fill: Math.max(1, Math.round(g.share * LANE)), names: Array(LANE).fill(g.names[0]) } : g)), line = box.querySelector('.peek'), rest = line?.textContent, old = box.querySelector('canvas'), canvas = old.cloneNode();
   old.replaceWith(canvas); // a canvas whose scene was let go can't be used again
   const stage = { ...STAGES[box.dataset.shape](groups), shift: Number(box.dataset.shift ?? 0) };
   // A tall narrow box sees less to each side, so stand further back.
@@ -61,7 +71,7 @@ function start(box) {
   let scene = null, gone = false;
   try { scene = world(canvas, groups.map((g) => ({ count: g.names.length })), calm, undefined, stage); } catch (e) { console.warn('Findings: no 3D here.', e); }
   if (!scene) return null; // the picture behind it stays
-  const all = flat(groups), lit = all.filter(({ g }) => LIGHT[g.tone]).sort((a, b) => loud(b.g) - loud(a.g)), still = calm || box.dataset.still !== undefined;
+  const all = flat(groups), lit = all.filter(({ g, k }) => LIGHT[g.tone] && !(k >= g.fill)).sort((a, b) => (stage.race ? a.k - b.k : loud(b.g) - loud(a.g))), clock = box.querySelector('.elapsed span'), still = calm || box.dataset.still !== undefined;
   let before = performance.now(), time = 0, next = 0, tries = 0, picked = null;
   const light = (m, live) => scene.set({ group: m.group, state: LIGHT[m.g.tone], unsent: !(stage.hub && (stage.ties || m.g.tone === 'red')) }, m.k, live);
   if (still) for (const m of lit) light(m, false);
@@ -69,7 +79,16 @@ function start(box) {
     if (gone) return;
     const dt = Math.min(0.1, Math.max(0, (now - before) / 1000));
     before = now; time += dt;
-    while (!still && next < lit.length && time > 0.35 + next * 0.085) light(lit[next++], true);
+    while (!still && next < lit.length && time > (stage.race ? 0.6 + (lit[next].k / LANE) * RACE : 0.35 + next * 0.085)) {
+      const m = lit[next++];
+      light(m, true);
+      if (m.k === m.g.fill - 1 && !picked) line.textContent = `${m.g.label}: ${m.g.names[0][1]}`;
+    }
+    if (stage.race) {
+      const run = still ? 1 : Math.min(1, Math.max(0, (time - 0.6) / RACE)), last = Math.max(...groups.map((g) => g.share));
+      clock.textContent = elapsed(Math.min(run, last));
+      if (!still && time > RACE + 5) { time = next = 0; scene.clear(); }
+    }
     if (!still && stage.tries && time > 2 + tries * 0.34) { const n = groups[0].names.length; scene.run(0, (tries++ * 5) % n); }
     scene.frame(dt);
   })();

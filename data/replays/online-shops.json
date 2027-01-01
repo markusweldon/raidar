@@ -179,10 +179,11 @@
   },
   "relive": {
     "you": "You run one of these online shops. Your site was built just for you, and customers pay by card.",
-    "fell": "That one was yours. An AI worked on it alone until it found a way in.",
+    "fell": "An AI worked on it alone until it found a way in.",
     "lost": "about {n} companies had been broken into",
     "tally": 1,
     "mine": {
+      "name": "Your shop",
       "group": 1,
       "rank": 14
     },

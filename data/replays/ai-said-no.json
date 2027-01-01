@@ -221,9 +221,10 @@
   },
   "relive": {
     "you": "You run a mail server in Uzbekistan. Microsoft fixed its flaw in 2021. You never installed the update.",
-    "fell": "That one was yours. The flaw they used was five years old.",
+    "fell": "The flaw they used was five years old.",
     "lost": "the agents had logged access to about {n} systems",
     "mine": {
+      "name": "Your mail server",
       "group": 0,
       "rank": 33
     },

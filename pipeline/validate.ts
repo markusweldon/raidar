@@ -86,7 +86,7 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     need(v?.tally === undefined || v.groups[v.tally], `${at}: tally names no group`);
     need(!v?.real || v.real.who && Date.parse(v.real.at) >= Date.parse(r.from) && Date.parse(v.real.at) <= Date.parse(r.to), `${at}: "real" needs who caught it and when`);
     for (const b of v?.beats ?? []) { text(b, ['title', 'text'], `${at}, beat`); need(Date.parse(b.at) > Date.parse(r.from) && Date.parse(b.at) < Date.parse(r.to), `${at}: beat out of range`); }
-    need(!v?.mine || v.fell && v.groups[v.mine.group]?.events.some((e: Json) => e.state === 'open' && v.mine.rank >= (e.skip ?? 0) && v.mine.rank < (e.skip ?? 0) + e.count), `${at}: "mine" must be a machine that falls`);
+    need(!v?.mine || v.mine.name && v.fell && v.groups[v.mine.group]?.events.some((e: Json) => e.state === 'open' && v.mine.rank >= (e.skip ?? 0) && v.mine.rank < (e.skip ?? 0) + e.count), `${at}: "mine" needs a name, and must be a machine that falls`);
     const from = Date.parse(r.from), to = Date.parse(r.to);
     need(from < to, `${at}: ends before it starts`);
     for (const [name, list] of Object.entries({ steps: r.steps ?? [], evidence: r.evidence?.items ?? [], log: v?.log ?? [], nodes: r.nodes ?? [] }) as [string, Json[]][]) {
