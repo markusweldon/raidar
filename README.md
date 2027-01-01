@@ -87,6 +87,7 @@ npm run dev
 | `npm test` | Runs the tests |
 | `npm run validate` | Checks that every campaign has a source and every replay is in order |
 | `npm run verdicts` | Copies CVErdict's record for each CVE in `data/flaws.json` into `data/verdicts.json` |
+| `npm run scenes` | Saves the 3D scenes used in the findings' share images, `pipeline/scenes/`. Run it after the counts change. See the top of `pipeline/scenes.ts` |
 | `npm run card` | Redraws the home page's share image, `site/public/og.png`. The build never does |
 | `npm run collect` | Checks the feeds and writes `out/feed.json` |
 | `npm run build` | Builds the site, with a page and a preview image for each entry, into `site/dist` |

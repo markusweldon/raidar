@@ -32,11 +32,7 @@ if ($('alert') && Date.now() < Date.parse(alert.until)) {
 // Choosing a section on a phone closes the menu. Escape or a tap outside does too, without scripts.
 $('sections').onclick = (e) => { if (e.target.closest('a')) $('sections').hidePopover?.(); };
 // The findings charts name the attack under the pointer. Tapping one opens it either way.
-for (const chart of document.querySelectorAll('.art')) {
-  const line = chart.querySelector('.peek'), rest = line.textContent;
-  chart.onpointerover = (e) => { line.textContent = e.target.closest('[data-name]')?.dataset.name ?? rest; };
-  chart.onpointerleave = () => { line.textContent = rest; };
-}
+if (document.querySelector('.scene3')) import('./stages.js').then((m) => m.stages(document.querySelectorAll('.scene3')));
 const all = [government, papercut, update, held, diary, quiet, shops, refused, japan, suppliers, lenders];
 if ($('layers')) import('./layers.js').then((l) => l.layers($('layers')));
 if ($('shot')) import('./teaser.js').then((t) => t.scenery($('shot'), all.find((r) => r.id === $('shot').dataset.id)));
