@@ -4,8 +4,9 @@
  * Each page is the built index.html with a new head block and a new <main>.
  */
 import { attacks as records, files, software as listed } from '../api/_records.js';
-import { attackUrl, brief, campaignCard, claims, facts, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
+import { attackUrl, brief, campaignCard, claims, facts, minutes, opener, reliveUrl, replayUrl, slug, softwareUrl, type Json } from '../site/src/cards.ts';
 import { caught, flawCard, flaws, flawsOfCampaign, flawsOfProduct, linkCves, verdicts } from '../site/src/flaws.js';
+import { schedule } from '../site/src/timeline.ts';
 import { cover, defences, ranked, stops } from './defences.ts';
 import { findings, numbers, scores } from './findings.ts';
 import { STAGE } from './stage.ts';
@@ -107,20 +108,19 @@ If something isn't listed, no report covered so far names it. That never means i
 `;
 
 export function pages([campaigns, products, replays]: Data): Page[] {
-  const attacks = campaigns.map((c): Page => ({
+  const attacks = campaigns.map((c): Page => { const replay = replays.find((r) => r.campaign === c.id); return {
     path: attackUrl(c),
     title: `${c.title}: the AI-driven attack and the evidence`,
     description: c.summary,
     card: { kicker: 'Attack', figure: c.figure, big: c.figureLabel, line: c.title },
-    main: main('Attacks', `<h1>${c.title}</h1><p class="sub">${c.summary}</p>
-<div class="card pad fact"><div class="top"><span class="big">${c.figure}</span><span class="s">${c.figureLabel}</span></div>${facts(c)}</div>
+    main: main('Attacks', `<div class="opener${replay ? ' two' : ''}"><div><h1>${c.title}</h1><p class="sub">${c.summary}</p></div>${opener(c, replay, replay && minutes(schedule(replay).total))}</div>
+<div class="card pad fact${replay ? '' : ' bare'}">${replay ? `<div class="top"><span class="big">${c.figure}</span><span class="s">${c.figureLabel}</span></div>` : ''}${facts(c)}</div>
 ${stops(c)}
 ${scores(c)}
 <section><h2>Claimed vs proven</h2><p class="lead">Attackers and their AI agents get things wrong too. This is what the evidence supports.</p>${claims(c)}</section>
-${list('Watch it', replays.filter((r) => r.campaign === c.id).map((r) => link(reliveUrl(r), r.title, r.subtitle)))}
 ${list('Software involved', products.filter((p) => p.campaigns.includes(c.id)).map((p) => link(softwareUrl(p), p.name, `<b>Do this first:</b> ${p.action}`, status(p))))}
 ${used(flawsOfCampaign(c.id))}`),
-  }));
+  }; });
   const players = replays.map((r): Page => {
     const c = campaigns.find((x) => x.id === r.campaign)!;
     return {

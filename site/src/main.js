@@ -27,6 +27,8 @@ if ($('alert') && Date.now() < Date.parse(alert.until)) {
   $('alert').lastChild.textContent = `${alert.text} →`;
   $('alert').hidden = false;
 }
+// Choosing a section on a phone closes the menu. Escape or a tap outside does too, without scripts.
+$('sections').onclick = (e) => { if (e.target.closest('a')) $('sections').hidePopover?.(); };
 const all = [government, papercut, update, held, diary, quiet, shops, refused, japan, suppliers, lenders];
 // pipeline/pages.ts writes the other pages. A replay page has the player with just its own replay.
 const only = $('stage')?.dataset.only;
@@ -41,6 +43,7 @@ if ($('field')) {
   // Everything the beam reveals is a real time and file name from JPCERT/CC's evidence list.
   radar(campaigns, japan.evidence.items.map((e) => `${e.label} ${e.what.split(',')[0]}`));
   feed();
+  $('later').onclick = () => { $('feed').classList.remove('few'); $('later').hidden = true; };
   // Shortened only once scripts run, so everything is there without them.
   $('camps').classList.add('few');
   $('all').hidden = false;

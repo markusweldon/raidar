@@ -24,7 +24,8 @@
 <body>
 <header class="nav"><div class="in">
   <a class="logo" href="/" aria-label="Raidar home">%LOGO%</a>
-  <nav aria-label="Sections"><a href="/#watch">Watch an attack</a><a href="/#affected">Am I affected?</a><a href="/#campaigns">Campaigns</a><a href="/findings">Findings</a><a href="/#latest">Latest</a><a href="/#how">How it works</a></nav>
+  <button class="btn menu" popovertarget="sections">Menu</button>
+  <nav id="sections" popover aria-label="Sections"><a href="/#watch">Watch an attack</a><a href="/#affected">Am I affected?</a><a href="/#campaigns">Campaigns</a><a href="/findings">Findings</a><a class="small" href="/defences">What stops them</a><a href="/#latest">Latest</a><a href="/#how">How it works</a><a class="small" href="/data">Data and AI tool</a></nav>
 </div></header>
 
 <main class="in" id="top">
@@ -51,13 +52,13 @@
 
   <section id="findings"><h2>What %COUNT% attacks have in common</h2><p class="lead">We scored the evidence behind every one by the same rules, and marked the weak ones as weak.</p><div class="how">%FINDINGS%</div><div class="cta more"><a class="btn primary" href="/defences">What would have stopped them?</a><a class="btn" href="/findings">See all the findings</a></div></section>
 
-  <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps">%CAMPAIGNS%</div><p class="more"><button class="btn" id="all" hidden>Show all %COUNT% attacks</button></p></section>
+  <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps" class="few-facts">%CAMPAIGNS%</div><p class="more"><button class="btn" id="all" hidden>Show all %COUNT% attacks</button></p></section>
 
   <section id="flaws"><h2>Did we see it coming?</h2><p class="lead">CVErdict, our sister site, works out which software flaws matter. It flagged the Microsoft IIS flaw about five and a half hours before the first backdoor recorded in the US government attack.</p><p class="more"><a class="btn primary" href="/flaws">See all %FLAWS% flaws and what CVErdict said</a></p></section>
 
   <section id="ask"><h2>Let your AI assistant check for you</h2><p class="lead">Add Raidar to Claude, Cursor or any assistant that takes MCP servers. Then ask “has anyone used AI to attack what we run?” It answers with the reports to prove it. All the data is free to download too.</p><p class="more"><a class="btn primary" href="/data">Add it, or get the data</a></p></section>
 
-  <section id="latest"><h2>Just reported</h2><p class="lead">Not reviewed yet. These are links picked up from security publishers by keyword, not findings of ours.</p><ul class="feed card" id="feed"></ul><p class="s note" id="checked" role="status">Loading the latest reports…</p></section>
+  <section id="latest"><h2>Just reported</h2><p class="lead">Not reviewed yet. These are links picked up from security publishers by keyword, not findings of ours.</p><ul class="feed card few" id="feed"></ul><p class="more small"><button class="btn" id="later">Show more reports</button></p><p class="s note" id="checked" role="status">Loading the latest reports…</p></section>
 
   <section id="how"><h2>How a report becomes a replay</h2><div class="how">
     <div class="card"><h3>Look for new reports hourly</h3><p class="s">Matching reports from security publishers go in the list above, marked as not reviewed.</p></div>
