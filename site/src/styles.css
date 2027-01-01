@@ -400,7 +400,6 @@ body:has(.relive)>header,body:has(.relive)>footer,body:has(.relive)>.family,body
 .bar button,.bar a{cursor:pointer;color:var(--text)}
 .bar #r-catch{border-color:var(--lime);background:#c6f4321f;color:var(--lime);flex:none}
 .bar #r-catch:hover{background:var(--lime);color:var(--bg)}
-.bar #r-catch:disabled{cursor:default;background:none;border-color:var(--strong);color:var(--muted)}
 .ctl{display:flex;flex:none}
 .ctl button{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center}
 .ctl button:hover{background:#f2f5fa14}
@@ -715,3 +714,9 @@ header.nav{view-transition-name:top}
 .scene3.on .elapsed{opacity:1}
 .lanes-art{display:block;width:100%;height:auto}
 .scene3.on .lanes-art{visibility:hidden}
+/* the result, with its picture */
+.end{width:min(1120px,calc(100vw - 40px))}
+.outcome{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px 48px;align-items:center}
+.shown{aspect-ratio:1200/630;border-radius:14px;overflow:hidden;background:#0f141f;border:1px solid var(--strong)}
+.shown img{display:block;width:100%;height:auto;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+@media(max-width:860px){.outcome{grid-template-columns:minmax(0,1fr)}.end .cta{margin-top:20px}.shown{order:-1}}

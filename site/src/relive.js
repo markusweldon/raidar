@@ -2,6 +2,7 @@
 import { claims, reliveUrl, replayUrl } from './cards.ts';
 import { $, calm, clock, day, ms } from './dom.js';
 import { WHO, at, done, events, falls, lost, refusing, schedule, span } from './timeline.ts';
+import { picture } from './result.js';
 import { shuffle, world } from './world.js';
 
 const num = (n) => n.toLocaleString('en-US');
@@ -138,34 +139,48 @@ export function relive(r, campaign, all) {
     $('r-play').focus({ preventScroll: true });
   }
 
+  /** What the visitor's result says: a heading and a text for the page, and the words on the picture. */
   function verdict() {
     // Where the report says when the real defenders noticed, compare with them.
     const real = v.real && `${v.real.who} caught it ${caught && day(caught) === day(ms(v.real.at)) ? 'the same day' : `on ${day(ms(v.real.at))}`}.`;
-    if (!caught) return ['You let it run to the end.', real ? `${real} Press the button next time you think you’d have noticed.` : v.mine ? `${v.mine.name} was hacked at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.'];
-    if (caught < first) return ['You caught it before it had begun.', 'Most of the people in this story didn’t get the chance.'];
-    const n = lost(v.tally === undefined ? list : list.filter((e) => e.group === v.tally), caught), what = v.lost && n ? ` By then, ${v.lost.replace('{n}', num(n))}.` : '';
+    const fallen = (t) => lost(v.tally === undefined ? list : list.filter((e) => e.group === v.tally), t);
+    const toll = (t) => { const n = fallen(t); return v.lost && n ? `${v.lost.replace('{n}', num(n)).replace(new RegExp(`(about )?${n} of the ${n} `), `all ${n} `).replace(/^about 1 /, '1 ')}.` : ''; };
+    if (!caught) return { title: 'You let it run to the end.', text: real ? `${real} Press the button next time you think you’d have noticed.` : v.mine ? `${v.mine.name} was hacked at ${moment(fell)}. Press the button next time you think you’d have noticed.` : 'Press the button next time you think you’d have noticed.', tone: 'red', small: 'I let it run', big: 'to the end', line: toll(Infinity) && `In the end, ${toll(Infinity)}` };
+    if (caught < first) return { title: 'You caught it before it had begun.', text: 'Most of the people in this story didn’t get the chance.', tone: 'lime', small: 'I’d have caught it', big: 'before it began', line: '' };
     const own = fell && !undated(caught) ? (caught >= fell && caught - fell < 6e4 ? ` ${v.mine.name} had just been hacked.` : caught >= fell ? ` They had been in ${v.mine.name.replace('Your', 'your')} for ${span(caught - fell)}.` : ` ${v.mine.name} was still safe.`) : '';
-    return [`You caught it ${undated(caught) ? 'after the break-ins' : caught - first < 6e4 ? 'as it began' : `${span(caught - first)} in`}.`, `${undated(caught) ? 'The report gives no date for that part' : `That was ${moment(caught)}`}.${what}${own}${real ? ` ${real}` : ''}`];
+    const when = undated(caught) ? 'after the break-ins' : caught - first < 6e4 ? 'as it began' : `${span(caught - first).replace(/(\d) /g, '$1\u00a0')} in`, what = toll(caught) && `By then, ${toll(caught)}`;
+    return { title: `You caught it ${when}.`, text: `${undated(caught) ? 'The report gives no date for that part' : `That was ${moment(caught)}`}. ${what}${own}${real ? ` ${real}` : ''}`, tone: fallen(caught) && fallen(caught) === fallen(Infinity) ? 'red' : 'lime', small: 'I’d have caught it', big: when, line: what };
   }
   function finish() {
     if (over) return;
     over = true; play(false);
     s = total; paint(false); aim('all');
-    const [title, text] = verdict(), url = location.origin + reliveUrl(r);
+    const result = verdict(), { title, text } = result, url = location.origin + reliveUrl(r);
     const others = all.filter((x) => x !== r).slice(0, 5), moves = [...new Map(r.steps.map((x) => [x.move.title, x.move])).values()].slice(0, 4);
     $('hud').hidden = true;
-    $('end').innerHTML = `<h2 tabindex="-1">${title}</h2><p class="you">${text}</p><div class="cta"><button class="btn primary" id="again">Watch it again</button><button class="btn" id="share">Share your result</button><a class="btn" href="/#affected">Check your own software</a></div>
+    $('end').innerHTML = `<div class="outcome"><div><h2 tabindex="-1">${title}</h2><p class="you">${text}</p><div class="cta"><button class="btn primary" id="share">Share your result</button><a class="btn" id="save" download="raidar-${r.id}.png" hidden>Save the picture</a><button class="btn" id="again">Watch it again</button></div></div><div class="shown" id="shown"></div></div>
 <section><h3>Claimed vs proven</h3>${claims(campaign)}</section>
 <section><h3>What would have stopped it</h3><ul class="stops">${moves.map((m) => `<li><b>${m.title}.</b> ${m.text}</li>`).join('')}</ul></section>
 <section><h3>Watch another</h3><div class="others">${others.map((x) => `<a href="${reliveUrl(x)}">${x.title}</a>`).join('')}</div></section>
 <p class="s">${v.note} Source: <a href="${r.source.url}">${r.source.name}</a>. <a href="${replayUrl(r)}">See every step</a></p>`;
     $('end').hidden = false; $('end').scrollTop = 0; root.classList.add('over');
     $('end').querySelector('h2').focus({ preventScroll: true });
-    $('again').onclick = () => { over = false; caught = null; $('end').hidden = true; $('hud').hidden = false; root.classList.remove('over'); $('r-catch').disabled = false; $('r-catch').textContent = 'I’d have caught it by now'; go(0); play(!calm); };
+    $('again').onclick = () => { over = false; caught = null; $('end').hidden = true; $('hud').hidden = false; root.classList.remove('over'); $('r-catch').textContent = 'I’d have caught it by now'; go(0); play(!calm); };
+    const words = `${r.title.replace(/\.$/, '')}. ${result.small} ${result.big}. When would you?`;
+    let file = null;
+    const until = caught ?? Infinity;
+    picture({
+      ...result, title: r.title, groups: v.groups, mark: v.mine && [v.mine.group, order[v.mine.group][v.mine.rank]],
+      fill: (still) => { for (const e of list) for (let k = 0, n = done(e, until); k < n; k++) still.set(e, e.state === 'seen' ? k : order[e.group][e.skip + k], false); },
+    }).then((canvas) => {
+      if (!$('shown')) return;
+      // A picture, not a canvas, so that it can be held or right-clicked to save it.
+      $('shown').replaceChildren(Object.assign(new Image(), { src: canvas.toDataURL('image/png'), alt: `${result.small} ${result.big}. ${result.line}`, width: 1200, height: 630 }));
+      canvas.toBlob((blob) => { file = new File([blob], `raidar-${r.id}.png`, { type: 'image/png' }); $('save').href = URL.createObjectURL(blob); $('save').hidden = false; });
+    }).catch((e) => console.warn('Result: no picture.', e));
     $('share').onclick = async () => {
-      const words = `${r.title.replace(/\.$/, '')}. ${title.replace('You caught', 'I’d have caught').replace('You let', 'I let')} When would you?`;
       try {
-        if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text: words, url });
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share(file && navigator.canShare?.({ files: [file] }) ? { files: [file], text: `${words} ${url}` } : { text: words, url });
         else { await navigator.clipboard.writeText(`${words} ${url}`); $('share').textContent = 'Copied'; }
       } catch (e) { if (e.name !== 'AbortError') $('share').textContent = 'Couldn’t copy'; }
     };
@@ -176,7 +191,8 @@ export function relive(r, campaign, all) {
   $('r-back').onclick = () => go(s - parts[step].start > 2.5 && !calm ? step : step - 1);
   $('r-next').onclick = () => go(step + 1);
   $('r-ticks').onclick = (e) => { const i = ticks.indexOf(e.target.closest('button')); if (i >= 0) go(i); };
-  $('r-catch').onclick = () => { caught = time; $('r-catch').disabled = true; $('r-catch').textContent = undated(time) ? 'You’d have caught it here' : `You’d have caught it: ${moment(time)}`; };
+  // The first press stops the clock on you. The show goes on, and a second press skips to the result.
+  $('r-catch').onclick = () => { if (caught) return finish(); caught = time; $('r-catch').textContent = `Caught${undated(time) ? '' : `: ${moment(time)}`}. See your result`; };
   addEventListener('keydown', (e) => {
     if (!started || over || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === ' ' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') { e.preventDefault(); play(!playing); }

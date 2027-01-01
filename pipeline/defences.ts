@@ -27,7 +27,7 @@ export function board(campaigns: Json[]) {
 
 export function defences(campaigns: Json[]): string {
   const n = cover(campaigns), { attacks, list, layers } = board(campaigns);
-  return `<h1>What would have stopped them?</h1><p class="sub">Every red line is a real AI attack. Switch on the defences you have and see how many of the ${n.known} would have been blocked or held back.</p>
+  return `<h1>What would have stopped them?</h1><p class="sub">Every red line is a real AI attack. Start with the five defences that come up most, then switch them on and off to match yours.</p>
 <section id="layers"><div class="tally"><p class="giant" id="l-big"><span>0</span> <small>of ${n.known}</small></p><div><p id="l-say" role="status">Nothing is switched on yet, so they all get through.</p><p class="s" id="l-next"></p></div>
 <div class="cta"><button class="btn primary" id="l-top">Switch on the first five</button><button class="btn" id="l-none" disabled>Clear</button></div></div>
 <div class="stack"><canvas aria-hidden="true"></canvas>${list.map((d, i) => `<button class="switch" aria-pressed="false" data-fits='${JSON.stringify(layers[i])}'><i aria-hidden="true"></i><span>${d.name}</span><b>${d.fits.length}<span class="vh"> attacks</span></b></button>`).join('')}</div>

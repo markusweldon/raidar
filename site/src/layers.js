@@ -101,11 +101,20 @@ export function layers(root) {
     wake();
   }
 
-  switches.forEach((b, k) => { b.onclick = () => { on[k] = !on[k]; update(); }; });
-  $('l-top').onclick = () => { // one after another, so you see what each adds
-    on.slice(0, TOP).forEach((is, k) => { if (!is) setTimeout(() => { on[k] = true; update(); }, calm ? 0 : k * 380); });
-  };
-  $('l-none').onclick = () => { on.fill(false); update(); };
+  let queue = [];
+  const halt = () => { queue.forEach(clearTimeout); queue = []; };
+  /** The first five go on one after another, so you see what each adds. */
+  const five = () => { halt(); queue = on.slice(0, TOP).flatMap((is, k) => (is ? [] : [setTimeout(() => { on[k] = true; update(); }, calm ? 0 : k * 420)])); };
+  switches.forEach((b, k) => { b.onclick = () => { halt(); on[k] = !on[k]; update(); }; });
+  $('l-top').onclick = five;
+  $('l-none').onclick = () => { halt(); on.fill(false); update(); };
+  // They go on by themselves the first time the layers are in view, unless the visitor gets there first.
+  const first = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    first.disconnect();
+    queue = [setTimeout(() => { if (!on.some(Boolean)) five(); }, calm ? 0 : 900)];
+  });
+  first.observe(box);
   const aim = (e) => { const r = canvas.getBoundingClientRect(), i = Math.floor((e.clientX - r.left - left) / step); if (i >= 0 && i < total && i !== picked) read(i); };
   canvas.onpointermove = aim; canvas.onpointerdown = aim;
   layout();
