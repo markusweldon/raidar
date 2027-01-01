@@ -22,9 +22,11 @@ function countUp(el) {
 }
 
 const SHOW = [
-  ['.squares', (el) => [...el.children].forEach((x, i) => play(x, { opacity: 0, transform: 'scale(.2)' }, i * 26, 420))],
-  ['.level>i', (el) => play(el, { width: '0%' }, 120, 1000)],
-  ['.scale>div', (el) => [...el.querySelectorAll('a')].forEach((x, i) => play(x, { opacity: 0, transform: 'translateY(-34px)' }, 150 + i * 90, 560))],
+  ['.plot', (el) => {
+    [...el.querySelectorAll('.m')].forEach((x, i) => play(x, { opacity: 0, transform: 'scale(.3)' }, i * 30, 460));
+    [...el.querySelectorAll('.draw')].forEach((x, i) => x.animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 0' }], { delay: 250 + i * 45, duration: 800, easing: EASE, fill: 'backwards' }));
+  }],
+  ['.level>i,.run>i', (el) => play(el, { width: '0%' }, 120, 1000)],
   ['.route', (el) => [...el.children].forEach((x, i) => play(x, { opacity: 0, transform: 'translateX(-18px)' }, 150 + i * 260, 620))],
   ['.stat b,.fact .big,.ranks .top b', countUp],
 ];
@@ -37,6 +39,8 @@ export function motion() {
   for (const el of document.querySelectorAll(CARDS)) if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); add(el, (x) => { x.classList.remove('wait'); play(x, { opacity: 0, transform: 'translateY(22px)' }); }); }
   const seen = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) if (isIntersecting) { seen.unobserve(target); for (const job of jobs.get(target)) job(target); }
+    // A fast scroll can jump right past something. Anything now above the screen is simply shown.
+    for (const el of document.querySelectorAll('.wait')) if (el.getBoundingClientRect().top < 0) el.classList.remove('wait');
   }, { rootMargin: '0px 0px -6% 0px' });
   for (const el of jobs.keys()) seen.observe(el);
 }

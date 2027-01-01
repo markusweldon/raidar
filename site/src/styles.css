@@ -571,34 +571,55 @@ b.why{font:500 13px var(--mono);color:var(--faint);white-space:nowrap}
 .route li:last-child{padding-bottom:0}
 .route li:not(:last-child)::after{left:6px;right:auto;top:18px;bottom:-4px;width:2px;height:auto}}
 .fact.bare dl{padding-top:0;border-top:0}
-/* findings charts: one square per attack, or one dot per timed attack */
-.units,.scale{margin-top:22px}
-.units+.counts,.scale+.times{margin-top:14px}
-.squares{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
-.squares a{aspect-ratio:1;border-radius:4px;transition:transform .15s}
-.squares a:hover{transform:scale(1.12);outline:2px solid var(--text);outline-offset:1px}
-.q-on{background:var(--lime)}
-.q-half{background:#6f8f12}
-.q-warn{background:var(--watch)}
-.q-grey{background:#77839a}
-.q-off{background:#232d40}
-.legend{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+/* findings: each has its own drawing, and a colour that says whose doing it was */
+.f-red{--tone:var(--red)}.f-lime{--tone:var(--lime)}
+.finding{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(32px,6vw,90px);align-items:center;position:relative}
+.finding.wide{grid-template-columns:minmax(0,1fr)}
+.finding .art{position:relative}
+.finding .art::before{content:"";position:absolute;inset:-14%;z-index:-1;background:radial-gradient(closest-side,var(--tone),transparent);opacity:.1;pointer-events:none}
+section:nth-of-type(even)>.finding:not(.wide) .art{order:-1}
+section:nth-of-type(even)>.finding:not(.wide){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.giant{display:block;font:700 clamp(104px,15vw,200px)/.82 var(--disp);letter-spacing:-.02em;color:var(--tone);margin:0 0 .14em -.04em}
+.giant small{font-size:.24em;letter-spacing:-.02em;color:var(--muted);margin-left:-.06em}
+.plot{display:block;width:100%;height:auto;overflow:visible}
+.plot .m{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.plot .m:hover>:not(.halo):not([fill=transparent]){stroke:#fff;filter:brightness(1.3)}
+.halo{transform-box:fill-box;transform-origin:center;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.04;transform:scale(1.18)}}
+.beam-arm{transform-origin:280px 190px;animation:turn 7s linear infinite}
+.pulse{animation:flow 2.8s linear infinite}
+@keyframes flow{from{stroke-dashoffset:.06}to{stroke-dashoffset:-1}}
+.legend{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
 .legend li{display:flex;align-items:center;gap:8px}
-.legend i{width:13px;height:13px;border-radius:3px;flex:none}
+.legend i{width:14px;height:14px;border-radius:4px;border:2px solid;flex:none}
 .legend b{font:700 15px var(--mono)}
-.peek{margin-top:12px;min-height:1.55em}
-.how .squares{grid-template-columns:repeat(10,minmax(0,1fr));margin:0 0 18px;max-width:330px}
+.peek{margin-top:14px;min-height:1.55em;text-align:center}
+.behind{margin-top:22px}
+.behind summary{color:var(--muted)}
+.behind summary:hover{color:var(--text)}
+.behind .count summary{color:var(--text);font-weight:400;padding:0}
+.behind .counts{margin-top:10px}
+.behind .level.unit i{background:var(--tone,var(--muted))}
+.behind section,.f-red+.behind,.f-lime+.behind{--tone:var(--muted)}
+.how .plot{margin:0 auto 22px;max-width:340px}
+.how .giant{font-size:84px}
+.how .giant small{font-size:.3em}
 .level.unit{background:#232d40;border-radius:0;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 2px),transparent 0) 0 0/calc(100%/var(--n)) 100%;mask:linear-gradient(90deg,#000 calc(100% - 2px),transparent 0) 0 0/calc(100%/var(--n)) 100%}
 .level.unit i{border-radius:0;background:var(--muted)}
-.scale>div{position:relative;height:76px;margin:0 12px;border-bottom:1px solid var(--strong)}
-.scale i{position:absolute;top:0;bottom:0;padding-left:6px;border-left:1px solid var(--border);font:500 13px/1 var(--mono);color:var(--muted);white-space:nowrap}
-.scale a{position:absolute;bottom:0;width:30px;height:38px;margin-left:-15px}
-.scale a::after{content:"";position:absolute;left:8px;bottom:6px;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--surface)}
-.scale a:hover::after{background:var(--text)}
-@media(min-width:861px){.units .squares{grid-template-columns:repeat(30,minmax(0,1fr))}}
-@media(max-width:600px){.scale i:nth-of-type(3){display:none}
-.units .squares{grid-template-columns:repeat(10,minmax(0,1fr))}
-.peek{min-height:3.1em}}
+/* the timed attacks, as lanes */
+.lanes{list-style:none;margin:34px 0 0;padding:0}
+.lanes li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8px 32px;align-items:center;padding:11px 0}
+.lanes p b{font:700 22px var(--mono);letter-spacing:-.03em;color:var(--red);margin-right:6px}
+.lanes small{display:block;font-size:14px;color:var(--muted)}
+.run{height:16px;border-radius:8px;background:var(--raised)}
+.run i{display:block;position:relative;height:100%;border-radius:8px;background:linear-gradient(90deg,#ff4d4f14,var(--red))}
+.run i::after{content:"";position:absolute;right:-8px;top:-6px;width:28px;height:28px;border-radius:50%;background:var(--red);box-shadow:0 0 0 7px #ff4d4f2e}
+.ticks-row div{position:relative;height:18px}
+.ticks-row i{position:absolute;border-left:1px solid var(--strong);padding-left:6px;font:500 13px/18px var(--mono);color:var(--muted);white-space:nowrap}
+@media(max-width:860px){.finding,section:nth-of-type(even)>.finding:not(.wide){grid-template-columns:minmax(0,1fr)}
+section:nth-of-type(even)>.finding:not(.wide) .art{order:0}
+.lanes li{grid-template-columns:minmax(0,1fr)}
+.ticks-row i:nth-of-type(3){display:none}}
 /* sharing a finding */
 .sharing{margin-top:16px}
 .findlist li{padding:14px 0;border-top:1px solid var(--border)}
@@ -629,3 +650,7 @@ header.nav{view-transition-name:top}
 .shot canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
 .shot.on canvas{opacity:1}
 .ranks .level{display:block;margin:2px 0 14px;max-width:560px}
+@media(max-width:860px){.finding{gap:12px}
+.finding .words{display:contents}
+.finding .art{margin-top:16px}
+.finding .sharing{order:1;margin-top:4px}}

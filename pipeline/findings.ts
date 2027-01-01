@@ -1,5 +1,6 @@
 /** The findings page: what the attacks have in common, counted from data/campaigns.json, and how each one was scored. */
 import { attackUrl, type Json } from '../site/src/cards.ts';
+import { figure, PAINT, type Group, type Shape } from './figures.ts';
 import { badge, BASIS, grade, GRADES, HELD, QUESTIONS, WAYS } from '../site/src/proof.js';
 
 const name = (c: Json) => `<a href="${attackUrl(c)}">${c.title}</a>`;
@@ -8,13 +9,6 @@ type Row = { label: string; note?: string; found: Json[]; why?: (c: Json) => str
 
 /** One line of a chart. It opens to show the attacks it counts, so nobody has to take the number on trust. */
 const row = (all: number) => ({ label, note, found, why }: Row) => `<details class="count"><summary><span><b>${label}</b>${note ? `<small>${note}</small>` : ''}</span><span class="level unit" style="--n:${all}" aria-hidden="true"><i style="width:${(found.length / all) * 100}%"></i></span><span class="n">${found.length}</span></summary><ul class="says">${found.map((c) => `<li>${name(c)}${why ? `. ${why(c)}` : ''}</li>`).join('')}</ul></details>`;
-export type Group = { label: string; tone: 'on' | 'half' | 'warn' | 'grey' | 'off'; found: Json[] };
-/**
- * One square per attack, each a link to it. Screen readers and keyboards skip the squares: the
- * key gives the same counts, and the lines under each chart list and link the same attacks.
- */
-const squares = (groups: Group[]) => `<div class="squares" aria-hidden="true">${groups.flatMap((g) => g.found.map((c) => `<a class="q-${g.tone}" href="${attackUrl(c)}" tabindex="-1" data-name="${c.title}: ${g.label.toLowerCase()}"></a>`)).join('')}</div>`;
-const unit = (groups: Group[]) => `<div class="card pad units">${squares(groups)}<ul class="legend">${groups.filter((g) => g.found.length).map((g) => `<li><i class="q-${g.tone}"></i>${g.label} <b>${g.found.length}</b></li>`).join('')}</ul><p class="s peek" aria-hidden="true">Each square is one attack. Pick one to open it.</p></div>`;
 /** Where a time sits between 5 minutes and 4 days. Each step along is a multiple, not an amount, so minutes and days both fit. */
 export const along = (hours: number) => ((Math.log(hours * 12) / Math.log(96 * 12)) * 100).toFixed(1);
 export const TICKS: [hours: number, label: string][] = [[1 / 6, '10 min'], [1, '1 hour'], [6, '6 hours'], [24, '1 day']];
@@ -38,18 +32,18 @@ export function numbers(campaigns: Json[]) {
   };
 }
 
+/**
+ * What a finding says as `big` `of` `heading`: "2" "of 30" "are known to have used a brand new flaw".
+ * `title` is the same thing as a sentence that makes sense alone, in a link or a picture.
+ */
+export interface Finding { id: string; tone: 'red' | 'lime'; big: string; of: string; heading: string; title: string; lead: string; shape?: Shape; groups?: Group[]; /** Times to draw as lanes instead. */ hours?: number[]; body: string }
+
 /** Three of the findings, for the home page. */
 export function highlights(campaigns: Json[]): string {
-  const n = numbers(campaigns);
-  const rest = (lit: Json[]) => campaigns.filter((c) => !lit.includes(c));
-  return ([
-    [n.graded('Strong'), 'have strong evidence', 'Direct proof of AI, and a second source for at least part of the attack.'],
-    [n.way('New flaw'), 'are known to have needed a brand new flaw', 'Most of the others used stolen logins, flaws that were already public, or something left open.'],
-    [n.basis('Attacker’s own files'), 'are known from the attacker’s own files', 'So we mostly see the careless ones.'],
-  ] as [Json[], string, string][]).map(([lit, label, text]) => `<div class="card"><p class="stat"><b>${lit.length}</b> of ${n.all}</p>${squares([{ label: 'counted here', tone: 'on', found: lit }, { label: 'not counted here', tone: 'off', found: rest(lit) }])}<h3>${label}</h3><p class="s">${text}</p></div>`).join('');
+  const TEXT: Record<string, string> = { grades: 'Direct proof of AI, and a second source for at least part of the attack.', 'way-in': 'Most of the others used stolen logins, flaws that were already public, or something left open.', basis: 'So we mostly see the careless ones.' };
+  const list = shareable(campaigns);
+  return Object.entries(TEXT).map(([id, text]) => { const f = list.find((x) => x.id === id)!; return `<div class="card f-${f.tone}">${figure(f.shape!, f.groups!)}<h3>${headline(f)}</h3><p class="s">${text}</p></div>`; }).join('');
 }
-
-export interface Finding { id: string; heading: string; /** Makes sense on its own, in a link or a picture. */ title: string; lead: string; groups?: Group[]; /** Times to draw on a line instead of squares. */ hours?: number[]; body: string }
 
 /** The findings with a chart. Each has a part on the findings page, a page of its own and a picture to share. */
 export function shareable(campaigns: Json[]): Finding[] {
@@ -60,45 +54,45 @@ export function shareable(campaigns: Json[]): Finding[] {
   const mostly = n.alone('Mostly AI'), unknown = n.alone('Not known'), stopped = but(but(n.held('A check held'), n.held('Access cut off'))), careless = n.basis('Attacker’s own files');
   return [
     {
-      id: 'grades', heading: `${n.graded('Strong').length} of ${all} have strong evidence`, title: `Only ${n.graded('Strong').length} of ${all} documented AI attacks have strong evidence`,
+      id: 'grades', tone: 'lime', shape: 'columns', big: `${n.graded('Strong').length}`, of: `of ${all}`, heading: 'have strong evidence', title: `Only ${n.graded('Strong').length} of ${all} documented AI attacks have strong evidence`,
       lead: `Another ${n.graded('Solid').length} have direct proof of AI but rest on one source. In the other ${n.graded('Limited').length + n.graded('Weak').length}, the AI part is only indirect or claimed.`,
-      groups: Object.keys(GRADES).map((g, i) => ({ label: g, tone: (['on', 'half', 'warn', 'grey'] as const)[i]!, found: n.graded(g) })),
+      groups: Object.keys(GRADES).map((g, i) => ({ label: g, tone: (['lime', 'limeline', 'yellow', 'hollow'] as const)[i]!, found: n.graded(g) })),
       body: `${chart(Object.entries(GRADES).map(([g, note]) => ({ label: g, note, found: n.graded(g), why: (c) => c.proof.aiWhy })), all)}<p class="s note"><a href="/findings#scoring">How we score the evidence</a></p>`,
     },
     {
-      id: 'split', heading: 'When we can tell, the AI usually did most of the work', title: `In ${mostly.length} of ${all} documented attacks, the AI did most of the work`,
-      lead: `${mostly.length} of the ${known} reports that say how the work was split. The other ${all - known} don’t say, or can’t tell.`,
-      groups: [{ label: 'Mostly AI', tone: 'on', found: mostly }, { label: 'AI did less', tone: 'half', found: but(mostly, unknown) }, { label: 'Not known', tone: 'off', found: unknown }],
+      id: 'split', tone: 'red', shape: 'ring', big: `${mostly.length}`, of: `of ${known}`, heading: 'had the AI doing most of the work', title: `In ${mostly.length} of ${all} documented attacks, the AI did most of the work`,
+      lead: `That is out of the ${known} reports that say how the work was split. The other ${all - known} don’t say, or can’t tell.`,
+      groups: [{ label: 'Mostly AI', tone: 'red', found: mostly }, { label: 'Shared, or led by a person', tone: 'white', found: but(mostly, unknown) }, { label: 'Not known', tone: 'hollow', found: unknown }],
       body: chart(Object.entries(QUESTIONS[1]!.answers).map(([a, note]) => ({ label: a, note, found: n.alone(a), why: (c) => c.proof.aloneWhy })), all),
     },
     {
-      id: 'way-in', heading: 'They mostly used old ways in', title: `Only ${fresh.length} of ${all} AI attacks are known to have used a brand new flaw to get in`,
-      lead: `Only ${fresh.length} attacks are known to have started with a flaw nobody had a fix for. An attack that used several ways in appears on several lines.`,
-      groups: [{ label: 'Brand new flaw', tone: 'on', found: fresh }, { label: 'Only older ways in', tone: 'half', found: but(fresh, unsaid) }, { label: 'Not stated, or not a break-in', tone: 'off', found: unsaid }],
+      id: 'way-in', tone: 'red', shape: 'doors', big: `${fresh.length}`, of: `of ${all}`, heading: 'are known to have used a brand new flaw', title: `Only ${fresh.length} of ${all} AI attacks are known to have used a brand new flaw to get in`,
+      lead: 'Most of the others got in with stolen or weak logins, flaws that were already public, or something set up badly.',
+      groups: [{ label: 'Brand new flaw', tone: 'red', found: fresh }, { label: 'Only older ways in', tone: 'steel', found: but(fresh, unsaid) }, { label: 'Not stated, or not a break-in', tone: 'hollow', found: unsaid }],
       body: chart(most(Object.entries(WAYS).map(([w, note]) => ({ label: w, note, found: n.way(w), why: why('wayWhy') }))), all),
     },
     {
-      id: 'pace', heading: 'Some took minutes, some took days', title: 'Some AI attacks took minutes, others took days',
+      id: 'pace', tone: 'red', big: `${Math.round(n.timed[0]!.pattern.hours * 60)}`, of: 'minutes', heading: 'at the fastest. Others took days.', title: 'Some AI attacks took minutes, others took days',
       lead: `${count(n.timed.length, 'report')} time the attack. Each one starts and stops the clock at a different point, so compare them loosely.`,
       hours: n.timed.map((c) => c.pattern.hours),
-      body: `<div class="card pad scale" aria-hidden="true"><div>${TICKS.map(([h, label]) => `<i style="left:${along(h)}%">${label}</i>`).join('')}${n.timed.map((c) => `<a href="${attackUrl(c)}" tabindex="-1" style="left:${along(c.pattern.hours)}%" data-name="${c.title}: ${c.pattern.speed}"></a>`).join('')}</div><p class="s peek">Each dot is one attack, fastest on the left. The scale is stretched so that minutes and days both fit.</p></div><ol class="card times">${n.timed.map((c) => `<li><b>${c.pattern.hours < 1 ? `${Math.round(c.pattern.hours * 60)} min` : `${Math.ceil(c.pattern.hours)} h`}</b><span>${c.pattern.speed}<small>${name(c)}</small></span></li>`).join('')}</ol>`,
+      body: `<ol class="lanes"><li class="ticks-row" aria-hidden="true"><div>${TICKS.map(([h, label]) => `<i style="left:${along(h)}%">${label}</i>`).join('')}</div></li>${n.timed.map((c) => `<li><div class="run" aria-hidden="true"><i style="width:${along(c.pattern.hours)}%"></i></div><p><b>${c.pattern.hours < 1 ? `${Math.round(c.pattern.hours * 60)} min` : `${Math.ceil(c.pattern.hours)} h`}</b> ${c.pattern.speed}<small>${name(c)}</small></p></li>`).join('')}</ol><p class="s note">The scale is stretched so that minutes and days both fit.</p>`,
     },
     {
-      id: 'defences', heading: 'Ordinary defences still worked', title: `Something stopped or slowed ${stopped.length} of ${all} documented AI attacks`,
-      lead: `${count(stopped.length, 'report')} name something that stopped or slowed the attack. Most of the others don’t say what ended it.`,
-      groups: [{ label: 'Something stopped or slowed it', tone: 'on', found: stopped }, { label: 'Nothing named', tone: 'off', found: but(stopped) }],
+      id: 'defences', tone: 'lime', shape: 'barrier', big: `${stopped.length}`, of: `of ${all}`, heading: 'ran into something that stopped or slowed them', title: `Something stopped or slowed ${stopped.length} of ${all} documented AI attacks`,
+      lead: 'Ordinary things did it: a login step, a firewall, a patch, a person’s approval, or switching off an account. Most of the other reports don’t say what ended the attack.',
+      groups: [{ label: 'Stopped or slowed', tone: 'lime', found: stopped }, { label: 'Report names nothing', tone: 'steel', found: but(stopped) }],
       body: `${chart(Object.entries(HELD).map(([h, note]) => ({ label: h, note, found: n.held(h), why: why('heldWhy') })), all)}<p class="s note"><a href="/defences">See what would have stopped the rest</a></p>`,
     },
     {
-      id: 'shared-tools', heading: `ARTEX turns up in ${artex + maybe} of ${all}`, title: `One hacking tool, ARTEX, turns up in ${artex + maybe} of ${all} AI attacks`,
-      lead: `It is a hacking tool that runs AI agents. In ${maybe} of those, the report isn’t certain it was ARTEX. These tools are shared, so using the same one doesn’t mean it was the same attacker.`,
-      groups: [{ label: 'ARTEX', tone: 'on', found: n.tool('ARTEX') }, { label: 'Possibly ARTEX', tone: 'half', found: n.unsure('ARTEX') }, { label: 'Not named as ARTEX', tone: 'off', found: but(n.tool('ARTEX'), n.unsure('ARTEX')) }],
+      id: 'shared-tools', tone: 'red', shape: 'web', big: `${artex + maybe}`, of: `of ${all}`, heading: 'show signs of one hacking tool, ARTEX', title: `${artex + maybe} of ${all} AI attacks show signs of one hacking tool, ARTEX`,
+      lead: `ARTEX runs AI agents. In ${maybe} of those, the report isn’t certain it was ARTEX. These tools are shared, so using the same one doesn’t mean it was the same attacker.`,
+      groups: [{ label: 'ARTEX', tone: 'red', found: n.tool('ARTEX') }, { label: 'Possibly ARTEX', tone: 'yellow', found: n.unsure('ARTEX') }, { label: 'Not named as ARTEX', tone: 'steel', found: but(n.tool('ARTEX'), n.unsure('ARTEX')) }],
       body: chart([...most(tools.map((t) => ({ label: t, found: [...n.tool(t), ...n.unsure(t)], why: (c: Json) => (n.unsure(t).includes(c) ? 'The report isn’t certain.' : '') })).filter((r) => r.found.length > 1)), { label: 'DeepSeek', note: 'An AI model, not a tool. Several of these attackers used more than one', found: n.model('DeepSeek') }], all),
     },
     {
-      id: 'basis', heading: 'We mostly see the careless ones', title: `We know about ${careless.length} of ${all} AI attacks mainly from the attacker’s own files`,
-      lead: `In ${careless.length} of ${all}, the evidence came mainly from the attacker’s own files. Attackers who lock their servers are much harder to study, so they are probably underrepresented here.`,
-      groups: [{ label: 'The attacker’s own files', tone: 'on', found: careless }, { label: 'Other evidence', tone: 'off', found: but(careless) }],
+      id: 'basis', tone: 'red', shape: 'scope', big: `${careless.length}`, of: `of ${all}`, heading: 'are known mainly from the attacker’s own files', title: `We know about ${careless.length} of ${all} AI attacks mainly from the attacker’s own files`,
+      lead: `So we mostly see the careless ones. Attackers who lock their servers are much harder to study, so they are probably underrepresented here.`,
+      groups: [{ label: 'The attacker’s own files', tone: 'red', found: careless }, { label: 'Other evidence', tone: 'steel', found: but(careless) }],
       body: chart(most(Object.entries(BASIS).map(([b, note]) => ({ label: b, note, found: n.basis(b) }))), all),
     },
   ];
@@ -106,19 +100,23 @@ export function shareable(campaigns: Json[]): Finding[] {
 export const findingUrl = (f: Finding) => `/findings/${f.id}`;
 const limits = (campaigns: Json[]) => `These are the attacks somebody caught and wrote about. Quiet attackers and victims who said nothing are missing, so don’t read “${numbers(campaigns).way('Known flaw').length} of ${campaigns.length}” as a share of all attacks. Where a report doesn’t say something, we count it as not stated.`;
 /** Without scripts the button is a plain link to the finding's own page. */
-const sharing = (f: Finding) => `<p class="cta sharing"><a class="btn share" href="${findingUrl(f)}" data-title="${f.title}">Share this finding</a><a class="btn" href="/og/findings-${f.id}.png" download="raidar-${f.id}.png">Download the picture</a></p>`;
-const drawn = (f: Finding) => `${f.groups ? unit(f.groups) : ''}${f.body}`;
+const sharing = (f: Finding) => `<p class="cta sharing"><a class="btn share" href="${findingUrl(f)}" data-title="${f.title}">Share this finding</a><a class="btn" href="/og/findings-${f.id}.png" download="raidar-${f.id}.png">Get the picture</a></p>`;
+const headline = (f: Finding) => `<b class="giant">${f.big} <small>${f.of}</small></b> ${f.heading}`;
+/** The drawing repeats what the key and the lists below it say, so screen readers and keyboards skip it. */
+const drawing = (f: Finding) => (f.groups ? `<div class="art">${figure(f.shape!, f.groups)}<p class="s peek" aria-hidden="true">Each mark is one attack. Pick one to open it.</p></div>` : '');
+const legend = (f: Finding) => (f.groups ? `<ul class="legend">${f.groups.filter((g) => g.found.length).map((g) => `<li><i style="background:${PAINT[g.tone][0]};border-color:${PAINT[g.tone][1]}"></i>${g.label} <b>${g.found.length}</b></li>`).join('')}</ul>` : '');
+const proof = (f: Finding, open = false) => (f.groups ? `<details class="behind"${open ? ' open' : ''}><summary>See the attacks behind it</summary>${f.body}</details>` : f.body);
 
 /** One finding by itself: what a shared link opens. */
-export const findingMain = (f: Finding, campaigns: Json[]) => `<h1>${f.title}</h1><p class="sub">${f.lead}</p>${drawn(f)}${sharing(f)}
+export const findingMain = (f: Finding, campaigns: Json[]) => `<div class="finding f-${f.tone}${f.groups ? '' : ' wide'}"><div class="words"><h1>${f.title}</h1><p class="sub">${f.lead}</p>${legend(f)}${sharing(f)}</div>${drawing(f)}</div>${proof(f, true)}
 <div class="card pad fact"><h2>What this can’t tell you</h2><p>${limits(campaigns)}</p><p class="s">Every attack’s page links to the report we counted. <a href="https://github.com/markusweldon/raidar/issues">Tell us if we got one wrong</a>.</p></div>
 <section><h2>More findings</h2><ul class="says findlist">${shareable(campaigns).filter((x) => x.id !== f.id).map((x) => `<li><a href="${findingUrl(x)}">${x.title}</a></li>`).join('')}</ul><p class="more"><a class="btn primary" href="/findings">See them all together</a></p></section>`;
 
 export function findings(campaigns: Json[]): string {
   const n = numbers(campaigns), list = shareable(campaigns);
   const section = (id: string, heading: string, lead: string, body: string) => `<section id="${id}"><h2>${heading}</h2><p class="lead">${lead}</p>${body}</section>`;
-  const show = (...ids: string[]) => ids.map((id) => { const f = list.find((x) => x.id === id)!; return section(f.id, f.heading, f.lead, drawn(f) + sharing(f)); }).join('\n');
-  return `<h1>What ${n.all} documented AI attacks have in common</h1><p class="sub">We went back to every original report, asked the same questions of each, and counted the answers. Open any line to see the attacks behind it.</p>
+  const show = (...ids: string[]) => ids.map((id) => { const f = list.find((x) => x.id === id)!; return `<section id="${f.id}" class="f-${f.tone}"><div class="finding${f.groups ? '' : ' wide'}"><div class="words"><h2>${headline(f)}</h2><p class="lead">${f.lead}</p>${legend(f)}${sharing(f)}</div>${drawing(f)}</div>${proof(f)}</section>`; }).join('\n');
+  return `<h1>What ${n.all} documented AI attacks have in common</h1><p class="sub">We went back to every original report, asked the same questions of each, and counted the answers. Every mark in these drawings is a real attack. Pick one to open it.</p>
 <div class="card pad fact"><h2>What this can’t tell you</h2><p>${limits(campaigns)}</p></div>
 ${show('grades', 'split', 'way-in', 'pace', 'defences')}
 ${section('refusals', 'The AI said no, and it wasn’t enough', `In ${count(n.refused.length, 'attack')} an AI refused part of the job. The attackers found a way to carry on each time.`,

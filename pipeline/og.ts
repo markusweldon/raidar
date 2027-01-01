@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
-import { along, TICKS, type Finding } from './findings.ts';
+import { figure, PAINT } from './figures.ts';
+import { along, type Finding } from './findings.ts';
 import type { Page } from './pages.ts';
 
 const require = createRequire(import.meta.url);
@@ -15,31 +16,28 @@ export const fonts = [font('space-grotesk', 700), font('space-grotesk', 500), fo
 export const logo = `data:image/svg+xml;base64,${readFileSync(new URL('../site/src/logo.svg', import.meta.url)).toString('base64')}`;
 export const box = (style: object, children: unknown) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
-/** The same colours as styles.css. */
-const TONE = { on: '#c6f432', half: '#6f8f12', warn: '#f5c542', grey: '#77839a', off: '#232d40' };
-/** A finding's chart: one square per attack with its key, or the timed attacks on a line. */
-function plot({ groups, hours }: Finding) {
-  if (!groups) {
-    const W = 1000, y = 96, marks = hours!.map((h) => `<circle cx="${20 + (Number(along(h)) / 100) * W}" cy="${y - 22}" r="15" fill="#c6f432" stroke="#0a0e16" stroke-width="4"/>`);
-    const lines = TICKS.map(([h]) => `<path d="M${20 + (Number(along(h)) / 100) * W} 0V${y}" stroke="#2a3449" stroke-width="2"/>`);
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="100">${lines.join('')}<path d="M0 ${y}H1056" stroke="#77839a" stroke-width="3"/>${marks.join('')}</svg>`;
-    return box({ position: 'relative', height: 140, width: 1056 }, [
-      { type: 'img', props: { src: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`, width: 1056, height: 100 } },
-      ...TICKS.map(([h, label]) => box({ position: 'absolute', top: 108, left: 20 + (Number(along(h)) / 100) * W - 30, fontFamily: 'jetbrains-mono', fontSize: 24, color: '#a9b3c4' }, label)),
-    ]);
-  }
-  const each = groups.flatMap((g) => g.found.map(() => TONE[g.tone])), columns = Math.ceil(each.length / 2), gap = 8, size = Math.min(63, Math.floor((1056 - gap * (columns - 1)) / columns));
-  return box({ flexDirection: 'column' }, [
-    box({ flexWrap: 'wrap', gap, width: columns * (size + gap) }, each.map((background) => box({ width: size, height: size, borderRadius: 9, background }, []))),
-    box({ gap: 30, marginTop: 24, fontSize: 25, whiteSpace: 'nowrap', fontWeight: 500 }, groups.filter((g) => g.found.length).map((g) => box({ alignItems: 'center', gap: 12 }, [
-      box({ width: 22, height: 22, borderRadius: 5, background: TONE[g.tone] }, []), box({}, g.label), box({ fontFamily: 'jetbrains-mono', fontWeight: 700 }, String(g.found.length)),
-    ]))),
+/** A finding: its number and words on the left, its drawing on the right. */
+function finding(f: Finding, line: string) {
+  const color = PAINT[f.tone][1], W = 560, H = 380, step = H / (f.hours?.length ?? 1);
+  const lanes = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="run"><stop stop-color="#ff4d4f" stop-opacity=".08"/><stop offset="1" stop-color="#ff4d4f"/></linearGradient></defs>${f.hours!.map((h, i) => { const x = (Number(along(h)) / 100) * (W - 24) + 12, y = step * (i + 0.5); return `<rect y="${y - 7}" width="${W}" height="14" rx="7" fill="#151c2a"/><rect y="${y - 7}" width="${x}" height="14" rx="7" fill="url(#run)"/><circle cx="${x}" cy="${y}" r="13" fill="#ff4d4f"/>`; }).join('')}</svg>`;
+  // The moving dashes only make sense on the page.
+  const svg = f.groups ? figure(f.shape!, f.groups).replace(/<path class="pulse"[^>]*>/g, '') : lanes();
+  return box({ boxSizing: 'border-box', width: 1200, height: 630, flexDirection: 'column', justifyContent: 'space-between', padding: '48px 56px 44px', background: '#0a0e16', color: '#f2f5fa', fontFamily: 'space-grotesk', borderLeft: `14px solid ${color}` }, [
+    box({ justifyContent: 'space-between', alignItems: 'center' }, [{ type: 'img', props: { src: logo, width: 213, height: 58 } }, box({ fontSize: 30, color: '#c6f432' }, 'raidar.dev')]),
+    box({ justifyContent: 'space-between', alignItems: 'center' }, [
+      box({ flexDirection: 'column', width: 490 }, [
+        box({ alignItems: 'flex-end', color }, [box({ fontSize: 210, fontWeight: 700, lineHeight: 0.9, letterSpacing: '-0.02em' }, f.big), box({ fontSize: 48, fontWeight: 700, marginLeft: 22, marginBottom: 14, color: '#a9b3c4' }, f.of)]),
+        box({ fontSize: 46, fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.025em', marginTop: 26 }, f.heading),
+      ]),
+      { type: 'img', props: { src: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`, width: 580, height: 394 } },
+    ]),
+    box({ fontSize: 27, fontWeight: 500, color: '#a9b3c4' }, line),
   ]);
 }
 
 export async function image({ card }: Page): Promise<Buffer> {
-  const size = card.finding ? 56 : card.figure ? 60 : card.big.length > 60 ? 64 : card.big.length > 32 ? 76 : 104;
-  const tree = box({ boxSizing: 'border-box', width: 1200, height: 630, flexDirection: 'column', justifyContent: 'space-between', padding: card.finding ? '52px 65px' : '64px 72px', background: '#0a0e16', color: '#f2f5fa', fontFamily: 'space-grotesk', borderLeft: `14px solid ${card.finding ? '#c6f432' : '#ff4d4f'}` }, [
+  const size = card.figure ? 60 : card.big.length > 60 ? 64 : card.big.length > 32 ? 76 : 104;
+  const tree = card.finding ? finding(card.finding, card.line) : box({ boxSizing: 'border-box', width: 1200, height: 630, flexDirection: 'column', justifyContent: 'space-between', padding: '64px 72px', background: '#0a0e16', color: '#f2f5fa', fontFamily: 'space-grotesk', borderLeft: '14px solid #ff4d4f' }, [
     box({ justifyContent: 'space-between', alignItems: 'center' }, [
       { type: 'img', props: { src: logo, width: 235, height: 64 } },
       box({ fontFamily: 'jetbrains-mono', fontSize: 26, color: '#a9b3c4' }, card.kicker),
@@ -48,7 +46,6 @@ export async function image({ card }: Page): Promise<Buffer> {
       ...(card.figure ? [box({ fontFamily: 'jetbrains-mono', fontSize: 170, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.07em', color: '#ff4d4f' }, card.figure)] : []),
       box({ fontSize: size, fontWeight: 700, lineHeight: 1.08, letterSpacing: '-0.03em', marginTop: card.figure ? 14 : 0 }, card.big),
     ]),
-    ...(card.finding ? [plot(card.finding)] : []),
     box({ justifyContent: 'space-between', alignItems: 'flex-end', fontSize: 32, fontWeight: 500 }, [
       box({ color: '#a9b3c4', maxWidth: 780 }, card.line),
       box({ color: '#c6f432' }, 'raidar.dev'),
