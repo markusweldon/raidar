@@ -19,12 +19,25 @@ export function cover(campaigns: Json[]) {
   return { known: known.length, unknown: campaigns.filter((c) => !c.stops.length), fits: known.filter((c) => c.stops.some((s: Json) => top.includes(s.defence))).length, worked: known.filter((c) => c.stops.some((s: Json) => s.from === 'It worked here')).length };
 }
 
+/** The attacks we can judge, and what each defence would have done to them. Shared with the page's switches. */
+export function board(campaigns: Json[]) {
+  const attacks = campaigns.filter((c) => c.stops.length), list = ranked(campaigns);
+  return { attacks, list, layers: list.map((d) => Object.fromEntries(d.fits.map(({ c, s }) => [attacks.indexOf(c), s.effect === 'Keeps them out' ? 'out' : 'less'])) as Record<string, 'out' | 'less'>) };
+}
+
 export function defences(campaigns: Json[]): string {
-  const n = cover(campaigns);
-  return `<h1>What would have stopped them?</h1><p class="sub">We went through ${campaigns.length} documented AI attacks and asked what would have kept the attackers out, or limited the damage. This is the list, starting with what comes up most.</p>
+  const n = cover(campaigns), { attacks, list, layers } = board(campaigns);
+  return `<h1>What would have stopped them?</h1><p class="sub">Every red line is a real AI attack. Switch on the defences you have and see how many of the ${n.known} would have been blocked or held back.</p>
+<section id="layers"><div class="tally"><p class="giant" id="l-big"><span>0</span> <small>of ${n.known}</small></p><div><p id="l-say" role="status">Nothing is switched on yet, so they all get through.</p><p class="s" id="l-next"></p></div>
+<div class="cta"><button class="btn primary" id="l-top">Switch on the first five</button><button class="btn" id="l-none" disabled>Clear</button></div></div>
+<div class="stack"><canvas aria-hidden="true"></canvas>${list.map((d, i) => `<button class="switch" aria-pressed="false" data-fits='${JSON.stringify(layers[i])}'><i aria-hidden="true"></i><span>${d.name}</span><b>${d.fits.length}<span class="vh"> attacks</span></b></button>`).join('')}</div>
+<p class="readout" id="l-read"><span>Each line is one attack. Point at one, or tap it, to see which.</span></p>
+<ul class="legend"><li><i class="k-none"></i>Gets through <b id="l-none-n">${n.known}</b></li><li><i class="k-less"></i>Damage limited <b id="l-less-n">0</b></li><li><i class="k-out"></i>Kept out <b id="l-out-n">0</b></li></ul>
+<details class="behind"><summary>List the attacks that still get through</summary><ul class="says" id="l-through">${attacks.map((c) => `<li><a href="${attackUrl(c)}">${c.title}</a></li>`).join('')}</ul></details>
+<p class="s note">This is hindsight, and no defence is a guarantee. It shows what the reports and our reading say each one would have done, if it was set up properly. “Kept out” means it would have closed the way in for at least some of the targets.</p></section>
 <div class="card pad fact"><h2>The basics cover most of it</h2><p>At least one of the first five fits ${n.fits} of the ${n.known} attacks where we can tell. None of them is new, and none needs AI. In ${n.worked} attacks, the report shows a defence that did stop or slow something.</p></div>
-<section id="list"><h2>Start at the top</h2><p class="lead">Open the attacks under each one to see what it would have done, and why we say so.</p>
-<ol class="ranks">${ranked(campaigns).map((d) => `<li class="card" id="do-${d.id}"><div class="top"><h3>${d.name}</h3><span class="s"><b>${d.fits.length}</b> of ${campaigns.length}</span></div><span class="level unit" style="--n:${campaigns.length}" aria-hidden="true"><i style="width:${(d.fits.length / campaigns.length) * 100}%"></i></span><p>${d.what}</p><p><b>Do this first:</b> ${d.first}</p>
+<section id="list"><h2>What to do first</h2><p class="lead">The same ${list.length} defences, starting with what comes up most. Open the attacks under each one to see why it’s there.</p>
+<ol class="ranks">${list.map((d) => `<li class="card" id="do-${d.id}"><div class="top"><h3>${d.name}</h3><span class="s"><b>${d.fits.length}</b> of ${campaigns.length}</span></div><p>${d.what}</p><p><b>Do this first:</b> ${d.first}</p>
 <details><summary>See the ${times(d.fits.length)}</summary><ul class="says">${d.fits.map(({ c, s }) => `<li><a href="${attackUrl(c)}">${c.title}</a>. ${s.why}<span class="marks">${effect(s)} ${reason(s)}</span></li>`).join('')}</ul></details></li>`).join('')}</ol></section>
 <section id="how"><h2>How we worked it out</h2><p class="lead">It’s easy to be wise afterwards, so every answer says where it comes from.</p>
 <div class="rules">${[['What it would have done', EFFECTS], ['Why we say so', REASONS]].map(([title, list]) => `<div class="card pad"><h3>${title}</h3><dl>${Object.entries(list as Record<string, string>).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`).join('')}</div>

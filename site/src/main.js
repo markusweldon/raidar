@@ -38,6 +38,7 @@ for (const chart of document.querySelectorAll('.art')) {
   chart.onpointerleave = () => { line.textContent = rest; };
 }
 const all = [government, papercut, update, held, diary, quiet, shops, refused, japan, suppliers, lenders];
+if ($('layers')) import('./layers.js').then((l) => l.layers($('layers')));
 if ($('shot')) import('./teaser.js').then((t) => t.scenery($('shot'), all.find((r) => r.id === $('shot').dataset.id)));
 // pipeline/pages.ts writes the other pages. A replay page has the player with just its own replay.
 const only = $('stage')?.dataset.only;

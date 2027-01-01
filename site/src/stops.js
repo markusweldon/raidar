@@ -25,3 +25,15 @@ export const REASONS = {
   'The report’s advice': 'The report recommends it, or the victim did it afterwards',
   'Our reading': 'We worked it out from how the attack went',
 };
+
+/**
+ * What a set of defences would have done to each attack: kept it out, limited the damage, or nothing.
+ * `layers` has, for each defence, what it does to the attacks it fits, by the attack's position.
+ * @param {Record<string, 'out' | 'less'>[]} layers
+ * @param {boolean[]} on
+ * @param {number} attacks
+ */
+export const outcomes = (layers, on, attacks) => Array.from({ length: attacks }, (_, i) => {
+  const hits = layers.filter((l, k) => on[k] && l[i]).map((l) => l[i]);
+  return hits.includes('out') ? 'out' : hits.length ? 'less' : 'none';
+});

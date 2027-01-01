@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { image } from '../pipeline/og.ts';
+import { board, cover } from '../pipeline/defences.ts';
 import { findingUrl, shareable } from '../pipeline/findings.ts';
 import { atom, pages, render, sitemap } from '../pipeline/pages.ts';
+import { outcomes } from '../site/src/stops.js';
 import { loadAll } from '../pipeline/validate.ts';
 
 const data = loadAll(), site = 'https://raidar.dev';
@@ -34,6 +36,15 @@ test('every drawing of the findings has each attack once', () => {
     assert.equal(links.length, data[0].length);
     assert.equal(new Set(links).size, data[0].length);
   }
+});
+
+test('the defence switches agree with the numbers on the page', () => {
+  const { attacks, layers } = board(data[0]), n = cover(data[0]), helped = (on: (k: number) => boolean) => outcomes(layers, layers.map((_, k) => on(k)), attacks.length).filter((o) => o !== 'none').length;
+  assert.equal(attacks.length, n.known);
+  assert.equal(helped(() => false), 0);
+  assert.equal(helped((k) => k < 5), n.fits);
+  assert.equal(helped(() => true), n.known);
+  assert.deepEqual(outcomes([{ 0: 'less' }, { 0: 'out', 1: 'less' }], [true, true], 3), ['out', 'less', 'none']);
 });
 
 test('every finding has its own page, and a picture that counts every attack once', async () => {
