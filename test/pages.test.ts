@@ -18,6 +18,13 @@ test('every replay has a picture for the home page', () => {
   for (const r of data[2]) assert.ok(existsSync(new URL(`../site/public/scenes/${r.id}.webp`, import.meta.url)), r.id);
 });
 
+test('an attack page opens with its replay or, where there is none, with how it went', () => {
+  for (const c of data[0]) {
+    const page = html.get(`/attacks/${c.slug}`)!, replay = data[2].find((r) => r.campaign === c.id);
+    assert.ok(replay ? page.includes(`class="shot" href="/watch/${replay.id}"`) : page.includes('class="route"'), c.id);
+  }
+});
+
 test('links between pages all lead somewhere', () => {
   for (const [path, page] of html) {
     for (const [, to] of page.matchAll(/href="(\/(?:(?:attacks|replays|watch|software)\/|findings|defences|flaws|data(?=["#]))[^"#]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);

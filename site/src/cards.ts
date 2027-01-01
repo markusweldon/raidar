@@ -22,5 +22,10 @@ export const brief = ({ brief: b }: Json) => `<dl class="brief"><dt>Hit</dt><dd>
 /** A picture of the scene itself, and the way into it. */
 export const sceneCard = (r: Json, c: Json, length: string) => `<a class="scene" href="${reliveUrl(r)}"><img src="/scenes/${r.id}.webp" alt="" width="800" height="500" loading="lazy"><span class="go">Watch it</span><small class="date">${c.when}</small><b>${r.title}</b>${brief(r)}<small>${length}, full screen</small></a>`;
 
+/** The top of an attack's page: the scene to watch or, where there is none, the way in, the AI and the result. */
+export const opener = (c: Json, r: Json | undefined, length = '') => (r
+  ? `<a class="shot" href="${reliveUrl(r)}"><img src="/scenes/${r.id}.webp" alt="" width="800" height="500"><span class="btn primary">Watch the attack</span><small>${length}</small></a>`
+  : `<ol class="route">${[['Way in', c.pattern.ways.join(', '), c.pattern.wayWhy], ['AI tool', c.aiTool], ['Result', c.figure, c.figureLabel]].map(([step, big, small]) => `<li><small>${step}</small><b>${big}</b>${small ? `<span>${small}</span>` : ''}</li>`).join('')}</ol>`);
+
 /** What was said, what the report could back up, and how well the two match. */
 export const claims = (c: Json) => `<div class="claims">${c.claims.map((x: Json) => `<article class="card"><span class="tag v-${slug(x.verdict)}">${x.verdict}</span><h3>${x.claim}</h3><p>${x.found}</p></article>`).join('')}</div>`;
