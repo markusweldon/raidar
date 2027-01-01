@@ -25,6 +25,13 @@ test('an attack page opens with its replay or, where there is none, with how it 
   }
 });
 
+test('every findings chart has one square for each attack', () => {
+  const charts = html.get('/findings')!.split('class="squares"').slice(1).map((s) => s.slice(0, s.indexOf('</div>')));
+  assert.equal(charts.length, 6);
+  for (const s of charts) assert.equal(new Set([...s.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).size, data[0].length);
+  for (const s of charts) assert.equal(s.match(/<a /g)?.length, data[0].length);
+});
+
 test('links between pages all lead somewhere', () => {
   for (const [path, page] of html) {
     for (const [, to] of page.matchAll(/href="(\/(?:(?:attacks|replays|watch|software)\/|findings|defences|flaws|data(?=["#]))[^"#]*)"/g)) assert.ok(html.has(to!), `${path} links to ${to}`);
