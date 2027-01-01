@@ -17,7 +17,8 @@
     "validate": "node pipeline/validate.ts",
     "collect": "node pipeline/collect.ts",
     "verdicts": "node pipeline/verdicts.ts",
-    "card": "node pipeline/card.ts"
+    "card": "node pipeline/card.ts",
+    "scenes": "node pipeline/scenes.ts"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "^6.0.2",

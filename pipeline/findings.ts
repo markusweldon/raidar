@@ -42,7 +42,7 @@ export interface Finding { id: string; tone: 'red' | 'lime'; big: string; of: st
 export function highlights(campaigns: Json[]): string {
   const TEXT: Record<string, string> = { grades: 'Direct proof of AI, and a second source for at least part of the attack.', 'way-in': 'Most of the others used stolen logins, flaws that were already public, or something left open.', basis: 'So we mostly see the careless ones.' };
   const list = shareable(campaigns);
-  return Object.entries(TEXT).map(([id, text]) => { const f = list.find((x) => x.id === id)!; return `<div class="card f-${f.tone}">${figure(f.shape!, f.groups!)}<h3>${headline(f)}</h3><p class="s">${text}</p></div>`; }).join('');
+  return Object.entries(TEXT).map(([id, text]) => { const f = list.find((x) => x.id === id)!; return `<div class="card f-${f.tone}">${scene(f)}<h3>${headline(f)}</h3><p class="s">${text}</p></div>`; }).join('');
 }
 
 /** The findings with a chart. Each has a part on the findings page, a page of its own and a picture to share. */
@@ -102,8 +102,10 @@ const limits = (campaigns: Json[]) => `These are the attacks somebody caught and
 /** Without scripts the button is a plain link to the finding's own page. */
 const sharing = (f: Finding) => `<p class="cta sharing"><a class="btn share" href="${findingUrl(f)}" data-title="${f.title}">Share this finding</a><a class="btn" href="/og/findings-${f.id}.png" download="raidar-${f.id}.png">Get the picture</a></p>`;
 const headline = (f: Finding) => `<b class="giant">${f.big} <small>${f.of}</small></b> ${f.heading}`;
+/** What the 3D scene needs: the same groups, as names and addresses. The drawing stays for browsers without 3D. */
+const scene = (f: Finding, more = '') => `<div class="art scene3" data-shape="${f.shape}" data-groups="${JSON.stringify(f.groups!.map((g) => ({ label: g.label, tone: g.tone, names: g.found.map((c) => [attackUrl(c), c.title]) }))).replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"><div class="view"><canvas aria-hidden="true"></canvas>${figure(f.shape!, f.groups!)}</div>${more}</div>`;
 /** The drawing repeats what the key and the lists below it say, so screen readers and keyboards skip it. */
-const drawing = (f: Finding) => (f.groups ? `<div class="art">${figure(f.shape!, f.groups)}<p class="s peek" aria-hidden="true">Each mark is one attack. Pick one to open it.</p></div>` : '');
+const drawing = (f: Finding) => (f.groups ? scene(f, '<p class="s peek">Each server is one attack. Pick one to open it.</p>') : '');
 const legend = (f: Finding) => (f.groups ? `<ul class="legend">${f.groups.filter((g) => g.found.length).map((g) => `<li><i style="background:${PAINT[g.tone][0]};border-color:${PAINT[g.tone][1]}"></i>${g.label} <b>${g.found.length}</b></li>`).join('')}</ul>` : '');
 const proof = (f: Finding, open = false) => (f.groups ? `<details class="behind"${open ? ' open' : ''}><summary>See the attacks behind it</summary>${f.body}</details>` : f.body);
 
@@ -116,7 +118,7 @@ export function findings(campaigns: Json[]): string {
   const n = numbers(campaigns), list = shareable(campaigns);
   const section = (id: string, heading: string, lead: string, body: string) => `<section id="${id}"><h2>${heading}</h2><p class="lead">${lead}</p>${body}</section>`;
   const show = (...ids: string[]) => ids.map((id) => { const f = list.find((x) => x.id === id)!; return `<section id="${f.id}" class="f-${f.tone}"><div class="finding${f.groups ? '' : ' wide'}"><div class="words"><h2>${headline(f)}</h2><p class="lead">${f.lead}</p>${legend(f)}${sharing(f)}</div>${drawing(f)}</div>${proof(f)}</section>`; }).join('\n');
-  return `<h1>What ${n.all} documented AI attacks have in common</h1><p class="sub">We went back to every original report, asked the same questions of each, and counted the answers. Every mark in these drawings is a real attack. Pick one to open it.</p>
+  return `<h1>What ${n.all} documented AI attacks have in common</h1><p class="sub">We went back to every original report, asked the same questions of each, and counted the answers. Every server in these scenes is a real attack. Pick one to open it.</p>
 <div class="card pad fact"><h2>What this can’t tell you</h2><p>${limits(campaigns)}</p></div>
 ${show('grades', 'split', 'way-in', 'pace', 'defences')}
 ${section('refusals', 'The AI said no, and it wasn’t enough', `In ${count(n.refused.length, 'attack')} an AI refused part of the job. The attackers found a way to carry on each time.`,

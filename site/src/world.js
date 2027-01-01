@@ -2,7 +2,7 @@
  * The Relive scene, in plain WebGL2: a dark plain of servers round one black machine, the attacker's.
  * Each block is a machine counted in the report. Nothing here knows about dates or text.
  */
-const COLORS = { seen: 1, tried: 2, finding: 3, decoy: 3, open: 4, full: 5 };
+const COLORS = { seen: 1, tried: 2, finding: 3, decoy: 3, open: 4, full: 5, good: 6, plain: 7, soft: 8 };
 const FOV = 0.9, TRAVEL = 0.8;
 /** Room for traces that fade, and for the ones that stay. */
 const FADE = 400, KEEP = 1600;
@@ -17,26 +17,32 @@ float fog(vec3 p){return exp(-pow(distance(p,cam)/(reach*2.3+16.),2.));}`;
 
 const BLOCK_V = `${COMMON}
 layout(location=0) in vec3 pos; layout(location=1) in vec3 normal; layout(location=2) in vec4 at; layout(location=3) in vec2 state;
-out vec3 P,N,L; uniform int own; flat out float S,T,Id,Own; out float H;
+out vec3 P,N,L; uniform int own; uniform float flip; flat out float S,T,Id,Own; out float H;
 void main(){float age=max(now-state.y,0.), lit=step(3.5,state.x)*step(state.y,now), pop=lit*(1.+1.1*exp(-age*2.2)*sin(min(age*7.,3.14159)));
  float h=at.w*(1.+pop*.55); vec3 p=vec3(pos.x*at.z,(pos.y+.5)*h,pos.z*at.z)+vec3(at.x,0,at.y);
- P=p;N=normal;L=pos;S=now<state.y?0.:state.x;T=age;Own=gl_InstanceID==own?1.:0.;H=h;Id=float(gl_InstanceID);gl_Position=proj*view*vec4(p,1);}`;
+ P=p;N=normal;L=pos;S=now<state.y?0.:state.x;T=age;Own=gl_InstanceID==own?1.:0.;H=h;Id=float(gl_InstanceID);gl_Position=proj*view*vec4(p.x,p.y*flip,p.z,1);}`;
 const BLOCK_F = `${COMMON}
-in vec3 P,N,L; flat in float S,T,Id,Own; in float H; out vec4 o;
+in vec3 P,N,L; flat in float S,T,Id,Own; in float H; uniform float flip,detail; out vec4 o;
 float rnd(float x){return fract(sin(x*12.9898)*43758.5453);}
 void main(){vec3 toEye=normalize(vec3(0,reach*.42+3.,0)-P); float d=max(dot(N,toEye),0.), s=sweep(P.xz);
  vec3 c=vec3(.062,.082,.12)+STEEL*((.17+.16*smoothstep(30.,70.,reach))*d+.55*s*(.35+d)); float rim=pow(1.-abs(dot(N,normalize(cam-P))),3.); c+=STEEL*rim*.16;
- float side=1.-step(.5,abs(N.y)), near=smoothstep(26.,5.,distance(P,cam));
+ float side=1.-step(.5,abs(N.y)), near=max(detail,smoothstep(26.,5.,distance(P,cam)));
  float rows=P.y*7., slot=smoothstep(.0,.12,fract(rows))*smoothstep(1.,.88,fract(rows)); c*=mix(1.,.55+.6*slot,side*near);
  float face=abs(N.x)>.5?L.z:L.x; vec2 led=vec2(face*9.+.5,rows); float on=step(.35,rnd(floor(rows)+Id*7.+floor(now*(1.+3.*rnd(Id+floor(rows))))));
  float dot_=smoothstep(.34,.1,length((fract(led)-.5)*vec2(1.,1.4)))*step(2.9,abs(floor(led.x)))*side*near*on;
  vec3 lamp=vec3(.35,.75,1.); vec3 glow=vec3(0);
- if(S>4.5){glow=RED*1.05;lamp=RED;}else if(S>3.5){glow=RED*.62;lamp=RED;}else if(S>2.5){glow=AMBER*.5;lamp=AMBER;}
+ if(S>7.5){glow=LIME*.3;lamp=LIME*.55;}else if(S>6.5){glow=vec3(.62,.68,.78)*.8;lamp=vec3(1);}else if(S>5.5){glow=LIME*.62;lamp=LIME;}else if(S>4.5){glow=RED*1.05;lamp=RED;}else if(S>3.5){glow=RED*.62;lamp=RED;}else if(S>2.5){glow=AMBER*.5;lamp=AMBER;}
  else if(S>1.5){glow=AMBER*(1.1*exp(-T*3.2)+.035);}else if(S>.5){glow=STEEL*(.5*exp(-T*1.6)+.11);}
- c+=glow*(.4+.6*max(N.y,0.)+.35*P.y/max(H,.1))+lamp*dot_*.9;
+ float up=P.y/max(H,.1);
+ if(detail>0.&&S>2.5){ // a dark machine with the light coming out of it: seams, edges, lamps and a glow from below
+  float edge=max(smoothstep(.43,.495,abs(face))*side,side*smoothstep(.985,1.,up)), lid=max(abs(L.x),abs(L.z)), seam=smoothstep(.055,.02,abs(face))*side*smoothstep(.04,.1,up)*smoothstep(.96,.9,up), run=exp(-pow((fract(now*.22+rnd(Id))*1.5-.25-up)*6.,2.));
+  float power=S>7.5?.5:S<3.5?.75:1.;
+  c=c*.5+lamp*power*(edge*.75+seam*(.85+1.1*run)+side*(.05+.3*pow(1.-up,3.)+.14*run)+side*exp(-abs(face)*9.)*.3+(1.-side)*(.1+.9*smoothstep(.4,.49,lid)))+mix(lamp,vec3(1),.3)*power*dot_*.9+vec3(1)*seam*run*.35*power;
+ } else c=c*(1.+.15*detail)+glow*(.4+.6*max(N.y,0.)+.35*up)+lamp*dot_*.9;
  if(Own>.5&&S<3.5){c+=LIME*(.14+.5*max(N.y,0.)+.5*rim);c+=LIME*dot_;}
  if(Own>.5&&S>3.5)c+=vec3(1.,.72,.68)*(.42+.18*sin(now*4.));
- if(S>3.5)c+=vec3(1.,.8,.7)*exp(-T*4.)*.9;
+ if(S>3.5)c+=(detail>0.?lamp*.8:vec3(1.,.8,.7))*exp(-T*4.)*.9;
+ if(flip<0.)c*=.75*exp(-P.y*.75);
  o=vec4(mix(BG,c,fog(P)),1);}`;
 const FLOOR_V = `${COMMON}
 out vec2 G; void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;G=q*(reach*3.+30.);gl_Position=proj*view*vec4(G.x,0,G.y,1);}`;
@@ -50,7 +56,7 @@ const GLOW_V = `${COMMON}
 layout(location=2) in vec4 at; layout(location=3) in vec2 state; uniform float self,mood; out vec2 Q; flat out vec4 C; flat out float E;
 void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; float age=max(now-state.y,0.); vec3 p; float size;
  if(self>.5){p=vec3(0,tall()*.55,0);size=tall()*1.15;C=vec4(mix(RED,LIME,mood),1);}
- else{p=vec3(at.x,at.w*1.1,at.y);float f=exp(-age*2.2);size=at.z*(2.+2.2*f);C=vec4(state.x>3.5?RED:AMBER,state.x>2.5?.16+.5*f:0.);if(state.x>1.5&&state.x<2.5){C=vec4(AMBER,.4*exp(-age*3.2));size=at.z*2.6;};if(C.a<.01||now<state.y)size=0.;C.a*=fog(p);}
+ else{p=vec3(at.x,at.w*1.1,at.y);float f=exp(-age*2.2);size=at.z*(2.+2.2*f);C=vec4(state.x>7.5?LIME*.3:state.x>6.5?STEEL*1.6:state.x>5.5?LIME:state.x>3.5?RED:AMBER,state.x>2.5?.16+.5*f:0.);if(state.x>1.5&&state.x<2.5){C=vec4(AMBER,.4*exp(-age*3.2));size=at.z*2.6;};if(C.a<.01||now<state.y)size=0.;C.a*=fog(p);}
  vec4 v=view*vec4(p,1);v.xy+=q*size;Q=q;E=self;gl_Position=proj*v;}`;
 const GLOW_F = `${COMMON}
 in vec2 Q; flat in vec4 C; flat in float E; uniform float fire,mood; out vec4 o;
@@ -125,10 +131,10 @@ export function shuffle(count) {
 }
 
 /** Returns null where WebGL2 isn't available; the story still works without it. */
-export function world(canvas, groups, calm, mark) {
+export function world(canvas, groups, calm, mark, stage) {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return null;
-  const { spots, centers, reach } = place(groups), tall = reach * 0.16 + 4.6;
+  const { spots, centers, reach } = stage ?? place(groups), tall = reach * 0.16 + 4.6;
   const program = (v, f) => {
     const p = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) {
@@ -138,7 +144,7 @@ export function world(canvas, groups, calm, mark) {
     }
     gl.linkProgram(p);
     const names = {};
-    for (const n of ['view', 'proj', 'cam', 'now', 'beam', 'reach', 'screen', 'self', 'own', 'mood', 'fire']) names[n] = gl.getUniformLocation(p, n);
+    for (const n of ['view', 'proj', 'cam', 'now', 'beam', 'reach', 'screen', 'self', 'own', 'mood', 'fire', 'flip', 'detail']) names[n] = gl.getUniformLocation(p, n);
     return { p, names };
   };
   const blocks = program(BLOCK_V, BLOCK_F), floor = program(FLOOR_V, FLOOR_F), glow = program(GLOW_V, GLOW_F), trace = program(TRACE_V, TRACE_F), slab = program(SLAB_V, SLAB_F);
@@ -156,7 +162,7 @@ export function world(canvas, groups, calm, mark) {
   const own = mark ? index[mark[0]][mark[1]] : -1;
   let now = 0, mood = 0, fire = 0, open = 0, opening = false, refusing = false, dirty = false, drawn = false, fading = 0, kept = 0, spare = 60, scale = 1, slow = 0, W = 1, H = 1, view, proj, cam;
   const mouse = [0, 0];
-  const shot = { target: [0, 0, 0], dist: reach * 2, pitch: 0.5, yaw: 0.4 }, goal = structuredClone(shot);
+  const shot = stage ? structuredClone(stage.view) : { target: [0, 0, 0], dist: reach * 2, pitch: 0.5, yaw: 0.4 }, goal = structuredClone(shot);
 
   /** Machine `k` changes state for event `e`. A trace runs to it first: from the attacker, or from the group named in `via`. */
   function set(e, k, live) {
@@ -195,7 +201,8 @@ export function world(canvas, groups, calm, mark) {
     slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 40 && scale > 0.5) { scale *= 0.8; slow = 0; }
     const ease = 1 - Math.exp(-dt * 1.15);
-    if (!calm) goal.yaw += dt * 0.035;
+    if (stage) goal.yaw = stage.view.yaw + (calm ? 0 : Math.sin(now * 0.22) * stage.sway);
+    else if (!calm) goal.yaw += dt * 0.035;
     for (const k of ['dist', 'pitch', 'yaw']) shot[k] += (goal[k] - shot[k]) * ease;
     shot.target = shot.target.map((x, i) => x + (goal.target[i] - x) * ease);
     const yaw = shot.yaw + mouse[0] * 0.14, pitch = Math.max(0.04, shot.pitch + mouse[1] * 0.07);
@@ -204,7 +211,7 @@ export function world(canvas, groups, calm, mark) {
     view = new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, cam), -dot(y, cam), -dot(z, cam), 1]);
     // Shift the picture so the text and the log never cover its subject.
     open += ((opening ? 1 : 0) - open) * (calm ? 1 : ease);
-    proj = new Float32Array([f / (W / H), 0, 0, 0, 0, f, 0, 0, wide ? -0.3 + open * 0.17 : 0, wide ? 0 : -0.2 + open * 0.16, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]);
+    proj = new Float32Array([f / (W / H), 0, 0, 0, 0, f, 0, 0, stage ? stage.shift ?? 0 : wide ? -0.3 + open * 0.17 : 0, stage || wide ? 0 : -0.2 + open * 0.16, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]);
     mood += ((refusing ? 1 : 0) - mood) * (calm ? 1 : 1 - Math.exp(-dt * 5));
     fire *= Math.exp(-dt * 4);
     const beam = calm ? 0.45 : (now * 0.16) % 1.3;
@@ -217,14 +224,18 @@ export function world(canvas, groups, calm, mark) {
       return names;
     };
     gl.viewport(0, 0, W, H); gl.clearColor(0.026, 0.036, 0.058, 1); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-    gl.depthMask(false); use(floor); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true);
-    gl.uniform1i(use(blocks).own, own); gl.bindVertexArray(blockV); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, spots.length);
-    use(slab); gl.bindVertexArray(blockV); gl.drawArrays(gl.TRIANGLES, 0, 30);
+    const draw = (flip) => { const n = use(blocks); gl.uniform1i(n.own, own); gl.uniform1f(n.flip, flip); gl.uniform1f(n.detail, stage ? 0.85 : 0); gl.bindVertexArray(blockV); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, spots.length); };
+    // A polished floor: the same machines upside down, seen through it.
+    if (stage) { draw(-1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 0.62); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); gl.blendEquation(gl.FUNC_ADD); }
+    gl.depthMask(false); use(floor); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true); gl.disable(gl.BLEND);
+    draw(1);
+    if (!stage || stage.hub) { use(slab); gl.bindVertexArray(blockV); gl.drawArrays(gl.TRIANGLES, 0, 30); }
     // The brightest trace wins where they overlap, so a thousand of them don't turn white.
     gl.enable(gl.BLEND); gl.depthMask(false); gl.blendEquation(gl.MAX);
     use(trace); gl.bindVertexArray(runV); gl.drawArraysInstanced(gl.TRIANGLES, 0, 12, FADE + KEEP);
     gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE);
     const n = use(glow); gl.uniform1f(n.self, 0); gl.bindVertexArray(glowV); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, spots.length);
+    if (stage && !stage.hub) return gl.bindVertexArray(null);
     use(glow); gl.uniform1f(n.self, 1); gl.uniform1f(n.mood, mood); gl.uniform1f(n.fire, fire); gl.bindVertexArray(empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.bindVertexArray(null);
   }
@@ -238,6 +249,8 @@ export function world(canvas, groups, calm, mark) {
   }
   return {
     set, look, frame, screen, mouse,
+    /** one more try at machine `k`, without changing it */
+    run(group, k) { const { x, z } = spots[index[group][k]]; runs.set([0, 0, x, z, now, 1, 0], (fading++ % FADE) * 7); drawn = true; },
     /** make room for the log once the show starts */
     room() { opening = true; },
     /** just above the attacker's machine */
