@@ -1,10 +1,36 @@
-/** The government break-in, playing by itself on the home page. The full story is on its own page. */
 import { animate, calm, clock, ms } from './dom.js';
-import { done, events, falls, lost } from './timeline.ts';
+import { at, done, events, falls, lost, schedule } from './timeline.ts';
 import { shuffle, world } from './world.js';
 
 const SHOW = 34, REST = 4; // seconds
 
+/** Any replay's scene with no words, at the top of its attack's page. The camera follows the replay, which opens part-way through and then loops. */
+export function scenery(el, r) {
+  const v = r.relive, list = events(r).map((e) => ({ ...e, n: 0 })), order = v.groups.map((g) => shuffle(g.count)), { parts, total } = schedule(r);
+  let scene = null;
+  try { scene = world(el.querySelector('canvas'), v.groups, calm, v.mine && [v.mine.group, order[v.mine.group][v.mine.rank]]); } catch (e) { console.warn('Relive: no 3D here.', e); }
+  if (!scene) return; // the picture behind it stays
+  const mine = v.mine && scene.spot(v.mine.group, order[v.mine.group][v.mine.rank]);
+  let s = total * 0.55, before = performance.now(), step = -1, live = false;
+  el.classList.add('on');
+  animate(el, (now) => {
+    const dt = Math.min(0.1, Math.max(0, (now - before) / 1000));
+    before = now;
+    if (!calm) s += dt * (total / SHOW);
+    if (s > total * (1 + REST / SHOW)) { s = 0; scene.clear(); for (const e of list) e.n = 0; }
+    const here = at(parts, Math.min(s, total)), t = here.time;
+    if (here.step !== step) { step = here.step; scene.look(v.looks[step], mine, !live); }
+    for (const e of list) {
+      const n = done(e, t);
+      for (let k = e.n; k < n; k++) scene.set(e, e.state === 'seen' ? k : order[e.group][e.skip + k], live);
+      e.n = Math.max(e.n, n);
+    }
+    live = !calm;
+    scene.frame(dt);
+  })();
+}
+
+/** The government break-in, playing by itself on the home page. The full story is on its own page. */
 export function teaser(el, r) {
   const v = r.relive, list = events(r).map((e) => ({ ...e, n: 0 })), order = v.groups.map((g) => shuffle(g.count));
   const { group, rank } = v.mine, cell = order[group][rank], canvas = el.querySelector('canvas');
