@@ -10,9 +10,9 @@ const font = (family: string, weight: 500 | 700) => ({
   name: family, weight, style: 'normal' as const,
   data: readFileSync(require.resolve(`@fontsource/${family}/files/${family}-latin-${weight}-normal.woff2`)),
 });
-const fonts = [font('space-grotesk', 700), font('space-grotesk', 500), font('jetbrains-mono', 500), font('jetbrains-mono', 700)];
-const logo = `data:image/svg+xml;base64,${readFileSync(new URL('../site/src/logo.svg', import.meta.url)).toString('base64')}`;
-const box = (style: object, children: unknown) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
+export const fonts = [font('space-grotesk', 700), font('space-grotesk', 500), font('jetbrains-mono', 500), font('jetbrains-mono', 700)];
+export const logo = `data:image/svg+xml;base64,${readFileSync(new URL('../site/src/logo.svg', import.meta.url)).toString('base64')}`;
+export const box = (style: object, children: unknown) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
 
 export async function image({ card }: Page): Promise<Buffer> {
   const size = card.figure ? 60 : card.big.length > 60 ? 64 : card.big.length > 32 ? 76 : 104;
