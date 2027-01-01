@@ -15,9 +15,11 @@ import held from '../../data/replays/the-one-that-held.json';
 import government from '../../data/replays/us-government-servers.json';
 import { $ } from './dom.js';
 import { feed } from './feed.js';
+import { motion } from './motion.js';
 import { picker } from './picker.js';
 import { radar } from './radar.js';
 import { replays } from './replay.js';
+import { sharing } from './share.js';
 
 // Vercel Web Analytics: page views without cookies, served from this site's own address.
 if (import.meta.env.PROD) inject({ framework: 'vite' });
@@ -36,6 +38,7 @@ for (const chart of document.querySelectorAll('.units,.scale')) {
   chart.onpointerleave = () => { line.textContent = rest; };
 }
 const all = [government, papercut, update, held, diary, quiet, shops, refused, japan, suppliers, lenders];
+if ($('shot')) import('./teaser.js').then((t) => t.scenery($('shot'), all.find((r) => r.id === $('shot').dataset.id)));
 // pipeline/pages.ts writes the other pages. A replay page has the player with just its own replay.
 const only = $('stage')?.dataset.only;
 if ($('stage')) replays(all.find((r) => r.id === only));
@@ -55,4 +58,6 @@ if ($('field')) {
   $('all').hidden = false;
   $('all').onclick = () => { $('camps').classList.remove('few'); $('all').hidden = true; };
 }
+sharing();
+motion();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

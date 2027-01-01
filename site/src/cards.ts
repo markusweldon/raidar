@@ -24,7 +24,7 @@ export const sceneCard = (r: Json, c: Json, length: string) => `<a class="scene"
 
 /** The top of an attack's page: the scene to watch or, where there is none, the way in, the AI and the result. */
 export const opener = (c: Json, r: Json | undefined, length = '') => (r
-  ? `<a class="shot" href="${reliveUrl(r)}"><img src="/scenes/${r.id}.webp" alt="" width="800" height="500"><span class="btn primary">Watch the attack</span><small>${length}</small></a>`
+  ? `<a class="shot" id="shot" data-id="${r.id}" href="${reliveUrl(r)}"><img src="/scenes/${r.id}.webp" alt="" width="800" height="500"><canvas aria-hidden="true"></canvas><span class="btn primary">Watch the attack</span><small>${length}</small></a>`
   : `<ol class="route">${[['Way in', c.pattern.ways.join(', '), c.pattern.wayWhy], ['AI tool', c.aiTool], ['Result', c.figure, c.figureLabel]].map(([step, big, small]) => `<li><small>${step}</small><b>${big}</b>${small ? `<span>${small}</span>` : ''}</li>`).join('')}</ol>`);
 
 /** What was said, what the report could back up, and how well the two match. */

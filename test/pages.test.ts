@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { image } from '../pipeline/og.ts';
+import { findingUrl, shareable } from '../pipeline/findings.ts';
 import { atom, pages, render, sitemap } from '../pipeline/pages.ts';
 import { loadAll } from '../pipeline/validate.ts';
 
@@ -10,7 +11,7 @@ const template = readFileSync(new URL('../site/index.html', import.meta.url), 'u
 const list = pages(data), html = new Map(list.map((p) => [p.path, render(template, p, site)]));
 
 test('every attack, replay and product has one page, and the findings, the defences, the flaws and the data have one each', () => {
-  assert.equal(list.length, data[0].length + data[1].length + data[2].length * 2 + 4);
+  assert.equal(list.length, data[0].length + data[1].length + data[2].length * 2 + shareable(data[0]).length + 4);
   assert.equal(html.size, list.length);
 });
 
@@ -21,7 +22,7 @@ test('every replay has a picture for the home page', () => {
 test('an attack page opens with its replay or, where there is none, with how it went', () => {
   for (const c of data[0]) {
     const page = html.get(`/attacks/${c.slug}`)!, replay = data[2].find((r) => r.campaign === c.id);
-    assert.ok(replay ? page.includes(`class="shot" href="/watch/${replay.id}"`) : page.includes('class="route"'), c.id);
+    assert.ok(replay ? page.includes(`id="shot" data-id="${replay.id}" href="/watch/${replay.id}"`) : page.includes('class="route"'), c.id);
   }
 });
 
@@ -30,6 +31,15 @@ test('every findings chart has one square for each attack', () => {
   assert.equal(charts.length, 6);
   for (const s of charts) assert.equal(new Set([...s.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).size, data[0].length);
   for (const s of charts) assert.equal(s.match(/<a /g)?.length, data[0].length);
+});
+
+test('every finding has its own page, and a picture that counts every attack once', async () => {
+  for (const f of shareable(data[0])) {
+    const page = list.find((p) => p.path === findingUrl(f))!;
+    assert.ok(html.get('/findings')!.includes(`href="${findingUrl(f)}"`), f.id);
+    assert.ok(f.hours?.length || f.groups!.flatMap((g) => g.found).length === data[0].length, f.id);
+    assert.equal((await image(page)).toString('latin1', 1, 4), 'PNG');
+  }
 });
 
 test('links between pages all lead somewhere', () => {
