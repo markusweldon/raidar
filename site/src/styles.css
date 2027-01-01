@@ -276,9 +276,13 @@ body::before{opacity:.45}
 #evidence .none{display:block;color:var(--faint)}
 .camp{scroll-margin-top:84px}
 .camp:target{border-color:var(--red)}
-@media(max-width:980px){.scan{min-height:0;padding-top:calc(min(72vw,380px) + 44px)}
-.blip span{display:none}
-.blip{padding:9px}}
+.hint{display:none}
+/* narrow: the words come first, then the scope in the space kept below them */
+@media(max-width:980px){.scan{min-height:0;padding:26px 0 calc(min(90vw,420px) + 36px)}
+.scan h1{max-width:15ch}
+#field{-webkit-mask-image:none;mask-image:none}
+.hint{display:block;margin-top:34px;font-size:15px;color:var(--muted)}
+.blip{opacity:.82}}
 @media(max-width:860px){.now{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.scan h1{font-size:clamp(33px,9.6vw,44px)}
 .logo svg{height:34px}
