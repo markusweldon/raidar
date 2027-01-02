@@ -9,7 +9,7 @@ export const replayUrl = (r: Json) => `/replays/${r.id}`;
 export const reliveUrl = (r: Json) => `/watch/${r.id}`;
 export const softwareUrl = (p: Json) => `/software/${slug(p.name)}`;
 
-export const facts = (c: Json) => `<dl><dt>When</dt><dd>${c.when}</dd><dt>AI tool</dt><dd>${c.aiTool}</dd><dt>Evidence</dt><dd>${badge(c)} ${c.evidence}, <a href="${c.source.url}">${c.source.name}</a>${c.also ? ` and <a href="${c.also.url}">${c.also.name}</a>` : ''}</dd><dt>Still unknown</dt><dd>${c.unknown}</dd></dl>`;
+export const facts = (c: Json) => `<dl><dt>When</dt><dd>${c.when}</dd><dt>AI tool</dt><dd>${c.aiTool}</dd><dt>Evidence</dt><dd>${badge(c)} ${c.evidence}, <a href="${c.source.url}">${c.source.name}</a>${(c.also ?? []).map((s: Json) => `, <a href="${s.url}">${s.name}</a>`).join('')}</dd><dt>Still unknown</dt><dd>${c.unknown}</dd></dl>`;
 
 export function campaignCard(c: Json, replays: Json[], mine = false): string {
   const replay = replays.find((r) => r.campaign === c.id);

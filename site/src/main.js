@@ -30,6 +30,7 @@ if ($('alert') && Date.now() < Date.parse(alert.until)) {
   $('alert').hidden = false;
 }
 // Choosing a section on a phone closes the menu. Escape or a tap outside does too, without scripts.
+for (const a of $('sections').querySelectorAll('a')) if (!a.hash && a.href === location.origin + location.pathname) a.setAttribute('aria-current', 'page');
 $('sections').onclick = (e) => { if (e.target.closest('a')) $('sections').hidePopover?.(); };
 // The findings charts name the attack under the pointer. Tapping one opens it either way.
 if (document.querySelector('.scene3')) import('./stages.js').then((m) => m.stages(document.querySelectorAll('.scene3')));

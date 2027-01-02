@@ -31,7 +31,9 @@ export function check(campaigns: Json[], products: Json[], replays: Json[]): str
     ids.add(c.id);
     text(c, ['figure', 'figureLabel', 'title', 'summary', 'when', 'aiTool', 'evidence', 'unknown'], at);
     source(c, at);
-    if (c.also) source({ source: c.also }, `${at}, also`);
+    for (const s of c.also ?? []) source({ source: s }, `${at}, also`);
+    // A reader has to be able to check a second source for themselves.
+    if (c.proof?.others !== 'No') need(c.also?.length, `${at}: says it has a second source but doesn't link it`);
     need(c.claims?.length >= 2, `${at}: needs at least two claims`);
     for (const x of c.claims ?? []) {
       text(x, ['claim', 'found'], `${at}, claims`);
