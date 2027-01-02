@@ -24,8 +24,12 @@
 <body>
 <header class="nav"><div class="in">
   <a class="logo" href="/" aria-label="Raidar home">%LOGO%</a>
-  <button class="btn menu" popovertarget="sections">Menu</button>
-  <nav id="sections" popover aria-label="Sections"><a href="/#watch">Watch an attack</a><a href="/#affected">Am I affected?</a><a href="/#campaigns">Campaigns</a><a href="/findings">Findings</a><a href="/defences">Defences</a><a href="/#latest">Latest</a><a href="/#how">How it works</a><a class="small" href="/data">Data and AI tool</a></nav>
+  <button class="btn menu" popovertarget="sections"><i aria-hidden="true"></i><span class="open">Menu</span><span class="shut">Close</span></button>
+  <nav id="sections" popover aria-label="Sections">
+    <a class="first" href="/#watch"><img src="/scenes/us-government-servers.webp" alt="" width="800" height="500" loading="lazy"><b>Watch an attack</b><small>%REPLAYS% real ones, replayed step by step</small></a>
+    <div class="tiles"><a href="/#affected"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M8.5 11l2 2 3.5-4"/></svg><b>Am I affected?</b><small>Check the software you use</small></a><a href="/#campaigns"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg><b>All attacks</b><small>%COUNT%, graded on the evidence</small></a><a href="/findings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><b>Findings</b><small>What they have in common</small></a><a href="/defences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.6 7 9.5 4-1.900 7-5.200 7-9.500V6z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg><b>Defences</b><small>Switch them on, see what stops</small></a></div>
+    <div class="rest"><a href="/#latest">Latest</a><a href="/#how">How it works</a><a class="small" href="/data">Data and AI tool</a><a class="small" href="https://github.com/markusweldon/raidar">GitHub</a></div>
+  </nav>
 </div></header>
 
 <main class="in" id="top">
@@ -52,7 +56,7 @@
 
   <section id="findings"><h2>What %COUNT% attacks have in common</h2><p class="lead">We scored the evidence behind every one by the same rules, and marked the weak ones as weak. Each server is one attack. Pick one to open it.</p><div class="how">%FINDINGS%</div><div class="cta more"><a class="btn primary" href="/defences">What would have stopped them?</a><a class="btn" href="/findings">See all the findings</a></div></section>
 
-  <section id="campaigns"><h2>Campaigns we can back up</h2><p class="lead">Each one links to the original report and says what is still unknown.</p><div id="camps" class="few-facts">%CAMPAIGNS%</div><p class="more"><button class="btn" id="all" hidden>Show all %COUNT% attacks</button></p></section>
+  <section id="campaigns"><h2>Every attack, with its evidence</h2><p class="lead">Each one links to the original report, says how well the AI part is proven and what is still unknown.</p><div id="camps" class="few-facts">%CAMPAIGNS%</div><p class="more"><button class="btn" id="all" hidden>Show all %COUNT% attacks</button></p></section>
 
   <section id="flaws"><h2>Did we see it coming?</h2><p class="lead">CVErdict, our sister site, works out which software flaws matter. It flagged the Microsoft IIS flaw about five and a half hours before the first backdoor recorded in the US government attack.</p><p class="more"><a class="btn primary" href="/flaws">See all %FLAWS% flaws and what CVErdict said</a></p></section>
 
@@ -63,7 +67,7 @@
   <section id="how"><h2>How a report becomes a replay</h2><div class="how">
     <div class="card"><h3>Look for new reports hourly</h3><p class="s">Matching reports from security publishers go in the list above, marked as not reviewed.</p></div>
     <div class="card"><h3>Trace every fact</h3><p class="s">Times, numbers and file names must come from the linked report. If the source is unsure, the replay says so.</p></div>
-    <div class="card"><h3>A person approves it</h3><p class="s">Nothing becomes a campaign or a replay until someone has read the source.</p></div>
+    <div class="card"><h3>Nothing adds itself</h3><p class="s">A new report never becomes an attack page or a replay by itself. It is checked against its source first, and a person approves it.</p></div>
   </div></section>
 </main>
 

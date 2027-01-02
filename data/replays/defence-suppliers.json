@@ -9,7 +9,7 @@
     "hit": "US and European defence and aerospace suppliers",
     "way": "JFrog Artifactory servers, where companies keep the software they build",
     "ai": "Hermes and ARTEX",
-    "outcome": "Admin access on 138 Artifactory servers. Findings on 26 suppliers"
+    "outcome": "138 Artifactory servers opened, by the attacker’s count. Findings on 26 suppliers"
   },
   "precision": "day",
   "from": "2026-07-30T00:00:00Z",
@@ -28,7 +28,7 @@
   "nodes": [
     {
       "name": "Artifactory servers",
-      "reached": "138 opened",
+      "reached": "138 claimed",
       "at": "2026-07-31T00:00:00Z"
     },
     {
@@ -146,7 +146,7 @@
         "at": "2026-07-31T00:00:00Z",
         "label": "31 Jul",
         "what": "Artifactory sweep",
-        "text": "Ends, with admin access on 138"
+        "text": "Ends. The attacker counts admin access on 138"
       },
       {
         "at": "2026-08-03T00:00:00Z",

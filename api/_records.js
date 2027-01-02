@@ -46,7 +46,7 @@ export const attacks = /** @type {Json[]} */ (campaigns).map((c) => ({
   wouldHaveStoppedIt: c.stops.map((s) => ({ ...s, name: DEFENCES[s.defence]?.name })),
   ...(c.stopsNote && { wouldHaveStoppedItNote: c.stopsNote }),
   claims: c.claims,
-  sources: [c.source, c.also].filter(Boolean),
+  sources: [c.source, ...(c.also ?? [])],
   software: products.filter((p) => p.campaigns.includes(c.id)).map((p) => slug(p.name)),
   flaws: flawsOfCampaign(c.id).map((f) => f.id),
   replays: stories.filter((r) => r.campaign === c.id).map((r) => r.id),

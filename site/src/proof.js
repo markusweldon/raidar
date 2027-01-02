@@ -18,9 +18,9 @@ export const QUESTIONS = [
     'Not known': 'The report doesn’t say, or can’t tell.',
   } },
   { key: 'others', name: 'Second source', question: 'Has anyone else confirmed the attack?', answers: {
-    Yes: 'Someone independent has published that the attack happened.',
+    Yes: 'Someone independent has published that the attack happened. We link it.',
     Partly: 'Someone independent backs up part of it.',
-    No: 'It rests on one source.',
+    No: 'We looked and found only one source. News stories repeating it don’t count.',
   } },
 ];
 
