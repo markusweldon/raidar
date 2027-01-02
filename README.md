@@ -14,21 +14,21 @@ Documented attacks, told from what investigators found. Each one is graded on ho
 
 </div>
 
-![The Raidar home page, with a real break-in playing in 3D](docs/screenshot.png)
+[![A real break-in playing in 3D on Raidar: a clock, the attack log, and hundreds of servers with the attacker in the middle](docs/screenshot.png)](https://raidar.dev/watch/us-government-servers)
 
-## What it does
+## What you can do on it
 
-- **Puts you inside an attack.** [Watch one](https://raidar.dev/watch/us-government-servers): it plays a real break-in at full screen, in 3D. Every block is a machine counted in the report, and one may be yours. The attacker is one black server. Its attacks run along the floor to each machine: failures fade and break-ins stay lit. A log types out who gave each order and what the AI did with it, in our words, from the report. Press the button when you think you'd have noticed.
-- **Separates claims from proof.** Each attack shows what was claimed and what the evidence supports, with a grade for how well the AI part is shown. [The rules are public](https://raidar.dev/findings#scoring), and weak cases are marked as weak.
-- **Shows what the attacks have in common.** [The findings page](https://raidar.dev/findings) counts how attackers got in, how fast they moved and what stopped them. Every number opens to the attacks behind it, and each finding has its own page and a picture to share.
-- **Says what would have stopped them.** Every attack lists the defences that would have kept the attackers out or limited the damage, and whether that comes from the report or from us. [The defences page](https://raidar.dev/defences) ranks them.
-- **Replays an attack.** Play, pause or step through a real break-in, next to the files and log entries it left behind. Every step says what would have stopped it.
-- **Answers "am I affected?"** Pick the software you use to see which campaigns involve it and what to do first.
-- **Sends alerts.** Pick your software and follow one link, in a feed reader or Slack. It covers reviewed attacks, plus new reports that name your software, marked as not reviewed. No account, and no email address to give.
-- **Checks each flaw against CVErdict.** [The flaws page](https://raidar.dev/flaws) shows which CVEs the attackers used and whether CVErdict flagged them in time. Live catches and later tests are kept apart.
-- **Lists the campaigns.** Each one links to the original report and says what is still unknown.
-- **Watches for new reports.** Every hour it checks the feeds of security publishers for reports about AI-run attacks.
-- **Gives everything its own page.** Each attack, replay and piece of software has a link you can share. There is an [RSS feed](https://raidar.dev/feed.xml) of new attacks and replays.
+- **[Watch a real attack](https://raidar.dev/watch/us-government-servers).** It plays at full screen in 3D, and every block is a machine counted in the report. Press the button when you think you'd have noticed, and you get a picture of your result to share.
+- **[Switch on your defences](https://raidar.dev/defences).** See which of the attacks yours would have kept out or limited, and which one to add next.
+- **[Check your own software](https://raidar.dev/#affected).** Pick what you run to see which attacks involved it and what to do first. Follow one link for alerts, in a feed reader or Slack, with no account and no email address.
+- **[See what the attacks have in common](https://raidar.dev/findings).** How attackers got in, how fast they moved and what stopped them. Every number opens to the attacks behind it.
+- **[Look up the flaws they used](https://raidar.dev/flaws),** and whether [CVErdict](https://cverdict.dev) had flagged each one in time.
+
+## How it stays honest
+
+- **Claims and proof are kept apart.** Each attack shows what was claimed, what the evidence supports and what is still unknown, with a grade for how well the AI part is shown. [The rules are public](https://raidar.dev/findings#scoring).
+- **Every attack links to its source,** and the site says whether advice comes from the report or from us.
+- **New reports are marked as not reviewed.** Security publishers' feeds are checked every hour, but nothing joins the list of attacks until a person has read the source.
 
 ## Reviewed and not reviewed
 
@@ -98,10 +98,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Related projects
 
-- [CVErdict](https://cverdict.dev): which vulnerabilities matter today, and why
-- [OpenFix](https://openfix.dev)
-- [PQCShift](https://pqcshift.dev)
-- [Agentinel](https://markusweldon.github.io/agentinel/)
+- [CVErdict](https://github.com/markusweldon/cverdict): which new software flaws are worth your time, and why
+- [OpenFix](https://github.com/markusweldon/openfix): turns scanner findings into fixes, and proves each one works
+- [PQCShift](https://github.com/markusweldon/pqcshift): finds the encryption a quantum computer could break
+- [Agentinel](https://github.com/markusweldon/agentinel): checks what your AI agents can reach, and warns when they could leak data
 
 ## License
 
